@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>06. RL i Q-learning - Inteligentni sistemi — vodič i sažetak</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        <link href="../../sidebar-overflow.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Inteligentni sistemi — vodič i sažetak</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href="../.." class="nav-link">Početna</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../VODIC_ZA_UCENJE/" class="nav-link">Vodič za učenje</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">Sažetak ključnih koncepata</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../GLOSAR/" class="nav-link">Glosar</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../FORMULE/" class="nav-link">Formule</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_SVE/" class="nav-link">Potpuna transkripcija prezentacija</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_ZA_ISPIT/" class="nav-link">Vodič za učenje za ispit</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../pitanja-odgovori/ispitna-pitanja-i-odgovori/" class="nav-link">Pitanja i odgovori za ispit</a>
+                            </li>
+                            <li class="dropdown active">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Lekcije po konceptima <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Pregled lekcija</a>
+</li>
+                                    
+<li>
+    <a href="../01_MASINSKO_UCENJE/" class="dropdown-item">01. Mašinsko učenje</a>
+</li>
+                                    
+<li>
+    <a href="../02_GRUPISANJE_KMEANS_FCM/" class="dropdown-item">02. Grupisanje: K-means i FCM</a>
+</li>
+                                    
+<li>
+    <a href="../03_KLASIFIKACIJA_SVM/" class="dropdown-item">03. Klasifikacija: KNN, Bayes i SVM</a>
+</li>
+                                    
+<li>
+    <a href="../04_NEURONSKE_MREZE/" class="dropdown-item">04. Neuronske mreže</a>
+</li>
+                                    
+<li>
+    <a href="../05_UCENJE_NM_BP/" class="dropdown-item">05. Učenje NM i BP</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active">06. RL i Q-learning</a>
+</li>
+                                    
+<li>
+    <a href="../07_FUZZY_LOGIKA/" class="dropdown-item">07. Fuzzy logika</a>
+</li>
+                                    
+<li>
+    <a href="../08_ANFIS/" class="dropdown-item">08. ANFIS</a>
+</li>
+                                    
+<li>
+    <a href="../09_GENETSKI_ALGORITAM/" class="dropdown-item">09. Genetski algoritam</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../05_UCENJE_NM_BP/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../07_FUZZY_LOGIKA/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#lekcija-06-ucenje-potkrepljivanjem-i-q-learning" class="nav-link">Lekcija 06 — Učenje potkrepljivanjem i Q-learning</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#jednostavno-objasnjenje" class="nav-link">Jednostavno objašnjenje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#koji-problem-rjesava-i-sta-su-ulazizlaz" class="nav-link">Koji problem rješava i šta su ulaz/izlaz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#petlja-ucenja-jedan-korak" class="nav-link">Petlja učenja: jedan korak</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#intuitivni-primjer-robot-i-uticnica" class="nav-link">Intuitivni primjer: robot i utičnica</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#kako-se-qsa-moze-azurirati-opsti-primjer" class="nav-link">Kako se Q(s,a) može ažurirati — opšti primjer</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#kljucne-ideje" class="nav-link">Ključne ideje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#ceste-zabune-i-kako-ih-izbjeci" class="nav-link">Česte zabune i kako ih izbjeći</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#mini-kviz" class="nav-link">Mini-kviz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#okvir-odgovora-na-pismenom-ispitu" class="nav-link">Okvir odgovora na pismenom ispitu</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#za-ponavljanje" class="nav-link">Za ponavljanje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#izvori" class="nav-link">Izvori</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#dalje" class="nav-link">Dalje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="lekcija-06-ucenje-potkrepljivanjem-i-q-learning">Lekcija 06 — Učenje potkrepljivanjem i Q-learning</h1>
+<blockquote>
+<p><strong>Svrha:</strong> razumjeti okvir RL-a — agent, stanje, akciju i nagradu — i ideju
+Q-learninga koji procjenjuje vrijednost izbora akcije u stanju. Posebno je
+važno vidjeti <em>zašto</em> agent uči iz posljedica i nagrada, a ne iz tačnih
+oznaka za svaki korak.</p>
+</blockquote>
+<h2 id="jednostavno-objasnjenje">Jednostavno objašnjenje</h2>
+<p>Kod učenja potkrepljivanjem (reinforcement learning, RL) sistem (agent) uči
+<strong>ponašanje</strong> iz posljedica svojih akcija, a ne iz tačnih oznaka izlaza za
+svaki korak. Četiri osnovna pojma:</p>
+<ul>
+<li><strong>agent (agent):</strong> onaj koji bira akciju;</li>
+<li><strong>stanje (state):</strong> trenutni opis okruženja;</li>
+<li><strong>akcija (action):</strong> šta agent može uraditi u datom stanju;</li>
+<li><strong>nagrada (reward):</strong> povratna informacija nakon akcije.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    A[&quot;Agent&quot;] --&gt;|&quot;akcija&quot;| O[&quot;Okruženje&quot;]
+    O --&gt;|&quot;nagrada i novo stanje&quot;| A
+</code></pre>
+<p>Q-learning uči vrijednost izbora akcije u stanju, često zapisanu kao
+<code>Q(s,a)</code>: koliko je dobra odluka „u stanju <code>s</code> uraditi akciju <code>a</code>“ gledano
+kroz buduće nagrade.</p>
+<h2 id="koji-problem-rjesava-i-sta-su-ulazizlaz">Koji problem rješava i šta su ulaz/izlaz</h2>
+<ul>
+<li><strong>Problem:</strong> naučiti <em>pravilo ponašanja</em> (koju akciju izabrati u kojem
+  stanju) kada se posljedice vide tek kasnije.</li>
+<li><strong>Ulaz agenta:</strong> stanje <code>s</code> (i istorija primljenih nagrada).</li>
+<li><strong>Izlaz agenta:</strong> izbor akcije <code>a</code>; tokom učenja ažurira se procjena
+  <code>Q(s,a)</code>.</li>
+</ul>
+<p>Za razliku od nadgledanog učenja, agent <strong>ne dobija nužno tačan željeni
+izlaz za svaki korak</strong> — dobija nagradu, a vezu između akcije i kasnije
+nagrade mora sam uspostaviti.</p>
+<h2 id="petlja-ucenja-jedan-korak">Petlja učenja: jedan korak</h2>
+<ol>
+<li>Agent pogleda stanje <code>s</code>.</li>
+<li>Bira akciju <code>a</code> (pokušaj ili trenutno najbolja poznata vrijednost <code>Q</code>).</li>
+<li>Okruženje vrati <strong>nagradu</strong> i <strong>novo stanje</strong>.</li>
+<li>Agent ažurira procjenu <code>Q</code> za <code>(s, a)</code> na osnovu dobijene nagrade.</li>
+<li>Sljedeći put u sličnom stanju bira akciju s većom procjenom <code>Q</code>.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart LR
+    S[&quot;Stanje s&quot;] --&gt; A[&quot;Izbor akcije a&quot;]
+    A --&gt; O[&quot;Okruženje: nagrada + novo stanje&quot;]
+    O --&gt; U[&quot;Ažuriranje Q(s,a)&quot;]
+    U --&gt; S
+</code></pre>
+<p>Brojeve i tačnu jednačinu ažuriranja provjeri u profesorskoj prezentaciji;
+ovdje je bitna petlja: akcija → nagrada → ažuriranje procjene.</p>
+<h2 id="intuitivni-primjer-robot-i-uticnica">Intuitivni primjer: robot i utičnica</h2>
+<p>Zamisli malog robota u sobi koji mora doći do utičnice za punjenje. Kada je
+blizu zida, stanje je „blizu zida“, akcije su „idi naprijed“, „skreni
+lijevo“, „skreni desno“. Ako udari u zid, dobije negativnu nagradu; ako se
+približi utičnici, pozitivnu. Robot pamti da u nekim stanjima neke akcije
+vode ka boljim nagradama; s vremenom bira akcije s većom <code>Q</code>. Ovaj primjer je
+ilustrativni primjer za vježbu, ne profesorov zadatak.</p>
+<h2 id="kako-se-qsa-moze-azurirati-opsti-primjer">Kako se <code>Q(s,a)</code> može ažurirati — opšti primjer</h2>
+<p>U literaturi se često sreće zapis ažuriranja (opšta formula, ne obavezno
+profesorova):</p>
+<p>$$Q(s,a) \leftarrow Q(s,a) + \alpha \bigl[\, r + \gamma \max_{a'} Q(s',a') - Q(s,a) \bigr]$$</p>
+<p><strong>Čitanje formule, član po član (kao opšta literatura, za intuiciju):</strong></p>
+<ul>
+<li>$Q(s,a)$ je trenutna procjena vrijednosti akcije <code>a</code> u stanju <code>s</code>; lijeva
+  strana je nova procjena.</li>
+<li>$r$ je nagrada koju je okruženje upravo vratilo.</li>
+<li>$s'$ je novo stanje nakon akcije; $\max_{a'} Q(s',a')$ je najbolja
+  procjenjena vrijednost koju možemo dobiti <em>odatle</em> — tako se buduća
+  dobrobit „prenosi“ unazad.</li>
+<li>$\gamma$ je faktor popusta: koliko važne su buduće nagrade u odnosu na
+  sadašnju (0–1).</li>
+<li>$\alpha$ je brzina učenja (0–1): koliko se procjena pomjeri prema novoj
+  informaciji.</li>
+<li>Izraz u uglastim zagradama je <strong>greška procjene</strong> (razlika između onoga što
+  znamo i onoga što smo sad naučili); procjena se pomjeri za dio te greške.</li>
+</ul>
+<blockquote>
+<p><strong>Radni primjer (opšta ilustracija):</strong> Stanja 1, 2, 3 u hodniku; cilj je
+stanje 3 s nagradom $r = 10$. Učenik u stanju 1 izabere akciju „desno“,
+dobije $r = 0$ i stigne u stanje 2. Ako je $\alpha = 0.5$, $\gamma = 0.9$,
+a procjene su $Q(1,\text{desno}) = 0$ i $Q(2,\text{desno}) = 0$, prvi korak
+daje $Q(1,\text{desno}) = 0 + 0.5 \cdot (0 + 0.9 \cdot 0 - 0) = 0$. U
+sljedećem koraku, u stanju 2, agent bira „desno“, dobije $r = 10$ i stigne
+u stanje 3, pa je $Q(2,\text{desno}) = 0 + 0.5 \cdot (10 + 0.9 \cdot 0 - 0)
+= 5$. Kada se vratimo u stanje 1, sada je
+$\max_{a'} Q(2,a') = 5$, pa sljedeće ažuriranje
+$Q(1,\text{desno})$ prenosi dio te vrijednosti. Vremenom se dobra procjena
+„širi“ od cilja unazad. Ovaj primjer je opšta ilustracija mehanizma, ne
+profesorov zadatak; tačan zapis iz predmeta provjeri u prezentaciji.</p>
+</blockquote>
+<h2 id="kljucne-ideje">Ključne ideje</h2>
+<ul>
+<li>Agent ne dobija nužno tačan željeni izlaz za svaki korak — uči iz nagrada.</li>
+<li>Nagrada može stići kasnije, pa agent mora povezati akciju s kasnijom
+  posljedicom (problem odgođene nagrade).</li>
+<li>Q-learning je procjena <code>Q(s,a)</code>; detaljnu jednačinu provjeriti u profesorskoj
+  prezentaciji.</li>
+<li>Razlikovati <strong>istraživanje</strong> (isprobavanje novih akcija da se nauči više)
+  od <strong>iskorištavanja</strong> (biranje trenutno najbolje poznate akcije); prava
+  ravnoteža je dio umijeća RL-a (opšta ideja, ne profesorova formula).</li>
+</ul>
+<h2 id="ceste-zabune-i-kako-ih-izbjeci">Česte zabune i kako ih izbjeći</h2>
+<ol>
+<li><strong>„RL je isto što i nadgledano učenje s nagradama.“</strong> Nije: nadgledano
+   učenje ima tačan željeni izlaz za svaki primjer; RL daje samo nagradu, a
+   vezu akcija → posljedica agent mora sam otkriti, često s kašnjenjem.</li>
+<li><strong>„Q(s,a) je nagrada koju ću dobiti odmah.“</strong> Q-procjena obuhvata i
+   buduće nagrade (preko najbolje procjene iz novog stanja); nije samo
+   trenutna nagrada.</li>
+<li><strong>„Agent uvijek mora isprobati svaku akciju u svakom stanju.“</strong> U
+   principu da, ali u praksi se bira ravnoteža između istraživanja i
+   iskorištavanja; preskakanje istraživanja znači da agent može ostati pri
+   lošoj procjeni.</li>
+<li><strong>„Nagrada = oznaka.“</strong> Nagrada je povratna informacija o <em>posljedici</em>
+   akcije, ne tačan željeni izlaz za korak.</li>
+<li><strong>„Q-learning odmah daje optimalno ponašanje.“</strong> Procjene se grade
+   postepeno, korak po korak; za dobru politiku treba puno interakcija s
+   okruženjem.</li>
+<li><strong>„Svaka jednačina ažuriranja u literaturi je profesorova.“</strong> Ne vezuj se
+   za jedan zapis; tačan zapis koji se koristi u predmetu provjeri u
+   profesorskoj prezentaciji.</li>
+</ol>
+<h2 id="mini-kviz">Mini-kviz</h2>
+<ul>
+<li><strong>Pitanje 1:</strong> Šta Q-learning procjenjuje? <strong>Odgovor:</strong> Vrijednost akcije u
+  stanju, <code>Q(s,a)</code>.</li>
+<li><strong>Pitanje 2:</strong> Zašto agent ne dobija nužno oznaku tačnog izlaza za svaki
+  korak? <strong>Odgovor:</strong> Uči iz posljedica akcija i nagrada, a ne iz željenih
+  izlaza.</li>
+<li><strong>Pitanje 3:</strong> Navedi četiri osnovna pojma RL-a. <strong>Odgovor:</strong> Agent,
+  stanje, akcija i nagrada.</li>
+<li><strong>Pitanje 4:</strong> Šta se dešava nakon što agent izabere akciju?
+  <strong>Odgovor:</strong> Okruženje vrati nagradu i novo stanje, pa agent ažurira
+  procjenu <code>Q</code>.</li>
+<li><strong>Pitanje 5:</strong> Zašto nagrada može stići kasnije od akcije?
+  <strong>Odgovor:</strong> Posljedica akcije (npr. stizanje do cilja) može se vidjeti tek
+  nakon nekoliko koraka, pa agent mora povezati akciju s kasnijom nagradom.</li>
+<li><strong>Pitanje 6:</strong> Šta je problem odgođene nagrade? <strong>Odgovor:</strong> Teško je
+  znati koja ranija akcija je zaslužna za kasniju nagradu; Q-procjena rješava
+  to prenošenjem vrijednosti iz novog stanja unazad.</li>
+<li><strong>Pitanje 7:</strong> U opštem zapisu Q-ažuriranja, šta predstavlja $\gamma$?
+  <strong>Odgovor:</strong> Faktor popusta — koliko su buduće nagrade važne u odnosu na
+  sadašnju (opšta literatura).</li>
+<li><strong>Pitanje 8:</strong> Zašto agent ponekad isprobava akciju koja trenutno nije
+  najbolja procjena? <strong>Odgovor:</strong> Radi istraživanja — da otkrije bolje
+  procjene, umjesto da se odmah zaglavi na trenutno najboljoj poznatoj.</li>
+</ul>
+<h2 id="okvir-odgovora-na-pismenom-ispitu">Okvir odgovora na pismenom ispitu</h2>
+<p>Kada pitaš o RL-u i Q-learningu, koristi ovu strukturu:</p>
+<ol>
+<li><strong>Definicija:</strong> „RL je učenje ponašanja iz posljedica akcija: agent bira
+   akcije, okruženje vraća nagradu i novo stanje.“</li>
+<li><strong>Četiri pojma:</strong> agent, stanje, akcija, nagrada — svaki u jednoj
+   rečenici.</li>
+<li><strong>Petlja:</strong> stanje → izbor akcije → nagrada + novo stanje → ažuriranje
+   procjene <code>Q(s,a)</code>.</li>
+<li><strong>Zašto nije nadgledano:</strong> agent ne dobija tačan željeni izlaz za svaki
+   korak; nagrada može kasniti.</li>
+<li><strong>Ideja Q-ažuriranja:</strong> nova informacija (nagrada + buduća vrijednost iz
+   novog stanja) postepeno popravlja <code>Q</code>; tačnu jednačinu iz predmeta
+   navedi prema profesorskoj prezentaciji i napomeni da je to izvor, a ne
+   generalnost.</li>
+</ol>
+<h2 id="za-ponavljanje">Za ponavljanje</h2>
+<ul>
+<li>[ ] Znam objasniti RL kao učenje iz posljedica akcija.</li>
+<li>[ ] Znam definirati agenta, stanje, akciju i nagradu.</li>
+<li>[ ] Znam opisati petlju učenja: akcija → nagrada + novo stanje →
+      ažuriranje <code>Q(s,a)</code>.</li>
+<li>[ ] Znam objasniti zašto RL nije nadgledano učenje i šta je problem
+      odgođene nagrade.</li>
+<li>[ ] Znam da Q-learning procjenjuje vrijednost akcije u stanju i da tačnu
+      jednačinu provjerim u prezentaciji.</li>
+<li>[ ] Razlikujem istraživanje od iskorištavanja (opšta ideja).</li>
+<li>[ ] Mogu napisati odgovor na ispitu koristeći okvir iz ove lekcije.</li>
+</ul>
+<h2 id="izvori">Izvori</h2>
+<ul>
+<li><strong>Profesor (P-A):</strong> <code>Prezentacije/IS_10_Reinforcement_learning.pdf</code>,
+  str. 5–23 i 32–33.</li>
+</ul>
+<h2 id="dalje">Dalje</h2>
+<ul>
+<li><a href="../../SAZETAK_KLJUCNIH_KONCEPATA/#5-regresija-rl-i-q-learning">Sažetak — regresija, RL i Q-learning</a></li>
+<li><a href="../07_FUZZY_LOGIKA/">Sljedeća lekcija — fuzzy logika</a></li>
+<li><a href="../../GLOSAR/">Glosar</a></li>
+<li><a href="../">Indeks lekcija</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/jquery-3.6.0.min.js"></script>
+        <script src="../../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../javascripts/mermaid-runtime.js" type="module"></script>
+        <script src="../../javascripts/math-runtime.js" type="module"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>03. Klasifikacija: KNN, Bayes i SVM - Inteligentni sistemi — vodič i sažetak</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        <link href="../../sidebar-overflow.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Inteligentni sistemi — vodič i sažetak</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href="../.." class="nav-link">Početna</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../VODIC_ZA_UCENJE/" class="nav-link">Vodič za učenje</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">Sažetak ključnih koncepata</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../GLOSAR/" class="nav-link">Glosar</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../FORMULE/" class="nav-link">Formule</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_SVE/" class="nav-link">Potpuna transkripcija prezentacija</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_ZA_ISPIT/" class="nav-link">Vodič za učenje za ispit</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../pitanja-odgovori/ispitna-pitanja-i-odgovori/" class="nav-link">Pitanja i odgovori za ispit</a>
+                            </li>
+                            <li class="dropdown active">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Lekcije po konceptima <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Pregled lekcija</a>
+</li>
+                                    
+<li>
+    <a href="../01_MASINSKO_UCENJE/" class="dropdown-item">01. Mašinsko učenje</a>
+</li>
+                                    
+<li>
+    <a href="../02_GRUPISANJE_KMEANS_FCM/" class="dropdown-item">02. Grupisanje: K-means i FCM</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active">03. Klasifikacija: KNN, Bayes i SVM</a>
+</li>
+                                    
+<li>
+    <a href="../04_NEURONSKE_MREZE/" class="dropdown-item">04. Neuronske mreže</a>
+</li>
+                                    
+<li>
+    <a href="../05_UCENJE_NM_BP/" class="dropdown-item">05. Učenje NM i BP</a>
+</li>
+                                    
+<li>
+    <a href="../06_RL_QLEARNING/" class="dropdown-item">06. RL i Q-learning</a>
+</li>
+                                    
+<li>
+    <a href="../07_FUZZY_LOGIKA/" class="dropdown-item">07. Fuzzy logika</a>
+</li>
+                                    
+<li>
+    <a href="../08_ANFIS/" class="dropdown-item">08. ANFIS</a>
+</li>
+                                    
+<li>
+    <a href="../09_GENETSKI_ALGORITAM/" class="dropdown-item">09. Genetski algoritam</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../02_GRUPISANJE_KMEANS_FCM/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../04_NEURONSKE_MREZE/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#lekcija-03-klasifikacija-knn-bayesbk-i-svm" class="nav-link">Lekcija 03 — Klasifikacija: KNN, Bayes/BK i SVM</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#jednostavno-objasnjenje" class="nav-link">Jednostavno objašnjenje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#koji-problem-rjesava-i-sta-su-ulazizlaz" class="nav-link">Koji problem rješava i šta su ulaz/izlaz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#knn-glasanje-susjeda" class="nav-link">KNN — glasanje susjeda</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#bayesbk-vjerovatnosni-model" class="nav-link">Bayes/BK — vjerovatnosni model</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#svm-granica-s-najvecom-marginom" class="nav-link">SVM — granica s najvećom marginom</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#ceste-zabune-i-kako-ih-izbjeci" class="nav-link">Česte zabune i kako ih izbjeći</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#mini-kviz" class="nav-link">Mini-kviz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#okvir-odgovora-na-pismenom-ispitu" class="nav-link">Okvir odgovora na pismenom ispitu</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#za-ponavljanje" class="nav-link">Za ponavljanje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#izvori" class="nav-link">Izvori</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#dalje" class="nav-link">Dalje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="lekcija-03-klasifikacija-knn-bayesbk-i-svm">Lekcija 03 — Klasifikacija: KNN, Bayes/BK i SVM</h1>
+<blockquote>
+<p><strong>Svrha:</strong> razumjeti tri glavna klasifikatora iz predmeta — KNN (glasanje
+susjeda), Bayes/BK (vjerovatnosni model) i SVM (margina + kernel) —
+uključujući razliku hard i soft margine. Posebno je važno znati <em>šta</em> radi
+kernel i zašto se hard-margin uslov opisuje kao podržavajuća teorija, a ne
+kao doslovna formulacija opaženog ispitnog pitanja.</p>
+</blockquote>
+<h2 id="jednostavno-objasnjenje">Jednostavno objašnjenje</h2>
+<p>Klasifikacija (classification) je nadgledan zadatak: model uči iz označenih
+primjera i za <strong>novi uzorak</strong> bira jednu klasu iz skupa mogućnosti. Dok je
+grupisanje (lekcija 02) otkrivalo grupe bez oznaka, ovdje oznake <strong>postoje</strong> i
+model ih koristi za učenje.</p>
+<p>Tri metode iz predmeta imaju različitu osnovnu ideju:</p>
+<table>
+<thead>
+<tr>
+<th>Metoda</th>
+<th>Jednostavna ideja</th>
+<th>Prednost / ograničenje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>KNN</strong></td>
+<td>Gledaj <code>k</code> najbližih poznatih uzoraka i glasaj.</td>
+<td>Jednostavan; izbor <code>k</code> i mjere udaljenosti utiču na rezultat.</td>
+</tr>
+<tr>
+<td><strong>Bayes/BK</strong></td>
+<td>Kombinuj podatke i vjerovatnosni model klasa.</td>
+<td>Koristan kada su model i pretpostavke prikladni.</td>
+</tr>
+<tr>
+<td><strong>SVM</strong></td>
+<td>Nađi granicu koja razdvaja klase uz što veću marginu.</td>
+<td>Dobar za jasnu granicu; kernel pomaže kod nelinearnosti.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="koji-problem-rjesava-i-sta-su-ulazizlaz">Koji problem rješava i šta su ulaz/izlaz</h2>
+<ul>
+<li><strong>Problem:</strong> za novi neoznačeni uzorak odrediti klasu, koristeći znanje iz
+  označenih primjera.</li>
+<li><strong>Ulaz:</strong> osobine uzorka (brojevi) + oznake klasa u skupu za učenje.</li>
+<li><strong>Izlaz:</strong> jedna klasa (npr. „položio“ / „pao“).</li>
+</ul>
+<blockquote>
+<p><strong>Intuitivni primjer:</strong> Zamisli dvije grupe učenika („položio“ i „pao“)
+opisane brojem sati učenja i brojem riješenih zadataka. Novi učenik dođe s
+tim brojevima; klasifikator treba reći kojoj grupi pripada. Sva tri
+klasifikatora daju istu vrstu odgovora (klasu), ali svaki na svoj način.</p>
+</blockquote>
+<h2 id="knn-glasanje-susjeda">KNN — glasanje susjeda</h2>
+<p>KNN (k-nearest neighbours — <code>k</code> najbližih susjeda) <strong>ne gradi poseban model</strong>:
+za novi uzorak gleda <code>k</code> najbližih poznatih uzoraka i klasu određuje većinom
+glasova.</p>
+<p>Postupak:</p>
+<ol>
+<li>Odredi udaljenost novog uzorka do <strong>svih</strong> označenih uzoraka.</li>
+<li>Izaberi <code>k</code> najbližih (npr. <code>k = 3</code>).</li>
+<li>Klasa koja je najčešća među tih <code>k</code> susjeda postaje odgovor.</li>
+</ol>
+<blockquote>
+<p><strong>Opšti primjer — radni primjer:</strong> Poznati uzorci: A(1, 1) klasa X,
+B(1, 2) klasa X, C(3, 3) klasa Y. Novi uzorak je N(1.5, 1.5). Udaljenosti:
+do A ≈ 0.7, do B ≈ 0.7, do C ≈ 2.1. Za <code>k = 2</code> najbliži su A i B — oba su
+klasa X, pa novi uzorak dobija klasu X. Ovaj primjer je ilustracija za
+vježbu, ne profesorov zadatak.</p>
+</blockquote>
+<p>Kako <code>k</code> utiče? <strong>Mali <code>k</code></strong> je osjetljiviji na šum (jedan neobičan susjed
+može presuditi); <strong>veliki <code>k</code></strong> može izgubiti lokalni obrazac (glasaju i
+udaljeni uzorci). Izbor <code>k</code> i mjere udaljenosti utiču na rezultat.</p>
+<h2 id="bayesbk-vjerovatnosni-model">Bayes/BK — vjerovatnosni model</h2>
+<p>Bayes/BK (bayesov klasifikator) klasifikuje tako što <strong>kombinuje podatke s
+vjerovatnosnim modelom klasa</strong>: procjenjuje koliko je vjerovatno da uzorak
+pripada svakoj klasi, pa bira najvjerovatniju.</p>
+<blockquote>
+<p><strong>Opšti primjer:</strong> Ako iz podataka vidimo da 90 % učenika koji su riješili
+više od 20 zadataka polaže, onda za novog učenika s 25 riješenih zadataka
+model procjenjuje veliku vjerovatnoću klase „položio“. Model je koristan
+kada su pretpostavke prikladne (npr. kada osobine stvarno nose informaciju
+o klasi).</p>
+</blockquote>
+<p>Važno: Bayes/BK ne garantuje tačnost „sam od sebe“ — vrijednost mu zavisi od
+toga koliko su model i pretpostavke prikladni podacima.</p>
+<h2 id="svm-granica-s-najvecom-marginom">SVM — granica s najvećom marginom</h2>
+<p>SVM (support vector machine — metoda potpornih vektora) traži razdvajajuću
+<strong>hiperravan</strong> (u 2D: pravu liniju) koja razdvaja klase uz <strong>što veću
+marginu</strong> — razmak između granice i najbližih uzoraka.</p>
+<ul>
+<li>Uzorci koji leže na granici margine zovu se <strong>podržavajući vektori</strong>
+  (support vectors); oni su najbliži granici i odlučujući za njen položaj.</li>
+<li>Za savršeno razdvojive podatke govorimo o <strong>hard margini</strong> (tvrdi razmak):
+  granica razdvaja sve uzorke bez greške.</li>
+<li>Kada podaci nisu savršeno razdvojivi, <strong>soft margina</strong> (meki razmak)
+  dozvoljava određena kršenja <strong>uz odgovarajuću kaznu</strong>; to ne znači da je
+  svaka greška slobodno prihvatljiva.</li>
+</ul>
+<h3 id="sta-radi-kernel">Šta radi kernel</h3>
+<p>Nelinearni problemi se ne mogu riješiti jednom pravom linijom u originalnom
+prostoru. Ideja kernela: preslikaj podatke u <strong>prostor osobina</strong> (feature
+space) u kojem granica postaje linearna, a uz to izračunaj potrebne
+vrijednosti <strong>bez eksplicitnog građenja tog prostora</strong>.</p>
+<p>$$K(x_i, x_j) = \Phi(x_i) \cdot \Phi(x_j)$$</p>
+<p><strong>Čitanje formule, član po član:</strong></p>
+<ul>
+<li>$x_i$ i $x_j$ su dva ulazna uzorka (indeksi $i$ i $j$ ih razlikuju).</li>
+<li>$\Phi$ je preslikavanje u prostor osobina; $\Phi(x_i)$ je preslikana
+  verzija uzorka $x_i$.</li>
+<li>$\cdot$ je skalarni proizvod (dot product) — broj koji mjeri sličnost
+  dvaju vektora.</li>
+<li>$K$ je kernel: rezultat je skalarni proizvod preslikanih uzoraka. Zbog
+  posebnog izbora $\Phi$, ovaj rezultat možemo izračunati direktno iz
+  originalnih uzoraka, iako ne gradimo preslikani prostor eksplicitno. Time
+  SVM može modelirati nelinearnu granicu uz prihvatljiv računski trošak.</li>
+</ul>
+<blockquote>
+<p><strong>Intuitivni primjer:</strong> zamisli da su podaci razdvojeni kružnicom — nijedna
+prava linija ih ne razdvaja. Preslikavanje „dodaj udaljenost od centra kao
+novu osobinu“ pretvara krug u pravu granicu u novom prostoru. Kernel to
+radi implicitno, bez crtanja novog prostora.</p>
+</blockquote>
+<h3 id="hard-margin-podrzavajuca-teorija">Hard margin — podržavajuća teorija</h3>
+<p>Kao P-A podržavajuća teorija za idealan (hard-margin) slučaj može se navesti
+uslov:</p>
+<p>$$y_i \bigl(w \cdot \Phi(x_i) + b\bigr) \geq 1$$</p>
+<p><strong>Čitanje formule, član po član:</strong></p>
+<ul>
+<li>$y_i$ je klasa uzorka $x_i$, zapisana kao $+1$ ili $-1$ (dakle dva znaka,
+  ne broj po veličini).</li>
+<li>$w$ je vektor težina granice, $b$ pomak (bias).</li>
+<li>$w \cdot \Phi(x_i) + b$ je „bod“ (skor) uzorka na granici u preslikanom
+  prostoru; predznak tog boda govori na kojoj strani granice je uzorak.</li>
+<li>Množenje s $y_i$ „poravnava“ znakove: za ispravno klasifikovan uzorak
+  proizvod je pozitivan (oba znaka se slažu). Uslov da je proizvod <strong>≥ 1</strong>
+  znači da uzorak ne smije biti samo na ispravnoj strani, nego i na
+  sigurnoj udaljenosti — to je margin.</li>
+</ul>
+<p><strong>Važno:</strong> ovaj uslov je idealna/hard-margin teorija kao podrška za
+razumijevanje, <strong>ne doslovna formulacija opaženog Q1</strong>. Opaženi Q1 pita
+nelinearni SVM, problem učenja i kerneli; jedan papir nije dokaz da se
+pitanje ponavlja.</p>
+<h2 id="ceste-zabune-i-kako-ih-izbjeci">Česte zabune i kako ih izbjeći</h2>
+<ol>
+<li><strong>„Kernel je poseban klasifikator.“</strong> Nije. Kernel je tehnika unutar SVM-a
+   kojom se računa skalarni proizvod u preslikanom prostoru; izbor kernela
+   mijenja kako SVM traži granicu.</li>
+<li><strong>„Hard margin = uvijek bolja.“</strong> Hard margin vrijedi samo za savršeno
+   razdvojive podatke. Za stvarne, preklapajuće podatke soft margin s kaznom
+   je smislenija.</li>
+<li><strong>„Soft margin = svaka greška je OK.“</strong> Nije. Greške se dozvoljavaju uz
+   odgovarajuću kaznu; cilj je i dalje mala greška i velika margina.</li>
+<li><strong>„KNN ne treba pripremu podataka.“</strong> Mjera udaljenosti zavisi od skale
+   osobina; različite skale mogu iskriviti udaljenosti, pa se osobine često
+   normiraju (opšti savjet).</li>
+<li><strong>„Mali k je uvijek bolji.“</strong> Nije: mali <code>k</code> je osjetljiviji na šum, a
+   veliki može izgubiti lokalni obrazac. <code>k</code> se bira po zadatku.</li>
+<li><strong>„Vidi SVM jednačinu → to je tačno pitanje s ispita.“</strong> Ne. Q1 se odnosi
+   na nelinearni SVM, problem učenja i kerneli; hard-margin izraz je P-A
+   podržavajuća teorija.</li>
+</ol>
+<h2 id="mini-kviz">Mini-kviz</h2>
+<ul>
+<li><strong>Pitanje 1:</strong> Koja metoda glasa među susjedima? <strong>Odgovor:</strong> KNN.</li>
+<li><strong>Pitanje 2:</strong> Čemu služi kernel? <strong>Odgovor:</strong> Omogućava SVM-u da modelira
+  nelinearnost preko skalarnog proizvoda u preslikanom prostoru, bez
+  eksplicitnog građenja tog prostora.</li>
+<li><strong>Pitanje 3:</strong> Šta su podržavajući vektori? <strong>Odgovor:</strong> Uzorci koji leže
+  na granici margine i praktično određuju položaj granice.</li>
+<li><strong>Pitanje 4:</strong> Kada hard margin nema smisla? <strong>Odgovor:</strong> Kada podaci nisu
+  savršeno razdvojivi; tada se koristi soft margin s kaznama.</li>
+<li><strong>Pitanje 5:</strong> Šta kod KNN-a znači „mali k“? <strong>Odgovor:</strong> Gleda se malo
+  susjeda, pa je odluka osjetljivija na šum.</li>
+<li><strong>Pitanje 6:</strong> U formuli $K(x_i, x_j) = \Phi(x_i) \cdot \Phi(x_j)$, šta je
+  $\Phi$? <strong>Odgovor:</strong> Preslikavanje uzoraka u prostor osobina.</li>
+<li><strong>Pitanje 7:</strong> Šta kaže uslov
+  $y_i (w \cdot \Phi(x_i) + b) \geq 1$ u tvrdom slučaju? <strong>Odgovor:</strong> Uzorak
+  mora biti ne samo na ispravnoj strani granice nego i na sigurnoj
+  udaljenosti (margini); to je idealna/hard-margin teorija.</li>
+<li><strong>Pitanje 8:</strong> Kako Bayes/BK klasifikator bira klasu? <strong>Odgovor:</strong>
+  Kombinuje podatke s vjerovatnosnim modelom klasa i bira najvjerovatniju
+  klasu.</li>
+</ul>
+<h2 id="okvir-odgovora-na-pismenom-ispitu">Okvir odgovora na pismenom ispitu</h2>
+<p>Za pitanje o klasifikatorima (posebno SVM) koristi ovu strukturu:</p>
+<ol>
+<li><strong>Definicija problema:</strong> „Klasifikacija je nadgledan zadatak: na osnovu
+   označenih primjera model bira klasu za novi uzorak.“</li>
+<li><strong>Metoda:</strong> za SVM navedi cilj — naći granicu s najvećom marginom; za KNN
+   glasanje <code>k</code> najbližih; za Bayes/BK vjerovatnosni model.</li>
+<li><strong>Kernel:</strong> napiši $K(x_i, x_j) = \Phi(x_i) \cdot \Phi(x_j)$ i objasni
+   svaki član: preslikavanje $\Phi$, skalarni proizvod, implicitno računanje
+   bez građenja prostora.</li>
+<li><strong>Hard/soft margin:</strong> hard uslov $y_i (w \cdot \Phi(x_i) + b) \geq 1$
+   navedi kao <strong>P-A podržavajuću teoriju</strong> za idealan slučaj; soft margin
+   objasni kao dozvolu kršenja uz kaznu.</li>
+<li><strong>Zatvaranje:</strong> daj po jedan primjer upotrebe i napomeni da je opaženi Q1
+   (nelinearni SVM, problem učenja, kerneli) jedan papir, ne dokaz
+   ponavljanja.</li>
+</ol>
+<h2 id="za-ponavljanje">Za ponavljanje</h2>
+<ul>
+<li>[ ] Znam objasniti koji problem klasifikacija rješava i da je nadgledana.</li>
+<li>[ ] Mogu ispričati KNN: udaljenost → <code>k</code> najbližih → glasanje.</li>
+<li>[ ] Znam napisati i pročitati $K(x_i,x_j) = \Phi(x_i) \cdot \Phi(x_j)$.</li>
+<li>[ ] Znam razliku hard/soft margine i kada koja ima smisla.</li>
+<li>[ ] Znam da je $y_i(w \cdot \Phi(x_i)+b) \geq 1$ P-A podržavajuća teorija,
+      a ne doslovno pitanje s ispita.</li>
+<li>[ ] Razlikujem KNN, Bayes/BK i SVM po osnovnoj ideji.</li>
+<li>[ ] Mogu napisati odgovor na ispitu koristeći okvir iz ove lekcije.</li>
+</ul>
+<h2 id="izvori">Izvori</h2>
+<ul>
+<li><strong>Profesor (P-A):</strong> <code>Prezentacije/IS_4_Metode_klasifikacije_KNN_BK_SVM.pdf</code>,
+  str. 7–30 i 47–55.</li>
+<li><strong>Opaženo pitanje:</strong> jedini verificirani papir <code>Test/FB_IMG_1581368846662.jpg</code>,
+  slika, Q1 (nelinearni SVM, problem učenja i kerneli). Jedan papir nije dokaz
+  ponavljanja; hard-margin izraz gore je P-A podržavajuća teorija, ne doslovna
+  formulacija opaženog Q1.</li>
+<li><strong>Formule:</strong> <a href="../../FORMULE/#svm-i-kernel">SVM i kernel</a>.</li>
+</ul>
+<h2 id="dalje">Dalje</h2>
+<ul>
+<li><a href="../../SAZETAK_KLJUCNIH_KONCEPATA/#3-klasifikatori">Sažetak — klasifikatori</a></li>
+<li><a href="../04_NEURONSKE_MREZE/">Sljedeća lekcija — neuronske mreže</a></li>
+<li><a href="../../FORMULE/">Formule</a></li>
+<li><a href="../../GLOSAR/">Glosar</a></li>
+<li><a href="../">Indeks lekcija</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/jquery-3.6.0.min.js"></script>
+        <script src="../../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../javascripts/mermaid-runtime.js" type="module"></script>
+        <script src="../../javascripts/math-runtime.js" type="module"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

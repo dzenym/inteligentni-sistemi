@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Glosar - Inteligentni sistemi — vodič i sažetak</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        <link href="../sidebar-overflow.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Inteligentni sistemi — vodič i sažetak</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href=".." class="nav-link">Početna</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../VODIC_ZA_UCENJE/" class="nav-link">Vodič za učenje</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">Sažetak ključnih koncepata</a>
+                            </li>
+                            <li class="navitem active">
+                                <a href="./" class="nav-link">Glosar</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../FORMULE/" class="nav-link">Formule</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../PREZENTACIJE_SVE/" class="nav-link">Potpuna transkripcija prezentacija</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../PREZENTACIJE_ZA_ISPIT/" class="nav-link">Vodič za učenje za ispit</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../pitanja-odgovori/ispitna-pitanja-i-odgovori/" class="nav-link">Pitanja i odgovori za ispit</a>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Lekcije po konceptima <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../LEKCIJE/" class="dropdown-item">Pregled lekcija</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/01_MASINSKO_UCENJE/" class="dropdown-item">01. Mašinsko učenje</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/02_GRUPISANJE_KMEANS_FCM/" class="dropdown-item">02. Grupisanje: K-means i FCM</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/03_KLASIFIKACIJA_SVM/" class="dropdown-item">03. Klasifikacija: KNN, Bayes i SVM</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/04_NEURONSKE_MREZE/" class="dropdown-item">04. Neuronske mreže</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/05_UCENJE_NM_BP/" class="dropdown-item">05. Učenje NM i BP</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/06_RL_QLEARNING/" class="dropdown-item">06. RL i Q-learning</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/07_FUZZY_LOGIKA/" class="dropdown-item">07. Fuzzy logika</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/08_ANFIS/" class="dropdown-item">08. ANFIS</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/09_GENETSKI_ALGORITAM/" class="dropdown-item">09. Genetski algoritam</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../FORMULE/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#glosar-inteligentni-sistemi" class="nav-link">Glosar: Inteligentni sistemi</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#anfis" class="nav-link">ANFIS</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#bayesbk" class="nav-link">Bayes/BK</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#centroid-i-defazifikacija" class="nav-link">Centroid i defazifikacija</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#cnn" class="nav-link">CNN</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#fuzzy-c-means" class="nav-link">Fuzzy C-means</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#fuzzy-implikacija" class="nav-link">Fuzzy implikacija</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#ga-i-genetski-algoritam" class="nav-link">GA i genetski algoritam</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#hopfield-mreza" class="nav-link">Hopfield mreža</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#kernel" class="nav-link">Kernel</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#knn" class="nav-link">KNN</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#klasifikacija" class="nav-link">Klasifikacija</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#k-means" class="nav-link">K-means</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#mlp" class="nav-link">MLP</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#nadgledano-i-nenadgledano-ucenje" class="nav-link">Nadgledano i nenadgledano učenje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#perceptron" class="nav-link">Perceptron</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#q-learning-i-rl" class="nav-link">Q-learning i RL</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#rbf" class="nav-link">RBF</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#regresija" class="nav-link">Regresija</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#soft-margin" class="nav-link">Soft margin</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#svm" class="nav-link">SVM</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="glosar-inteligentni-sistemi">Glosar: Inteligentni sistemi</h1>
+<p>Ovo je kratka mapa pojmova za učenje, a ne zamjena za predavanja. Profesorove
+prezentacije i verificirani izvori ispita su autoritativni, dok je studentski
+materijal samo podrška; ne zaključuj učestalost pitanja iz opaženih primjera.</p>
+<h2 id="anfis">ANFIS</h2>
+<p>ANFIS je adaptivni neuro-fuzzy sistem koji spaja fuzzy pravila i neuronsko učenje. Parametre prilagođava na osnovu podataka.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#7-anfis">Sažetak — ANFIS</a></p>
+<h2 id="bayesbk">Bayes/BK</h2>
+<p>Bayes/BK kombinuje podatke sa vjerovatnosnim modelom klasa. Koristi se za klasifikaciju kada su model i pretpostavke prikladni.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#3-klasifikatori">Sažetak — klasifikatori</a></p>
+<h2 id="centroid-i-defazifikacija">Centroid i defazifikacija</h2>
+<p>Centroid, odnosno težište, pretvara fuzzy izlaz u jednu crisp vrijednost. To je jedna od važnih metoda defazifikacije.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#6-fuzzy-logika-i-zakljucivanje">Sažetak — fuzzy logika i zaključivanje</a></p>
+<h2 id="cnn">CNN</h2>
+<p>CNN je neuronska mreža sa lokalnim konvolucionim vezama i dijeljenim parametrima. Korisna je kada susjedni dijelovi ulaza nose lokalni obrazac.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#4-neuronske-mreze-sta-je-sta">Sažetak — neuronske mreže</a></p>
+<h2 id="fuzzy-c-means">Fuzzy C-means</h2>
+<p>Fuzzy C-means (FCM) svakom uzorku dodjeljuje stepen pripadnosti svakoj grupi. Pripadnosti su između 0 i 1 i za jedan uzorak se sabiraju na 1.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#2-grupisanje-k-means-i-fuzzy-c-means">Sažetak — grupisanje</a></p>
+<h2 id="fuzzy-implikacija">Fuzzy implikacija</h2>
+<p>Fuzzy implikacija određuje kako se vrijednosti prethodnika i posljedice kombinuju. Primjeri interpretacija su Mamdani, Product, Zadeh i Lukasiewicz.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#6-fuzzy-logika-i-zakljucivanje">Sažetak — fuzzy logika i zaključivanje</a></p>
+<h2 id="ga-i-genetski-algoritam">GA i genetski algoritam</h2>
+<p>GA radi sa populacijom kandidata i funkcijom fitness, a koristi selekciju, ukrštanje i mutaciju. Petlja se ponavlja do kriterija zaustavljanja.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#8-genetski-algoritam">Sažetak — genetski algoritam</a></p>
+<h2 id="hopfield-mreza">Hopfield mreža</h2>
+<p>Hopfield mreža je povratno povezana neuronska mreža. U obrađenom modelu težine su simetrične.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#4-neuronske-mreze-sta-je-sta">Sažetak — neuronske mreže</a></p>
+<h2 id="kernel">Kernel</h2>
+<p>Kernel računa skalarni proizvod u preslikanom prostoru bez njegovog eksplicitnog građenja. SVM-u tako omogućava modeliranje nelinearnosti.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#3-klasifikatori">Sažetak — klasifikatori</a></p>
+<h2 id="knn">KNN</h2>
+<p>KNN klasifikuje uzorak prema klasama njegovih k najbližih susjeda. Vrijednost k utiče na odluku.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#3-klasifikatori">Sažetak — klasifikatori</a></p>
+<h2 id="klasifikacija">Klasifikacija</h2>
+<p>Klasifikacija bira jednu klasu za ulazni uzorak. Za razliku od regresije, izlaz nije brojčana vrijednost.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#1-velika-slika">Sažetak — velika slika</a></p>
+<h2 id="k-means">K-means</h2>
+<p>K-means praktično dodjeljuje uzorak jednoj najbližoj grupi. Metoda traži grupe bez unaprijed poznatih oznaka.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#2-grupisanje-k-means-i-fuzzy-c-means">Sažetak — grupisanje</a></p>
+<h2 id="mlp">MLP</h2>
+<p>MLP je mreža sa više slojeva povezanih neurona. Skriveni slojevi omogućavaju složenije nelinearne funkcije.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#4-neuronske-mreze-sta-je-sta">Sažetak — neuronske mreže</a></p>
+<h2 id="nadgledano-i-nenadgledano-ucenje">Nadgledano i nenadgledano učenje</h2>
+<p>Nadgledano učenje koristi ulaz i poznati željeni izlaz, dok nenadgledano koristi samo ulaze bez oznaka. Prvo često rješava klasifikaciju ili regresiju, a drugo grupisanje.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#1-velika-slika">Sažetak — velika slika</a></p>
+<h2 id="perceptron">Perceptron</h2>
+<p>Perceptron je jednostavan neuron sa linearnom odlukom. Predstavlja osnovu za razumijevanje složenijih neuronskih mreža.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#4-neuronske-mreze-sta-je-sta">Sažetak — neuronske mreže</a></p>
+<h2 id="q-learning-i-rl">Q-learning i RL</h2>
+<p>Učenje potkrepljivanjem (RL) uči ponašanje iz stanja, akcija i nagrada. Q-learning procjenjuje vrijednost izbora akcije u stanju, često kao <code>Q(s,a)</code>.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#5-regresija-rl-i-q-learning">Sažetak — regresija, RL i Q-learning</a></p>
+<h2 id="rbf">RBF</h2>
+<p>RBF mreža koristi radijalne bazne funkcije čiji odziv zavisi od udaljenosti od centara. Može se koristiti za klasifikaciju i druge modele.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#4-neuronske-mreze-sta-je-sta">Sažetak — neuronske mreže</a></p>
+<h2 id="regresija">Regresija</h2>
+<p>Regresija daje brojčanu vrijednost kao izlaz. Time se razlikuje od klasifikacije, koja bira klasu.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#5-regresija-rl-i-q-learning">Sažetak — regresija, RL i Q-learning</a></p>
+<h2 id="soft-margin">Soft margin</h2>
+<p>Soft margin dozvoljava određena kršenja granice kada podaci nisu savršeno razdvojivi. Kršenja se uključuju uz odgovarajuću kaznu.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#3-klasifikatori">Sažetak — klasifikatori</a></p>
+<h2 id="svm">SVM</h2>
+<p>SVM traži razdvajajuću granicu sa što većom marginom između klasa. Kernel pomaže kada je granica nelinearna.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#3-klasifikatori">Sažetak — klasifikatori</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/jquery-3.6.0.min.js"></script>
+        <script src="../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../javascripts/mermaid-runtime.js" type="module"></script>
+        <script src="../javascripts/math-runtime.js" type="module"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

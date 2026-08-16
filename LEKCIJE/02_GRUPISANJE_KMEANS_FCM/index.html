@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>02. Grupisanje: K-means i FCM - Inteligentni sistemi — vodič i sažetak</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        <link href="../../sidebar-overflow.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Inteligentni sistemi — vodič i sažetak</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href="../.." class="nav-link">Početna</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../VODIC_ZA_UCENJE/" class="nav-link">Vodič za učenje</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">Sažetak ključnih koncepata</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../GLOSAR/" class="nav-link">Glosar</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../FORMULE/" class="nav-link">Formule</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_SVE/" class="nav-link">Potpuna transkripcija prezentacija</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_ZA_ISPIT/" class="nav-link">Vodič za učenje za ispit</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../pitanja-odgovori/ispitna-pitanja-i-odgovori/" class="nav-link">Pitanja i odgovori za ispit</a>
+                            </li>
+                            <li class="dropdown active">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Lekcije po konceptima <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Pregled lekcija</a>
+</li>
+                                    
+<li>
+    <a href="../01_MASINSKO_UCENJE/" class="dropdown-item">01. Mašinsko učenje</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active">02. Grupisanje: K-means i FCM</a>
+</li>
+                                    
+<li>
+    <a href="../03_KLASIFIKACIJA_SVM/" class="dropdown-item">03. Klasifikacija: KNN, Bayes i SVM</a>
+</li>
+                                    
+<li>
+    <a href="../04_NEURONSKE_MREZE/" class="dropdown-item">04. Neuronske mreže</a>
+</li>
+                                    
+<li>
+    <a href="../05_UCENJE_NM_BP/" class="dropdown-item">05. Učenje NM i BP</a>
+</li>
+                                    
+<li>
+    <a href="../06_RL_QLEARNING/" class="dropdown-item">06. RL i Q-learning</a>
+</li>
+                                    
+<li>
+    <a href="../07_FUZZY_LOGIKA/" class="dropdown-item">07. Fuzzy logika</a>
+</li>
+                                    
+<li>
+    <a href="../08_ANFIS/" class="dropdown-item">08. ANFIS</a>
+</li>
+                                    
+<li>
+    <a href="../09_GENETSKI_ALGORITAM/" class="dropdown-item">09. Genetski algoritam</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../01_MASINSKO_UCENJE/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../03_KLASIFIKACIJA_SVM/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#lekcija-02-grupisanje-k-means-i-fuzzy-c-means" class="nav-link">Lekcija 02 — Grupisanje: K-means i fuzzy C-means</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#jednostavno-objasnjenje" class="nav-link">Jednostavno objašnjenje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#koji-problem-rjesava-i-sta-su-ulazizlaz" class="nav-link">Koji problem rješava i šta su ulaz/izlaz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#k-means-postupak-korak-po-korak" class="nav-link">K-means: postupak korak po korak</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#fcm-stepeni-pripadnosti-i-dva-uslova" class="nav-link">FCM: stepeni pripadnosti i dva uslova</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#poreenje-k-means-naspram-fcm" class="nav-link">Poređenje: K-means naspram FCM</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#ceste-zabune-i-kako-ih-izbjeci" class="nav-link">Česte zabune i kako ih izbjeći</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#mini-kviz" class="nav-link">Mini-kviz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#okvir-odgovora-na-pismenom-ispitu" class="nav-link">Okvir odgovora na pismenom ispitu</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#za-ponavljanje" class="nav-link">Za ponavljanje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#izvori" class="nav-link">Izvori</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#dalje" class="nav-link">Dalje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="lekcija-02-grupisanje-k-means-i-fuzzy-c-means">Lekcija 02 — Grupisanje: K-means i fuzzy C-means</h1>
+<blockquote>
+<p><strong>Svrha:</strong> razumjeti kako nenadgledano učenje grupiše podatke bez oznaka,
+korak po korak razumjeti K-means algoritam i po čemu se oštra K-means
+pripadnost razlikuje od fuzzy C-means (FCM) pripadnosti, uključujući uslove
+na stepene pripadnosti $\mu_{ik}$.</p>
+</blockquote>
+<h2 id="jednostavno-objasnjenje">Jednostavno objašnjenje</h2>
+<p>Grupisanje (clustering) ima zadatak: date su tačke (uzorci) <strong>bez oznaka</strong>, a
+sistem treba da pronađe slične grupe. Niko ne kaže sistemu koliko ima
+„pravih“ grupa ni koja tačka pripada kojoj; sistem sam zaključuje iz
+položaja tačaka.</p>
+<blockquote>
+<p><strong>Intuitivni primjer:</strong> Zamisli da u prostoriji sjedi deset učenika i da
+želiš podijeliti stolove po visini, ali ti niko nije rekao ko je visok, ko
+nizak. Pogledaš i vidiš da se ljudi prirodno raspoređuju u dvije skupine —
+viši lijevo, niži desno. To je grupisanje: ti si <em>otkrio</em> grupe, niko ti
+nije dao tačne odgovore.</p>
+</blockquote>
+<p>Dvije verzije grupisanja se razlikuju po vrsti odluke o pripadnosti:</p>
+<ul>
+<li><strong>K-means</strong> svaki uzorak praktično dodjeljuje <strong>jednoj</strong> najbližoj grupi
+  (tvrda, odnosno „hard“ odluka).</li>
+<li><strong>Fuzzy C-means (FCM)</strong> dozvoljava da uzorak pripada <strong>svakoj</strong> grupi sa
+  stepenom pripadnosti $\mu_{ik}$ između 0 i 1 (mekana, odnosno „fuzzy“
+  odluka).</li>
+</ul>
+<p>Ključna razlika koju treba ponijeti: K-means daje <strong>oznaku grupe</strong>, FCM daje
+<strong>vektor pripadnosti</strong>.</p>
+<h2 id="koji-problem-rjesava-i-sta-su-ulazizlaz">Koji problem rješava i šta su ulaz/izlaz</h2>
+<ul>
+<li><strong>Problem:</strong> pronaći strukturu u podacima kada <strong>ne postoje oznake</strong>.</li>
+<li><strong>Ulaz:</strong> skup uzoraka, gdje je svaki uzorak opisan brojevima (osobinama).</li>
+<li><strong>Izlaz K-means:</strong> za svaki uzorak jedna oznaka grupe (1, 2, …, C).</li>
+<li><strong>Izlaz FCM:</strong> za svaki uzorak i svaku grupu stepen pripadnosti $\mu_{ik}$.</li>
+</ul>
+<p>Grupisanje koristimo kada oznake ne postoje (npr. segmentacija kupaca) ili
+kada želimo prvo razumjeti strukturu podataka prije klasifikacije.</p>
+<h2 id="k-means-postupak-korak-po-korak">K-means: postupak korak po korak</h2>
+<p>Cilj K-meansa je pronaći <strong>centre grupa</strong> (centroide) tako da je svaki uzorak
+blizu centra svoje grupe. Algoritam radi naizmjence dva posla:</p>
+<ol>
+<li><strong>Dodjela:</strong> svaki uzorak dodijeli najbližem centru (obično po euklidskoj
+   udaljenosti).</li>
+<li><strong>Ažuriranje:</strong> svaki centar pomjeri u sredinu (prosjek) uzoraka koji su
+   mu dodijeljeni.</li>
+<li><strong>Ponavljanje:</strong> vrati se na korak 1, sve dok se dodjele ne prestanu
+   mijenjati (tj. dok se ne stabilizuje).</li>
+</ol>
+<pre><code class="language-mermaid">flowchart TD
+    S[&quot;Početni centri&quot;] --&gt; A[&quot;Dodijeli svaki uzorak najbližem centru&quot;]
+    A --&gt; U[&quot;Pomjeri centre u prosjek svojih uzoraka&quot;]
+    U --&gt; K{&quot;Jesu li se dodjele promijenile?&quot;}
+    K --&gt;|&quot;jesu&quot;| A
+    K --&gt;|&quot;nisu&quot;| R[&quot;Kraj: grupe i centri&quot;]
+</code></pre>
+<blockquote>
+<p><strong>Opšti primjer — radni brojčani primjer:</strong> Na brojevnoj pravoj imamo šest
+tačaka: 1, 2, 3, 10, 11, 12. Kažemo da želimo dvije grupe i uzmemo početne
+centre u 1 i 10.</p>
+<ul>
+<li><strong>Iteracija 1 — dodjela:</strong> tačke 1, 2, 3 su bliže centru 1; tačke 10,
+  11, 12 bliže centru 10. Grupe su {1,2,3} i {10,11,12}.</li>
+<li><strong>Iteracija 1 — ažuriranje:</strong> novi centar prve grupe je
+  (1+2+3)/3 = 2; novi centar druge grupe je (10+11+12)/3 = 11.</li>
+<li><strong>Iteracija 2 — dodjela:</strong> i dalje 1, 2, 3 pripada centru 2, a 10, 11,
+  12 centru 11. Dodjele se nisu promijenile → <strong>kraj</strong>.</li>
+</ul>
+<p>Rezultat: dvije jasne grupe. Ovaj primjer je ilustracija za vježbu, ne
+profesorov zadatak.</p>
+</blockquote>
+<p>Napomena: početni centri utiču na rezultat. Ako bi počeli od centara 4 i 9,
+iteracije bi se drugačije odvijale; K-means može završiti u <em>lokalnom</em>
+rješenju koje nije najbolje moguće. Zato se u praksi često pokreće više puta
+s različitim početnim centrima. (Opšti primjer; detalje provjeri u
+profesorskoj prezentaciji.)</p>
+<h2 id="fcm-stepeni-pripadnosti-i-dva-uslova">FCM: stepeni pripadnosti i dva uslova</h2>
+<p>FCM ne donosi tvrdu odluku. Svakom uzorku $k$ i svakoj grupi $i$ dodjeljuje
+broj $\mu_{ik}$ koji kaže <strong>koliko uzorak pripada grupi</strong>. Za fiksni uzorak
+$k$ vrijede dva uslova:</p>
+<p>$$0 \leq \mu_{ik} \leq 1$$</p>
+<p>$$\sum_i \mu_{ik} = 1$$</p>
+<p><strong>Čitanje prve formule, član po član:</strong></p>
+<ul>
+<li>$\mu$ je stepen pripadnosti (membership degree) — broj koji mjeri jačinu
+  pripadnosti.</li>
+<li>$i$ je indeks grupe, a $k$ indeks uzorka; dakle $\mu_{ik}$ čitamo
+  „pripadnost uzorka $k$ grupi $i$“ (grupa prva, uzorak drugi).</li>
+<li>$0 \leq \mu_{ik} \leq 1$ znači da je pripadnost uvijek između 0 i 1:
+  $\mu_{ik} = 0$ znači „uopće ne pripada grupi $i$“, $\mu_{ik} = 1$ znači
+  „potpuno pripada grupi $i$“, a vrijednosti između opisuju djelimičnu
+  pripadnost.</li>
+</ul>
+<p><strong>Čitanje druge formule, član po član:</strong></p>
+<ul>
+<li>$\sum_i$ znači „saberimo po <strong>svim grupama</strong>“ za isti uzorak $k$.</li>
+<li>$\sum_i \mu_{ik} = 1$ kaže da se sve pripadnosti jednog uzorka sabiraju na
+  1, odnosno tačno na „jednu jedinicu pripadnosti“. To je kao da podijeliš
+  100 % na nekoliko grupa: može biti 90 % + 10 %, ali ne 90 % + 60 %.</li>
+</ul>
+<blockquote>
+<p><strong>Radni primjer:</strong> Učenik A ima $\mu_{M,A} = 0.9$ (grupa „matematika“) i
+$\mu_{J,A} = 0.1$ (grupa „jezici“). Zbir je $0.9 + 0.1 = 1$ ✓ i obje
+vrijednosti su u [0, 1] ✓. Učenik B ima 0.4 i 0.6; zbir je opet 1. A je
+skoro potpuno u grupi M, a B je tek blago naglašen ka grupi J. U K-meansu
+bi A dobio samo oznaku M; u FCM-u zadržava oba broja. Ovaj primjer je
+ilustracija za vježbu, ne profesorov zadatak.</p>
+</blockquote>
+<p><strong>Važno:</strong> velika pripadnost znači „više pripada“, a ne nužno vjerovatnoću
+u statističkom smislu bez dodatnog objašnjenja.</p>
+<h2 id="poreenje-k-means-naspram-fcm">Poređenje: K-means naspram FCM</h2>
+<table>
+<thead>
+<tr>
+<th>Osobina</th>
+<th>K-means</th>
+<th>Fuzzy C-means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pripadnost uzorka</td>
+<td>Jedna grupa (tvrd izbor)</td>
+<td>Stepen pripadnosti za svaku grupu</td>
+</tr>
+<tr>
+<td>Informacija o neizvjesnosti</td>
+<td>Nema</td>
+<td>Da, preko $\mu_{ik}$</td>
+</tr>
+<tr>
+<td>Zapis odluke</td>
+<td>Oznaka grupe</td>
+<td>Vektor pripadnosti koji se sabira na 1</td>
+</tr>
+<tr>
+<td>Pogodan kada</td>
+<td>Podaci jasno odvojeni</td>
+<td>Grupe se preklapaju ili je neizvjesnost bitna</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kada koji koristiti (opšti smisao, ne profesorova formulacija):</strong> ako su
+grupe jasno odvojene i treba ti jednostavna odluka, K-means je dovoljan.
+Ako se grupe preklapaju ili želiš izmjeriti neizvjesnost (npr. „ova tačka je
+60 % u grupi A“), koristi FCM.</p>
+<h2 id="ceste-zabune-i-kako-ih-izbjeci">Česte zabune i kako ih izbjeći</h2>
+<ol>
+<li><strong>„Pripadnost 0.9 znači 90 % vjerovatnoće.“</strong> Nije nužno. Stepen
+   pripadnosti je mjera blizine/sličnosti, a ne vjerovatnosna procjena dok se
+   to posebno ne modelira.</li>
+<li><strong>„K-means i FCM su isto, FCM je samo sa više matematike.“</strong> Razlika je
+   suštinska: K-means daje jednu tvrdu oznaku, FCM vektor pripadnosti koji
+   čuva neizvjesnost. Zapis odluke je drugačiji.</li>
+<li><strong>„Što više grupa, to bolje.“</strong> Broj grupa (C) se bira unaprijed; previše
+   grupa rastura smislene skupine, a premalo ih spaja. Izbor broja grupa je
+   dio zadatka ili odluke.</li>
+<li><strong>„Rezultat K-meansa je uvijek isti.“</strong> Nije: zavisi od početnih centara
+   i može završiti u lokalnom rješenju.</li>
+<li><strong>„Grupisanje uvijek nađe 'prave' grupe.“</strong> Grupisanje nalazi <em>neku</em>
+   strukturu u podacima; da li je ona smislena, procjenjuje čovjek.</li>
+<li><strong>„Udaljenost se računa samo na jedan način.“</strong> Izbor mjere udaljenosti
+   utiče na rezultat (npr. euklidska udaljenost je najčešća). Ako su osobine
+   na različitim skalama, prije računanja ih obično treba normirati (opšti
+   savjet, ne profesorova specifična formula).</li>
+</ol>
+<h2 id="mini-kviz">Mini-kviz</h2>
+<ul>
+<li><strong>Pitanje 1:</strong> Koja metoda daje stepen pripadnosti?
+  <strong>Odgovor:</strong> Fuzzy C-means.</li>
+<li><strong>Pitanje 2:</strong> Koja dva FCM uslova treba zapamtiti?
+  <strong>Odgovor:</strong> $0 \leq \mu_{ik} \leq 1$ i $\sum_i \mu_{ik} = 1$.</li>
+<li><strong>Pitanje 3:</strong> Šta znači $\mu_{ik} = 0$? <strong>Odgovor:</strong> Uzorak $k$ ne pripada
+  grupi $i$ (uopće).</li>
+<li><strong>Pitanje 4:</strong> Koja dva posla K-means naizmjence radi?
+  <strong>Odgovor:</strong> Dodjeljuje uzorke najbližem centru i pomjera centre u prosjek
+  svojih uzoraka.</li>
+<li><strong>Pitanje 5:</strong> Šta je izlaz K-meansa, a šta FCM-a? <strong>Odgovor:</strong> K-means
+  daje oznaku jedne grupe po uzorku; FCM daje vektor pripadnosti koji se
+  sabira na 1.</li>
+<li><strong>Pitanje 6:</strong> Zašto kažemo da je pripadnost „tvrda“ kod K-meansa?
+  <strong>Odgovor:</strong> Zato što se uzorak praktično dodjeljuje samo jednoj grupi, bez
+  čuvanja neizvjesnosti.</li>
+<li><strong>Pitanje 7:</strong> Kada je FCM pogodniji od K-meansa? <strong>Odgovor:</strong> Kada se
+  grupe preklapaju ili je neizvjesnost bitna.</li>
+<li><strong>Pitanje 8:</strong> Da li velika pripadnost automatski znači veliku
+  vjerovatnoću? <strong>Odgovor:</strong> Ne, bez dodatnog objašnjenja to znači „više
+  pripada“, a ne statističku vjerovatnoću.</li>
+</ul>
+<h2 id="okvir-odgovora-na-pismenom-ispitu">Okvir odgovora na pismenom ispitu</h2>
+<p>Kada pitaš o grupisanju, K-meansu ili FCM-u, koristi ovu strukturu:</p>
+<ol>
+<li><strong>Definicija problema:</strong> „Grupisanje je nenadgledan zadatak: dati su
+   uzorci bez oznaka, a sistem treba da otkrije grupe.“</li>
+<li><strong>K-means:</strong> opiši petlju u dvije rečenice — dodjela najbližem centru,
+   pa pomjeranje centra u prosjek; ponavlja se dok se dodjele ne
+   stabilizuju.</li>
+<li><strong>FCM:</strong> objasni da umjesto tvrde odluke daje $\mu_{ik}$ i <strong>napiši</strong> dva
+   uslova: $0 \leq \mu_{ik} \leq 1$ i $\sum_i \mu_{ik} = 1$; pročitaj ih
+   naglas (između 0 i 1; zbir po grupama je 1).</li>
+<li><strong>Poređenje:</strong> naglasi tvrda oznaka vs vektor pripadnosti i kada koji
+   koristiti.</li>
+<li><strong>Zatvaranje:</strong> napomeni da je velika pripadnost „više pripada“, a ne
+   nužno vjerovatnoća, i navedi izvor ako se traži.</li>
+</ol>
+<h2 id="za-ponavljanje">Za ponavljanje</h2>
+<ul>
+<li>[ ] Znam objasniti koji problem grupisanje rješava i da je nenadgledano.</li>
+<li>[ ] Mogu ispričati K-means petlju: centre → dodjela → pomjeranje →
+      ponavljanje.</li>
+<li>[ ] Znam napisati i pročitati $0 \leq \mu_{ik} \leq 1$ i
+      $\sum_i \mu_{ik} = 1$.</li>
+<li>[ ] Razlikujem tvrdu (K-means) i mekanu (FCM) pripadnost.</li>
+<li>[ ] Znam da velika pripadnost ne znači automatski vjerovatnoću.</li>
+<li>[ ] Mogu napisati odgovor na ispitu koristeći okvir iz ove lekcije.</li>
+</ul>
+<h2 id="izvori">Izvori</h2>
+<ul>
+<li><strong>Profesor (P-A):</strong> <code>Prezentacije/IS_3_Metode_grupisanja_K-means_Fuzzy_k_means.pdf</code>,
+  str. 41–45.</li>
+<li><strong>Formule:</strong> <a href="../../FORMULE/#grupisanje-fuzzy-c-means">Grupisanje: fuzzy C-means</a>.</li>
+</ul>
+<h2 id="dalje">Dalje</h2>
+<ul>
+<li><a href="../../SAZETAK_KLJUCNIH_KONCEPATA/#2-grupisanje-k-means-i-fuzzy-c-means">Sažetak — grupisanje</a></li>
+<li><a href="../../FORMULE/">Formule</a></li>
+<li><a href="../../GLOSAR/">Glosar</a></li>
+<li><a href="../">Indeks lekcija</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/jquery-3.6.0.min.js"></script>
+        <script src="../../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../javascripts/mermaid-runtime.js" type="module"></script>
+        <script src="../../javascripts/math-runtime.js" type="module"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>07. Fuzzy logika - Inteligentni sistemi — vodič i sažetak</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        <link href="../../sidebar-overflow.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Inteligentni sistemi — vodič i sažetak</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href="../.." class="nav-link">Početna</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../VODIC_ZA_UCENJE/" class="nav-link">Vodič za učenje</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">Sažetak ključnih koncepata</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../GLOSAR/" class="nav-link">Glosar</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../FORMULE/" class="nav-link">Formule</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_SVE/" class="nav-link">Potpuna transkripcija prezentacija</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_ZA_ISPIT/" class="nav-link">Vodič za učenje za ispit</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../pitanja-odgovori/ispitna-pitanja-i-odgovori/" class="nav-link">Pitanja i odgovori za ispit</a>
+                            </li>
+                            <li class="dropdown active">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Lekcije po konceptima <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Pregled lekcija</a>
+</li>
+                                    
+<li>
+    <a href="../01_MASINSKO_UCENJE/" class="dropdown-item">01. Mašinsko učenje</a>
+</li>
+                                    
+<li>
+    <a href="../02_GRUPISANJE_KMEANS_FCM/" class="dropdown-item">02. Grupisanje: K-means i FCM</a>
+</li>
+                                    
+<li>
+    <a href="../03_KLASIFIKACIJA_SVM/" class="dropdown-item">03. Klasifikacija: KNN, Bayes i SVM</a>
+</li>
+                                    
+<li>
+    <a href="../04_NEURONSKE_MREZE/" class="dropdown-item">04. Neuronske mreže</a>
+</li>
+                                    
+<li>
+    <a href="../05_UCENJE_NM_BP/" class="dropdown-item">05. Učenje NM i BP</a>
+</li>
+                                    
+<li>
+    <a href="../06_RL_QLEARNING/" class="dropdown-item">06. RL i Q-learning</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active">07. Fuzzy logika</a>
+</li>
+                                    
+<li>
+    <a href="../08_ANFIS/" class="dropdown-item">08. ANFIS</a>
+</li>
+                                    
+<li>
+    <a href="../09_GENETSKI_ALGORITAM/" class="dropdown-item">09. Genetski algoritam</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../06_RL_QLEARNING/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../08_ANFIS/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#lekcija-07-fuzzy-logika-pripadnost-implikacija-i-defazifikacija" class="nav-link">Lekcija 07 — Fuzzy logika: pripadnost, implikacija i defazifikacija</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#jednostavno-objasnjenje" class="nav-link">Jednostavno objašnjenje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#koji-problem-rjesava-i-sta-su-ulazizlaz" class="nav-link">Koji problem rješava i šta su ulaz/izlaz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#fazifikacija-prvi-korak" class="nav-link">Fazifikacija: prvi korak</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#kompozicija-naspram-implikacije-nije-isto" class="nav-link">Kompozicija naspram implikacije — nije isto</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#cetiri-interpretacije-implikacije" class="nav-link">Četiri interpretacije implikacije</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#mali-primjer-pravilo-o-grijanju" class="nav-link">Mali primjer: pravilo o grijanju</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#mamdani-naspram-sugeno" class="nav-link">Mamdani naspram Sugeno</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#defazifikacija-cetiri-metode" class="nav-link">Defazifikacija: četiri metode</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#ceste-zabune-i-kako-ih-izbjeci" class="nav-link">Česte zabune i kako ih izbjeći</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#mini-kviz" class="nav-link">Mini-kviz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#okvir-odgovora-na-pismenom-ispitu" class="nav-link">Okvir odgovora na pismenom ispitu</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#za-ponavljanje" class="nav-link">Za ponavljanje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#izvori" class="nav-link">Izvori</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#dalje" class="nav-link">Dalje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="lekcija-07-fuzzy-logika-pripadnost-implikacija-i-defazifikacija">Lekcija 07 — Fuzzy logika: pripadnost, implikacija i defazifikacija</h1>
+<blockquote>
+<p><strong>Svrha:</strong> razumjeti fuzzy pripadnost, razliku između kompozicije i
+implikacije, Mamdani/Sugeno zaključivanje i defazifikaciju. Paziti: četiri
+interpretacije implikacije su dio profesorskog materijala, dok opaženi Q2
+traži tri uobičajene — to ne znači da su sve četiri ispitno obavezne.</p>
+</blockquote>
+<h2 id="jednostavno-objasnjenje">Jednostavno objašnjenje</h2>
+<p>U klasičnoj logici tvrdnja je tačna ili netačna — 0 ili 1. U fuzzy logici
+(fuzzy logic) stepen pripadnosti može biti <strong>između 0 i 1</strong>, pa „toplo“ može
+biti 0.8, a ne samo da/ne.</p>
+<p>Za fuzzy relaciju/implikaciju vrijedi opšti oblik:</p>
+<p>$$\mu_R = \Phi(\mu_A, \mu_B)$$</p>
+<p>Ovaj zapis čitamo: stepen pripadnosti rezultata $\mu_R$ dobijamo tako što
+funkcija $\Phi$ spoji pripadnost prethodnika (antecedensa) $\mu_A$ i
+pripadnost posljedice (konsekvensa) $\mu_B$.</p>
+<h2 id="koji-problem-rjesava-i-sta-su-ulazizlaz">Koji problem rješava i šta su ulaz/izlaz</h2>
+<ul>
+<li><strong>Problem:</strong> donijeti odluku kada su pojmovi neprecizni („hladno“,
+  „brzo“, „malo“) i kada se granice ne mogu prikazati jednim pragom.</li>
+<li><strong>Ulaz:</strong> <strong>crisp</strong> (oštre) brojčane vrijednosti, npr. temperatura 18 °C.</li>
+<li><strong>Izlaz:</strong> također crisp vrijednost, npr. snaga grijanja; unutar sistema se
+  radi s fuzzy vrijednostima.</li>
+</ul>
+<p>Tipičan lanac je: crisp ulazi → <strong>fazifikacija</strong> (pretvaranje u pripadnosti)
+→ fuzzy pravila i zaključivanje → <strong>defazifikacija</strong> (vraćanje u jedan broj).</p>
+<pre><code class="language-mermaid">flowchart LR
+    U[&quot;Crisp ulazi&quot;] --&gt; F[&quot;Fazifikacija&quot;]
+    F --&gt; P[&quot;Fuzzy pravila&quot;]
+    P --&gt; I[&quot;Implikacija i kompozicija&quot;]
+    I --&gt; D[&quot;Defazifikacija&quot;]
+    D --&gt; Y[&quot;Crisp izlaz&quot;]
+</code></pre>
+<h2 id="fazifikacija-prvi-korak">Fazifikacija: prvi korak</h2>
+<p>Fazifikacija pretvara oštru vrijednost u stepene pripadnosti fuzzy
+skupovima. Uz temperaturu 18 °C, sistem može reći da je pripadnost skupu
+„hladno“ 0.7, skupu „prijatno“ 0.3, a skupu „toplo“ 0 (ilustrativne
+vrijednosti). Umjesto jednog pragova imamo <strong>koliko</strong> temperatura pripada
+svakom pojmu.</p>
+<h2 id="kompozicija-naspram-implikacije-nije-isto">Kompozicija naspram implikacije — nije isto</h2>
+<ul>
+<li><strong>Implikacija (implication)</strong> određuje kako se vrijednosti <strong>prethodnika i
+  posljedice</strong> kombinuju <strong>u jednom pravilu</strong> („ako je hladno, onda pojačaj
+  grijanje“).</li>
+<li><strong>Kompozicija (composition)</strong> spaja fuzzy relacije, odnosno <strong>kombinuje
+  korake zaključivanja</strong> ili više pravila u cjelinu.</li>
+</ul>
+<p>Ne nazivati ih istom operacijom: implikacija je „unutar pravila“, kompozicija
+je „između pravila/koraka“.</p>
+<h2 id="cetiri-interpretacije-implikacije">Četiri interpretacije implikacije</h2>
+<p>Profesorov materijal obrađuje <strong>četiri</strong> interpretacije; opaženi Q2 traži
+<strong>tri uobičajene</strong>. Četvrta formula ispod je dio profesorske obrade, a ne
+dokaz da su sve četiri ispitno obavezne:</p>
+<table>
+<thead>
+<tr>
+<th>Naziv</th>
+<th>Funkcija $\Phi(a,b)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mamdani</td>
+<td>$\min(a,b)$</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>$a \cdot b$</td>
+</tr>
+<tr>
+<td>Zadeh</td>
+<td>$\max(\min(a,b), 1-a)$</td>
+</tr>
+<tr>
+<td>Lukasiewicz</td>
+<td>$\min(1, 1-a+b)$</td>
+</tr>
+</tbody>
+</table>
+<p>Ovdje je $a = \mu_A$ (pripadnost prethodnika) i $b = \mu_B$ (pripadnost
+posljedice), obje u [0, 1].</p>
+<p><strong>Čitanje svake funkcije, korak po korak:</strong></p>
+<ul>
+<li><strong>Mamdani — $\min(a,b)$:</strong> rezultat je <strong>manja</strong> od dvije pripadnosti.
+  Intuicija: pravilo je „snažno onoliko koliko su obje strane zajedno
+  zadovoljene“; slabija strana ograničava zaključak („lanac je jak koliko
+  njegova najslabija karika“).</li>
+<li><strong>Product — $a \cdot b$:</strong> rezultat je <strong>proizvod</strong> pripadnosti. Kada su
+  obje manje od 1, proizvod je manji od svake pojedinačno; kada su obje 1,
+  rezultat je 1. Daje glatko skaliranje umjesto oštrog „odsijecanja“.</li>
+<li><strong>Zadeh — $\max(\min(a,b), 1-a)$:</strong> prvo uradi Mamdani minimum
+  (<code>min(a,b)</code>), a zatim uporedi s brojem $1-a$ i uzmi <strong>veći</strong>. Član $1-a$
+  znači: ako je prethodnik slab (a blizu 0), pravilo i dalje može dati
+  prisutan zaključak ($1-a$ blizu 1). Dakle Zadeh ne dopušta da slab
+  prethodnik potpuno ugasi pravilo.</li>
+<li><strong>Lukasiewicz — $\min(1, 1-a+b)$:</strong> rezultat počinje od 1, smanji se za
+  jačinu prethodnika ($1-a$), pa poveća za jačinu posljedice ($+b$); na kraju
+  se ograniči na najviše 1 (<code>min(1, ...)</code>). Ovo je „ograđena“ (bounded)
+  kombinacija koja ostaje unutar [0, 1].</li>
+</ul>
+<h2 id="mali-primjer-pravilo-o-grijanju">Mali primjer: pravilo o grijanju</h2>
+<p>Pravilo: „ako je sobna temperatura hladno, pojačaj grijanje“.</p>
+<ol>
+<li><strong>Fazifikacija:</strong> temperatura 18 °C ima pripadnost „hladno“ 0.7, dakle
+   $a = 0.7$.</li>
+<li><strong>Implikacija:</strong> za posljedicu (pojačaj) uzmimo pripadnost $b$ koju
+   definiše skup; Mamdani bi uzeo $\min(0.7, \mu_{\text{pojačaj}}(x))$, a
+   Zadeh bi dodao i komponentu $1 - 0.7 = 0.3$ (osigurava da slab prethodnik
+   ne ugasi pravilo).</li>
+<li><strong>Defazifikacija:</strong> fuzzy izlaz se pretvara u jedan broj snage grijanja,
+   npr. centroidom.</li>
+</ol>
+<p>Ovaj primjer je ilustracija za vježbu, ne profesorov zadatak.</p>
+<h2 id="mamdani-naspram-sugeno">Mamdani naspram Sugeno</h2>
+<ul>
+<li><strong>Mamdani</strong> tipično daje <strong>fuzzy zaključak</strong> (skup) koji se zatim
+  <strong>defazifikuje</strong> u jedan broj. Koristi sve četiri navedene interpretacije.</li>
+<li><strong>Sugeno</strong> koristi zaključke zadate <strong>funkcijama ili vrijednostima</strong>
+  (npr. $f = p \cdot T + q$), pa se završni izlaz često računa <strong>težinskim
+  prosjekom</strong> zaključaka pravila — bez posebne defazifikacije skupa.</li>
+</ul>
+<p>Za ispit razlikuj: naziv metode, oblik zaključka (fuzzy skup / funkcija) i
+način dobijanja jednog crisp izlaza.</p>
+<h2 id="defazifikacija-cetiri-metode">Defazifikacija: četiri metode</h2>
+<p>Defazifikacija prevodi fuzzy izlaz u jednu crisp vrijednost. Četiri važne
+metode su:</p>
+<ol>
+<li><strong>centroid (težište):</strong> položaj „centra mase“ ispod krive pripadnosti;
+   najčešća, ali računski teža;</li>
+<li><strong>weighted average (težinski prosjek):</strong> prosjek vrijednosti s težinama
+   jednakim pripadnostima — brza aproksimacija centroidu;</li>
+<li><strong>MOM — mean of maxima (sredina maksimuma):</strong> prosjek vrijednosti kod
+   kojih je pripadnost maksimalna;</li>
+<li><strong>center of sums (centar suma):</strong> kombinuje doprinose pojedinih skupova
+   (sabira površine prije računanja težišta).</li>
+</ol>
+<p>(Opšti opisi metoda; detaljne formule provjeri u profesorskoj prezentaciji.)</p>
+<h2 id="ceste-zabune-i-kako-ih-izbjeci">Česte zabune i kako ih izbjeći</h2>
+<ol>
+<li><strong>„Pripadnost 0.7 znači 70 % vjerovatnoće.“</strong> Ne. Stepen pripadnosti
+   opisuje koliko vrijednost <em>pripada pojmu</em>, ne kolika je vjerovatnoća
+   događaja.</li>
+<li><strong>„Kompozicija i implikacija su isto.“</strong> Nisu: implikacija kombinuje
+   prethodnik i posljedicu unutar pravila; kompozicija spaja relacije/korake.</li>
+<li><strong>„Fuzzy = nasumično / neprecizno bez pravila.“</strong> Fuzzy logika je
+   deterministička: za iste ulaze i ista pravila uvijek daje isti izlaz; samo
+   opisuje pojmove stepenima pripadnosti.</li>
+<li><strong>„Sve četiri interpretacije su sigurno na ispitu svaki put.“</strong> P-A
+   obrađuje četiri, ali opaženi Q2 traži tri uobičajene; jedan papir nije
+   dokaz ponavljanja. Uči sve četiri, ali ne tvrdi obaveznost.</li>
+<li><strong>„Mamdani i Sugeno daju istu vrstu izlaza.“</strong> Mamdani daje fuzzy skup pa
+   se defazifikuje; Sugeno koristi funkcije/težinski prosjek.</li>
+<li><strong>„Defazifikacija je opcionalna.“</strong> Da bi sistem izdao crisp upravljački
+   signal, fuzzy izlaz se mora pretvoriti u jedan broj; izbor metode utiče na
+   rezultat.</li>
+</ol>
+<h2 id="mini-kviz">Mini-kviz</h2>
+<ul>
+<li><strong>Pitanje 1:</strong> Koja je Mamdani funkcija? <strong>Odgovor:</strong> $\min(a,b)$.</li>
+<li><strong>Pitanje 2:</strong> Navedi jednu metodu defazifikacije. <strong>Odgovor:</strong> Centroid,
+  weighted average, MOM ili center of sums.</li>
+<li><strong>Pitanje 3:</strong> Koja je razlika kompozicije i implikacije? <strong>Odgovor:</strong>
+  Implikacija kombinuje prethodnik i posljedicu unutar pravila; kompozicija
+  spaja fuzzy relacije/korake zaključivanja.</li>
+<li><strong>Pitanje 4:</strong> Kako glasi Zadehova funkcija? <strong>Odgovor:</strong>
+  $\max(\min(a,b), 1-a)$.</li>
+<li><strong>Pitanje 5:</strong> Šta član $1-a$ radi u Zadehovoj funkciji? <strong>Odgovor:</strong>
+  Osigurava da slab prethodnik ne ugasi pravilo — pravilo i dalje može dati
+  prisutan zaključak.</li>
+<li><strong>Pitanje 6:</strong> Šta radi fazifikacija? <strong>Odgovor:</strong> Pretvara crisp
+  vrijednost u stepene pripadnosti fuzzy skupovima.</li>
+<li><strong>Pitanje 7:</strong> Kako Sugeno dobija završni izlaz? <strong>Odgovor:</strong> Zaključci
+  pravila su funkcije/vrijednosti, a završni izlaz se često računa težinskim
+  prosjekom.</li>
+<li><strong>Pitanje 8:</strong> Da li fuzzy logika daje isti izlaz za iste ulaze?
+  <strong>Odgovor:</strong> Da, deterministička je — stepeni pripadnosti nisu
+  vjerovatnoće ni nasumičnost.</li>
+</ul>
+<h2 id="okvir-odgovora-na-pismenom-ispitu">Okvir odgovora na pismenom ispitu</h2>
+<p>Kada pitaš o fuzzy logici, koristi ovu strukturu:</p>
+<ol>
+<li><strong>Definicija:</strong> „Fuzzy logika dopušta stepene pripadnosti između 0 i 1,
+   za razliku od klasične logike koja ima samo 0 ili 1.“</li>
+<li><strong>Opšti zapis:</strong> napiši $\mu_R = \Phi(\mu_A, \mu_B)$ i objasni članove.</li>
+<li><strong>Implikacija vs kompozicija:</strong> naglasi da nisu ista operacija.</li>
+<li><strong>Interpretacije:</strong> navedi interpretacije koje znaš sa formulama
+   (Mamdani $\min$, Product proizvod, Zadeh $\max(\min(a,b),1-a)$,
+   Lukasiewicz $\min(1,1-a+b)$); ako spominješ tri uobičajene, reci da su to
+   tri uobičajene iz opaženog Q2, dok P-A obrađuje četiri.</li>
+<li><strong>Zaključivanje izlaza:</strong> objasni Mamdani (fuzzy zaključak pa
+   defazifikacija) ili Sugeno (funkcije, težinski prosjek); navedi metodu
+   defazifikacije (centroid, weighted average, MOM, center of sums).</li>
+<li><strong>Zatvaranje:</strong> daj jedan primjer (npr. grijanje) i izvor; jedan papir
+   nije dokaz ponavljanja.</li>
+</ol>
+<h2 id="za-ponavljanje">Za ponavljanje</h2>
+<ul>
+<li>[ ] Znam objasniti stepen pripadnosti i razliku od klasične logike.</li>
+<li>[ ] Znam napisati $\mu_R = \Phi(\mu_A, \mu_B)$ i objasniti članove.</li>
+<li>[ ] Znam razliku kompozicije i implikacije.</li>
+<li>[ ] Znam četiri interpretacije (Mamdani, Product, Zadeh, Lukasiewicz) i
+      znam pročitati svaku formulu.</li>
+<li>[ ] Znam da P-A obrađuje četiri, a opaženi Q2 traži tri uobičajene.</li>
+<li>[ ] Razlikujem Mamdani i Sugeno zaključivanje.</li>
+<li>[ ] Znam četiri metode defazifikacije i ideju svake.</li>
+<li>[ ] Mogu napisati odgovor na ispitu koristeći okvir iz ove lekcije.</li>
+</ul>
+<h2 id="izvori">Izvori</h2>
+<ul>
+<li><strong>Profesor (P-A):</strong> <code>Prezentacije/IS_12_Fuzzy_logika_zakljucivanje_upravljanje.pdf</code>,
+  str. 38–48, 53–57 i 70–78.</li>
+<li><strong>Opaženo pitanje:</strong> jedini verificirani papir <code>Test/FB_IMG_1581368846662.jpg</code>,
+  slika, Q2 (fuzzy kompozicija i tri uobičajene interpretacije implikacije);
+  profesorski materijal obrađuje četiri. Jedan papir nije dokaz ponavljanja.</li>
+<li><strong>Formule:</strong> <a href="../../FORMULE/#fuzzy-implikacija">Fuzzy implikacija</a>.</li>
+</ul>
+<h2 id="dalje">Dalje</h2>
+<ul>
+<li><a href="../../SAZETAK_KLJUCNIH_KONCEPATA/#6-fuzzy-logika-i-zakljucivanje">Sažetak — fuzzy logika</a></li>
+<li><a href="../08_ANFIS/">Sljedeća lekcija — ANFIS</a></li>
+<li><a href="../../FORMULE/">Formule</a></li>
+<li><a href="../">Indeks lekcija</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/jquery-3.6.0.min.js"></script>
+        <script src="../../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../javascripts/mermaid-runtime.js" type="module"></script>
+        <script src="../../javascripts/math-runtime.js" type="module"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

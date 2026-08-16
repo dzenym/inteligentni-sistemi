@@ -1,0 +1,20 @@
+/* Keep long MkDocs sidebar labels inside the Bootstrap navigation column. */
+.bs-sidebar .nav,
+.bs-sidebar .nav li,
+.bs-sidebar .nav a {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bs-sidebar .nav {
+  overflow-x: hidden;
+}
+
+.bs-sidebar .nav a {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  display: block;
+}

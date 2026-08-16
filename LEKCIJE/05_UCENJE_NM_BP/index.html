@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>05. Učenje NM i BP - Inteligentni sistemi — vodič i sažetak</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        <link href="../../sidebar-overflow.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Inteligentni sistemi — vodič i sažetak</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href="../.." class="nav-link">Početna</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../VODIC_ZA_UCENJE/" class="nav-link">Vodič za učenje</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">Sažetak ključnih koncepata</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../GLOSAR/" class="nav-link">Glosar</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../FORMULE/" class="nav-link">Formule</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_SVE/" class="nav-link">Potpuna transkripcija prezentacija</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_ZA_ISPIT/" class="nav-link">Vodič za učenje za ispit</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../pitanja-odgovori/ispitna-pitanja-i-odgovori/" class="nav-link">Pitanja i odgovori za ispit</a>
+                            </li>
+                            <li class="dropdown active">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Lekcije po konceptima <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Pregled lekcija</a>
+</li>
+                                    
+<li>
+    <a href="../01_MASINSKO_UCENJE/" class="dropdown-item">01. Mašinsko učenje</a>
+</li>
+                                    
+<li>
+    <a href="../02_GRUPISANJE_KMEANS_FCM/" class="dropdown-item">02. Grupisanje: K-means i FCM</a>
+</li>
+                                    
+<li>
+    <a href="../03_KLASIFIKACIJA_SVM/" class="dropdown-item">03. Klasifikacija: KNN, Bayes i SVM</a>
+</li>
+                                    
+<li>
+    <a href="../04_NEURONSKE_MREZE/" class="dropdown-item">04. Neuronske mreže</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active">05. Učenje NM i BP</a>
+</li>
+                                    
+<li>
+    <a href="../06_RL_QLEARNING/" class="dropdown-item">06. RL i Q-learning</a>
+</li>
+                                    
+<li>
+    <a href="../07_FUZZY_LOGIKA/" class="dropdown-item">07. Fuzzy logika</a>
+</li>
+                                    
+<li>
+    <a href="../08_ANFIS/" class="dropdown-item">08. ANFIS</a>
+</li>
+                                    
+<li>
+    <a href="../09_GENETSKI_ALGORITAM/" class="dropdown-item">09. Genetski algoritam</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../04_NEURONSKE_MREZE/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../06_RL_QLEARNING/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#lekcija-05-ucenje-neuronskih-mreza-greska-gradijent-bp-i-zaustavljanje" class="nav-link">Lekcija 05 — Učenje neuronskih mreža: greška, gradijent, BP i zaustavljanje</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#jednostavno-objasnjenje" class="nav-link">Jednostavno objašnjenje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#koji-problem-rjesava-i-sta-su-ulazizlaz" class="nav-link">Koji problem rješava i šta su ulaz/izlaz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#greska-citanje-formule-korak-po-korak" class="nav-link">Greška: čitanje formule korak po korak</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#ukupna-kvadratna-greska-citanje-formule-korak-po-korak" class="nav-link">Ukupna kvadratna greška: čitanje formule korak po korak</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#povrsina-greske-i-gradijent" class="nav-link">Površina greške i gradijent</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#backpropagation-i-promjena-tezine" class="nav-link">Backpropagation i promjena težine</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#kriteriji-zaustavljanja" class="nav-link">Kriteriji zaustavljanja</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#ceste-zabune-i-kako-ih-izbjeci" class="nav-link">Česte zabune i kako ih izbjeći</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#mini-kviz" class="nav-link">Mini-kviz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#okvir-odgovora-na-pismenom-ispitu" class="nav-link">Okvir odgovora na pismenom ispitu</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#za-ponavljanje" class="nav-link">Za ponavljanje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#izvori" class="nav-link">Izvori</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#dalje" class="nav-link">Dalje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="lekcija-05-ucenje-neuronskih-mreza-greska-gradijent-bp-i-zaustavljanje">Lekcija 05 — Učenje neuronskih mreža: greška, gradijent, BP i zaustavljanje</h1>
+<blockquote>
+<p><strong>Svrha:</strong> razumjeti kako mreža uči iz greške: mjerenje greške, površina
+greške, ideja gradijenta/backpropagationa i kriteriji zaustavljanja. Ova
+lekcija nastavlja lekciju 04: tamo smo vidjeli <em>kako je mreža povezana</em>,
+ovdje vidimo <em>kako se težine podešavaju</em>.</p>
+</blockquote>
+<h2 id="jednostavno-objasnjenje">Jednostavno objašnjenje</h2>
+<p>Učenje mreže (network learning) znači prilagođavanje težina tako da stvarni
+izlaz $y_j$ bude što bliži željenom izlazu $d_j$. Razlika je greška:</p>
+<p>$$e_j = d_j - y_j$$</p>
+<p>Pored toga, učenje treba <strong>mjeru ukupne greške</strong> po svim izlazima:</p>
+<p>$$E = \frac{1}{2}\sum_j e_j^2$$</p>
+<p>Osnovna ideja: izračunaj koliko je mreža pogriješila, odredi u kom smjeru i
+koliko treba promijeniti svaku težinu da greška padne, pa ponavljaj dok greška
+nije dovoljno mala.</p>
+<h2 id="koji-problem-rjesava-i-sta-su-ulazizlaz">Koji problem rješava i šta su ulaz/izlaz</h2>
+<ul>
+<li><strong>Problem:</strong> kako automatski podesiti težine mreže da model tačno
+  preslikava ulaze u izlaze.</li>
+<li><strong>Ulaz u proces učenja:</strong> parovi (ulaz, željeni izlaz $d_j$).</li>
+<li><strong>Izlaz procesa učenja:</strong> nove težine, tako da je greška mala na
+  primjerima za učenje.</li>
+</ul>
+<h2 id="greska-citanje-formule-korak-po-korak">Greška: čitanje formule korak po korak</h2>
+<p>$$e_j = d_j - y_j$$</p>
+<ul>
+<li>$d_j$ je <strong>željeni</strong> (desired) izlaz za izlazni neuron $j$ — ono što bismo
+  htjeli da mreža kaže.</li>
+<li>$y_j$ je <strong>stvarni</strong> izlaz koji mreža trenutno daje.</li>
+<li>$e_j$ je greška tog izlaza: razlika željenog i stvarnog.</li>
+<li>Predznak govori u kom smjeru treba ići: pozitivna greška znači da je
+  stvarni izlaz <em>manji</em> od željenog (treba ga povećati), negativna da je
+  <em>veći</em> (treba ga smanjiti).</li>
+</ul>
+<blockquote>
+<p><strong>Radni primjer:</strong> Mreža za jedan primjer vrati 0.8, a željeni izlaz je
+1.0. Tada je $e_j = 1.0 - 0.8 = 0.2$. Greška je pozitivna i iznosi 0.2.
+Ovaj primjer je ilustracija za vježbu, ne profesorov zadatak.</p>
+</blockquote>
+<h2 id="ukupna-kvadratna-greska-citanje-formule-korak-po-korak">Ukupna kvadratna greška: čitanje formule korak po korak</h2>
+<p>$$E = \frac{1}{2}\sum_j e_j^2$$</p>
+<ul>
+<li>$e_j^2$ je <strong>kvadrat</strong> greške: kvadriranje čini sve doprinose pozitivnima
+  (ne poništavaju se + i − greške) i jače kažnjava velike greške
+  (0.2² = 0.04, a 0.8² = 0.64 — četiri puta veća greška daje šesnaest puta
+  veći doprinos).</li>
+<li>$\sum_j$ znači „saberimo po <strong>svim izlaznim neuronima</strong> $j$“ — ukupna
+  greška uzima u obzir sve izlaze zajedno.</li>
+<li>$\frac{1}{2}$ je konstanta koja pojednostavljuje izvod (kada se izvod
+  $e_j^2$ računa, faktor 2 se poništi s $\frac{1}{2}$); na sam smjer
+  smanjivanja greške ne utiče.</li>
+</ul>
+<h2 id="povrsina-greske-i-gradijent">Površina greške i gradijent</h2>
+<p><strong>Površina greške</strong> (error surface) opisuje kako se $E$ mijenja kada se
+mijenjaju težine. Učenje traži povoljniju tačku na toj površini — najčešće
+najnižu (najmanja greška).</p>
+<ul>
+<li><strong>Gradijent</strong> (gradient) u datoj tački pokazuje smjer <strong>najbržeg porasta</strong>
+  greške.</li>
+<li>Zato se učenje kreće <strong>suprotno gradijentu</strong> — kao silaženje niz brdo —
+  da bi smanjilo grešku.</li>
+<li>Količina pomaka u jednom koraku zavisi od <strong>brzine učenja</strong> $\eta$ i od
+  toga koliko je greška velika.</li>
+</ul>
+<blockquote>
+<p><strong>Intuitivni primjer:</strong> stojiš na brdu, magla, želiš doći do dna doline.
+Ne vidiš cijeli put, ali osjetiš u kom smjeru je strmo prema gore; ideš u
+suprotnom smjeru, onoliko koliko ti korak dopušta. Ako su koraci preveliki
+(veliki $\eta$), preskočiš dolinu; ako su premali (mali $\eta$), sporo
+napreduješ. Ovaj primjer je opšta ilustracija ideje gradijenta.</p>
+</blockquote>
+<h2 id="backpropagation-i-promjena-tezine">Backpropagation i promjena težine</h2>
+<p><strong>Backpropagation (BP)</strong> širi grešku od izlaza prema ulazu kako bi odredio
+koliko svaka težina doprinosi grešci — tada znamo koju težinu koliko treba
+promijeniti. Jedan korak promjene težine u osnovnom BP zapisu:</p>
+<p>$$\Delta w_{ji} = \eta e_j \varphi'_j(v_j) x_i$$</p>
+<p><strong>Čitanje formule, član po član:</strong></p>
+<ul>
+<li>$\Delta w_{ji}$ je <strong>promjena</strong> težine od ulaza $i$ ka neuronu $j$ — to je
+  izlaz ovog koraka učenja (koliko da pomjerimo težinu).</li>
+<li>$\eta$ je <strong>brzina učenja</strong> (learning rate): kontroliše veličinu koraka.</li>
+<li>$e_j$ je greška izlaza neurona $j$: što je greška veća, to je promjena
+  veća.</li>
+<li>$\varphi'_j(v_j)$ je <strong>izvod aktivacione funkcije</strong> u ulazu $v_j$: on kaže
+  koliko je izlaz osjetljiv na promjenu ulaza (gdje je funkcija „strma“,
+  promjena ima veći efekat).</li>
+<li>$x_i$ je ulazna komponenta koja je stigla težinom $w_{ji}$: veliki ulaz
+  „zaslužuje“ veći dio popravke — to je raspodjela zasluga (credit
+  assignment).</li>
+</ul>
+<p>Proizvod tih članova govori: želimo smanjiti grešku srazmjerno veličini
+greške, osjetljivosti neurona i jačini ulaza.</p>
+<h2 id="kriteriji-zaustavljanja">Kriteriji zaustavljanja</h2>
+<p>Trening se ne nastavlja beskonačno; prekida se kada je ispunjen kriterij
+zadatka:</p>
+<ul>
+<li><strong>Dovoljan fitness/greška:</strong> postignut je unaprijed zadani prag greške.</li>
+<li><strong>Broj iteracija:</strong> dostignut je zadani broj prolaza (epoha).</li>
+<li><strong>Nema korisnog napretka:</strong> greška više ne opada značajno.</li>
+</ul>
+<p>Zaustavljanje je važno i zato što predugo treniranje može dovesti do
+<em>pretreniranosti</em> (overfitting): mreža zapamti primjere umjesto da nauči
+opšte pravilo (opšte upozorenje, ne profesorova specifična formulacija).</p>
+<h2 id="ceste-zabune-i-kako-ih-izbjeci">Česte zabune i kako ih izbjeći</h2>
+<ol>
+<li><strong>„Backpropagation je cijelo učenje.“</strong> BP je <em>način raspodjele greške</em>
+   kroz mrežu („koliko koja težina krivi“), dok je pomjeranje težina
+   gradijentni korak. Ne miješati.</li>
+<li><strong>„Idemo u smjeru gradijenta.“</strong> Suprotno! Gradijent pokazuje smjer
+   najbržeg <em>porasta</em> greške; mi idemo <strong>suprotno</strong> njemu da grešku
+   smanjimo.</li>
+<li><strong>„Veći $\eta$ je uvijek bolje (brže).“</strong> Veliki $\eta$ može preskočiti
+   minimum i oscilovati; mali $\eta$ je spor. $\eta$ se bira pažljivo.</li>
+<li><strong>„Kvadratna greška je tu da bude veća.“</strong> Kvadriranje služi da greške
+   ne budu negativne i da velike greške dobiju veći značaj; $\frac{1}{2}$ je
+   zbog jednostavnijeg izvoda.</li>
+<li><strong>„Ako je $E$ mala na primjerima za učenje, model je dobar.“</strong> Nije
+   nužno: model mora generalizovati na neviđene primjere, a ne samo zapamtiti
+   trening skup (opšte upozorenje).</li>
+<li><strong>„Površina greške ima jedan minimum.“</strong> U stvarnim mrežama površina
+   može imati više lokalnih minimuma; zato početne težine i $\eta$ utiču na
+   rezultat.</li>
+</ol>
+<h2 id="mini-kviz">Mini-kviz</h2>
+<ul>
+<li><strong>Pitanje 1:</strong> Napiši grešku. <strong>Odgovor:</strong> $e_j = d_j - y_j$.</li>
+<li><strong>Pitanje 2:</strong> Šta predstavlja $\eta$? <strong>Odgovor:</strong> Brzinu učenja u izrazu
+  za promjenu težine.</li>
+<li><strong>Pitanje 3:</strong> Zašto se u kvadratnoj grešci javlja $\frac{1}{2}$?
+  <strong>Odgovor:</strong> Radi jednostavnijeg izvoda (faktor 2 iz $e_j^2$ se poništava);
+  na smjer smanjivanja ne utiče.</li>
+<li><strong>Pitanje 4:</strong> U kom smjeru se kreće učenje u odnosu na gradijent?
+  <strong>Odgovor:</strong> Suprotno gradijentu, jer gradijent pokazuje smjer najbržeg
+  porasta greške.</li>
+<li><strong>Pitanje 5:</strong> Šta radi backpropagation? <strong>Odgovor:</strong> Širi grešku od
+  izlaza prema ulazu da odredi koliko svaka težina doprinosi grešci.</li>
+<li><strong>Pitanje 6:</strong> Navedi tri kriterija zaustavljanja. <strong>Odgovor:</strong> Dovoljan
+  fitness/greška, dostignut broj iteracija, nema korisnog napretka.</li>
+<li><strong>Pitanje 7:</strong> U formuli $\Delta w_{ji} = \eta e_j \varphi'_j(v_j) x_i$,
+  šta znači $\varphi'_j(v_j)$? <strong>Odgovor:</strong> Izvod aktivacione funkcije u
+  ulazu $v_j$ — koliko je izlaz osjetljiv na promjenu ulaza.</li>
+<li><strong>Pitanje 8:</strong> Ako je $e_j = 0.2$ i $\eta = 0.1$, a ostali članovi
+  pojednostavljeni na 1, kolika je $\Delta w_{ji}$? <strong>Odgovor:</strong>
+  $\Delta w_{ji} = 0.1 \cdot 0.2 \cdot 1 \cdot 1 = 0.02$ (ilustracija za
+  vježbu).</li>
+</ul>
+<h2 id="okvir-odgovora-na-pismenom-ispitu">Okvir odgovora na pismenom ispitu</h2>
+<p>Kada pitaš o učenju neuronske mreže, koristi ovu strukturu:</p>
+<ol>
+<li><strong>Definicija:</strong> „Učenje mreže je prilagođavanje težina tako da stvarni
+   izlaz bude što bliži željenom.“</li>
+<li><strong>Greška:</strong> napiši $e_j = d_j - y_j$ i objasni: razlika željenog i
+   stvarnog izlaza.</li>
+<li><strong>Ukupna greška:</strong> napiši $E = \frac{1}{2}\sum_j e_j^2$ i objasni
+   članove (zbir po izlazima, kvadrat, $\frac{1}{2}$ zbog izvoda).</li>
+<li><strong>Gradijent/BP:</strong> reci da je gradijent smjer najbržeg porasta, učenje ide
+   suprotno; BP širi grešku od izlaza prema ulazu.</li>
+<li><strong>Promjena težine:</strong> napiši $\Delta w_{ji} = \eta e_j \varphi'_j(v_j)
+   x_i$ i pročitaj član po član ($\eta$ korak, $e_j$ greška, izvod
+   osjetljivost, $x_i$ raspodjela zasluga).</li>
+<li><strong>Zaustavljanje:</strong> navedi kriterije (greška, iteracije, napredak) i
+   zatvori s izvorom ako se traži; opaženi Q3 (klase/vrste učenja, površina
+   greške, linearni/nelinearni neuroni, kriteriji zaustavljanja) je jedan
+   papir, ne dokaz ponavljanja niti da je ova jednačina doslovno tražena.</li>
+</ol>
+<h2 id="za-ponavljanje">Za ponavljanje</h2>
+<ul>
+<li>[ ] Znam napisati i pročitati $e_j = d_j - y_j$ i $E = \frac{1}{2}\sum_j e_j^2$.</li>
+<li>[ ] Znam objasniti površinu greške i zašto učenje ide suprotno gradijentu.</li>
+<li>[ ] Znam napisati i pročitati $\Delta w_{ji} = \eta e_j \varphi'_j(v_j) x_i$.</li>
+<li>[ ] Znam šta je brzina učenja $\eta$ i kako utiče na korak.</li>
+<li>[ ] Znam navesti kriterije zaustavljanja (greška, iteracije, napredak).</li>
+<li>[ ] Znam objasniti šta BP radi (širenje greške od izlaza prema ulazu).</li>
+<li>[ ] Mogu napisati odgovor na ispitu koristeći okvir iz ove lekcije.</li>
+</ul>
+<h2 id="izvori">Izvori</h2>
+<ul>
+<li><strong>Profesor (P-A):</strong> <code>Prezentacije/IS_6_Algoritmi_ucenja_NM.pdf</code>, str. 7–25.</li>
+<li><strong>Opaženo pitanje:</strong> jedini verificirani papir <code>Test/FB_IMG_1581368846662.jpg</code>,
+  slika, Q3 uključuje klase/vrste učenja, optimizaciju površine greške,
+  linearne i nelinearne neurone te kriterije zaustavljanja; to ne potvrđuje
+  da je ova konkretna BP jednačina doslovno tražena niti da se pitanje
+  ponavlja.</li>
+<li><strong>Formule:</strong> <a href="../../FORMULE/#greska-i-backpropagation">Greška i backpropagation</a>.</li>
+</ul>
+<h2 id="dalje">Dalje</h2>
+<ul>
+<li><a href="../../SAZETAK_KLJUCNIH_KONCEPATA/#greska-i-ucenje">Sažetak — greška i učenje</a></li>
+<li><a href="../06_RL_QLEARNING/">Sljedeća lekcija — RL i Q-learning</a></li>
+<li><a href="../../FORMULE/">Formule</a></li>
+<li><a href="../">Indeks lekcija</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/jquery-3.6.0.min.js"></script>
+        <script src="../../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../javascripts/mermaid-runtime.js" type="module"></script>
+        <script src="../../javascripts/math-runtime.js" type="module"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

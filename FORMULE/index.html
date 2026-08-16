@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Formule - Inteligentni sistemi — vodič i sažetak</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        <link href="../sidebar-overflow.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Inteligentni sistemi — vodič i sažetak</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href=".." class="nav-link">Početna</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../VODIC_ZA_UCENJE/" class="nav-link">Vodič za učenje</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">Sažetak ključnih koncepata</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../GLOSAR/" class="nav-link">Glosar</a>
+                            </li>
+                            <li class="navitem active">
+                                <a href="./" class="nav-link">Formule</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../PREZENTACIJE_SVE/" class="nav-link">Potpuna transkripcija prezentacija</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../PREZENTACIJE_ZA_ISPIT/" class="nav-link">Vodič za učenje za ispit</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../pitanja-odgovori/ispitna-pitanja-i-odgovori/" class="nav-link">Pitanja i odgovori za ispit</a>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Lekcije po konceptima <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../LEKCIJE/" class="dropdown-item">Pregled lekcija</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/01_MASINSKO_UCENJE/" class="dropdown-item">01. Mašinsko učenje</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/02_GRUPISANJE_KMEANS_FCM/" class="dropdown-item">02. Grupisanje: K-means i FCM</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/03_KLASIFIKACIJA_SVM/" class="dropdown-item">03. Klasifikacija: KNN, Bayes i SVM</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/04_NEURONSKE_MREZE/" class="dropdown-item">04. Neuronske mreže</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/05_UCENJE_NM_BP/" class="dropdown-item">05. Učenje NM i BP</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/06_RL_QLEARNING/" class="dropdown-item">06. RL i Q-learning</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/07_FUZZY_LOGIKA/" class="dropdown-item">07. Fuzzy logika</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/08_ANFIS/" class="dropdown-item">08. ANFIS</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/09_GENETSKI_ALGORITAM/" class="dropdown-item">09. Genetski algoritam</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../GLOSAR/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../PREZENTACIJE_SVE/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#formule-inteligentni-sistemi" class="nav-link">Formule — inteligentni sistemi</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#grupisanje-fuzzy-c-means" class="nav-link">Grupisanje: fuzzy C-means</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#svm-i-kernel" class="nav-link">SVM i kernel</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#greska-i-backpropagation" class="nav-link">Greška i backpropagation</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#hopfield" class="nav-link">Hopfield</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#fuzzy-implikacija" class="nav-link">Fuzzy implikacija</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#genetski-algoritam-osnovni-parametri" class="nav-link">Genetski algoritam: osnovni parametri</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="formule-inteligentni-sistemi">Formule — inteligentni sistemi</h1>
+<p>Ovo je <strong>brza referenca</strong>, a ne zamjena za profesorove izvore. Kod znakova,
+indeksa i granica suma uvijek provjeri renderovanu stranicu profesorove
+prezentacije; OCR ili pomoćni materijal mogu izgubiti takve detalje.</p>
+<h2 id="grupisanje-fuzzy-c-means">Grupisanje: fuzzy C-means</h2>
+<p>Fuzzy C-means dozvoljava da jedan uzorak pripada svakoj grupi sa stepenom
+pripadnosti. Za fiksni uzorak pripadnosti su ograničene na interval od 0 do 1 i
+zbir svih grupa je 1.</p>
+<p>$$
+0 \leq \mu_{ik} \leq 1
+$$</p>
+<p>$$
+\sum_i \mu_{ik} = 1
+$$</p>
+<table>
+<thead>
+<tr>
+<th>Oznaka</th>
+<th>Značenje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mu_{ik}$</td>
+<td>stepen pripadnosti uzorka $k$ grupi $i$</td>
+</tr>
+<tr>
+<td>$i$</td>
+<td>indeks grupe</td>
+</tr>
+<tr>
+<td>$k$</td>
+<td>indeks uzorka</td>
+</tr>
+<tr>
+<td>$\sum_i$</td>
+<td>sabiranje po svim grupama za isti uzorak</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Profesorov izvor:</strong> <code>Prezentacije/IS_3_Metode_grupisanja_K-means_Fuzzy_k_means.pdf</code>, str. 41–45.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#2-grupisanje-k-means-i-fuzzy-c-means">Sažetak — Grupisanje: K-means i fuzzy C-means</a></p>
+<h2 id="svm-i-kernel">SVM i kernel</h2>
+<p>Kernel omogućava da se skalarni proizvod u prostoru osobina računa preko
+originalnih uzoraka. Uslov ispod je <strong>idealna/hard-margin teorijska podrška</strong>,
+ne doslovna formulacija opaženog ispitnog pitanja.</p>
+<p>$$
+K(x_i,x_j) = \Phi(x_i) \cdot \Phi(x_j)
+$$</p>
+<p>$$
+y_i\bigl(w \cdot \Phi(x_i) + b\bigr) \geq 1
+$$</p>
+<table>
+<thead>
+<tr>
+<th>Oznaka</th>
+<th>Značenje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$x_i, x_j$</td>
+<td>ulazni uzorci</td>
+</tr>
+<tr>
+<td>$i, j$</td>
+<td>indeksi uzoraka</td>
+</tr>
+<tr>
+<td>$y_i \in {-1,+1}$</td>
+<td>klasa uzorka $x_i$</td>
+</tr>
+<tr>
+<td>$\Phi$</td>
+<td>preslikavanje u prostor osobina</td>
+</tr>
+<tr>
+<td>$K$</td>
+<td>kernel, odnosno izračunati skalarni proizvod</td>
+</tr>
+<tr>
+<td>$w$</td>
+<td>vektor težina</td>
+</tr>
+<tr>
+<td>$b$</td>
+<td>pomak</td>
+</tr>
+<tr>
+<td>$\cdot$</td>
+<td>skalarni proizvod</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Profesorov izvor:</strong> <code>Prezentacije/IS_4_Metode_klasifikacije_KNN_BK_SVM.pdf</code>, str. 7–30 i 47–55.<br />
+<strong>Uočeni papir:</strong> <code>Test/FB_IMG_1581368846662.jpg</code>, slika, Q1 (nelinearni SVM, problem učenja i kerneli); jedan papir nije dokaz ponavljanja.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#3-klasifikatori">Sažetak — Klasifikatori</a></p>
+<h2 id="greska-i-backpropagation">Greška i backpropagation</h2>
+<p>Greška je razlika željenog i stvarnog izlaza, a $E$ sabira kvadratne greške.
+Treći izraz prikazuje jedan korak promjene težine u osnovnom BP zapisu.</p>
+<p>$$
+e_j = d_j - y_j
+$$</p>
+<p>$$
+E = \frac{1}{2}\sum_j e_j^2
+$$</p>
+<p>$$
+\Delta w_{ji} = \eta e_j \varphi'_j(v_j) x_i
+$$</p>
+<table>
+<thead>
+<tr>
+<th>Oznaka</th>
+<th>Značenje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$d_j$</td>
+<td>željeni izlaz</td>
+</tr>
+<tr>
+<td>$y_j$</td>
+<td>stvarni izlaz</td>
+</tr>
+<tr>
+<td>$e_j$</td>
+<td>greška izlaza $j$</td>
+</tr>
+<tr>
+<td>$E$</td>
+<td>ukupna kvadratna greška</td>
+</tr>
+<tr>
+<td>$\eta$</td>
+<td>brzina učenja</td>
+</tr>
+<tr>
+<td>$\varphi'_j(v_j)$</td>
+<td>izvod aktivacione funkcije u ulazu $v_j$</td>
+</tr>
+<tr>
+<td>$x_i$</td>
+<td>ulazna komponenta $i$</td>
+</tr>
+<tr>
+<td>$\Delta w_{ji}$</td>
+<td>promjena težine od ulaza $i$ ka neuronu $j$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Profesorov izvor:</strong> <code>Prezentacije/IS_6_Algoritmi_ucenja_NM.pdf</code>, str. 7–25.<br />
+<strong>Uočeni papir:</strong> <code>Test/FB_IMG_1581368846662.jpg</code>, slika, Q3 uključuje optimizaciju površine greške; to ne potvrđuje da je ova konkretna BP jednačina doslovno tražena niti da se pitanje ponavlja.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#greska-i-ucenje">Sažetak — Greška i učenje</a></p>
+<h2 id="hopfield">Hopfield</h2>
+<p>Hopfield je povratno povezana mreža; u ovom zapisu doprinosi drugih neurona,
+ulaz i prag određuju unutrašnju vrijednost, a funkcija zatim daje izlaz.</p>
+<p>$$
+v_i = \sum_{j\ne i} w_{ij} y_j + x_i - w_{0i}
+$$</p>
+<p>$$
+y_i = \Psi_i(v_i)
+$$</p>
+<table>
+<thead>
+<tr>
+<th>Oznaka</th>
+<th>Značenje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$v_i$</td>
+<td>unutrašnja vrijednost neurona $i$</td>
+</tr>
+<tr>
+<td>$w_{ij}$</td>
+<td>težina veze od neurona $j$ ka neuronu $i$</td>
+</tr>
+<tr>
+<td>$y_j$</td>
+<td>izlaz neurona $j$</td>
+</tr>
+<tr>
+<td>$x_i$</td>
+<td>ulaz neurona $i$</td>
+</tr>
+<tr>
+<td>$w_{0i}$</td>
+<td>prag/bias član za neuron $i$</td>
+</tr>
+<tr>
+<td>$\Psi_i$</td>
+<td>izlazna funkcija neurona $i$</td>
+</tr>
+<tr>
+<td>$j \ne i$</td>
+<td>neuron $i$ ne sabira vlastitu vezu u ovoj sumi</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Profesorov izvor:</strong> <code>Prezentacije/IS_5_Arhitekture_neuronske_mreze.pdf</code>, str. 15–18, 56–60 i 62–63.<br />
+<strong>Uočeni papir:</strong> <code>Test/FB_IMG_1581368846662.jpg</code>, slika, Q4 (Hopfield arhitektura i matematika); jedan papir nije dokaz ponavljanja.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#predlozak-za-hopfield">Sažetak — Predložak za Hopfield</a></p>
+<h2 id="fuzzy-implikacija">Fuzzy implikacija</h2>
+<p>Opšti zapis povezuje pripadnosti prethodnika i posljedice preko funkcije
+$\Phi$. Profesorov izvor obrađuje <strong>četiri</strong> interpretacije, dok opaženi Q2
+spominje <strong>tri uobičajene</strong>; to nisu tvrdnje o učestalosti ispita.</p>
+<p>$$
+\mu_R = \Phi(\mu_A,\mu_B)
+$$</p>
+<p><strong>Mamdani:</strong></p>
+<p>$$
+\Phi(a,b) = \min(a,b)
+$$</p>
+<p><strong>Product:</strong></p>
+<p>$$
+\Phi(a,b) = a \cdot b
+$$</p>
+<p><strong>Zadeh:</strong></p>
+<p>$$
+\Phi(a,b) = \max(\min(a,b), 1-a)
+$$</p>
+<p><strong>Lukasiewicz:</strong></p>
+<p>$$
+\Phi(a,b) = \min(1, 1-a+b)
+$$</p>
+<table>
+<thead>
+<tr>
+<th>Oznaka</th>
+<th>Značenje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mu_A, \mu_B$</td>
+<td>stepeni pripadnosti antecedensa i konsekvensa</td>
+</tr>
+<tr>
+<td>$\mu_R$</td>
+<td>stepen pripadnosti fuzzy relaciji/implikaciji</td>
+</tr>
+<tr>
+<td>$a,b$</td>
+<td>skraćeno za $\mu_A,\mu_B$ u četiri funkcije</td>
+</tr>
+<tr>
+<td>$\Phi$</td>
+<td>izabrana interpretacija implikacije</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Profesorov izvor:</strong> <code>Prezentacije/IS_12_Fuzzy_logika_zakljucivanje_upravljanje.pdf</code>, str. 38–48, 53–57 i 70–78.<br />
+<strong>Uočeni papir:</strong> <code>Test/FB_IMG_1581368846662.jpg</code>, slika, Q2 traži tri uobičajene interpretacije; profesorski materijal ipak obrađuje četiri.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#6-fuzzy-logika-i-zakljucivanje">Sažetak — Fuzzy logika i zaključivanje</a></p>
+<h2 id="genetski-algoritam-osnovni-parametri">Genetski algoritam: osnovni parametri</h2>
+<p>Ovo su preporučene vrijednosti/ograničenja za osnovnu GA petlju, a ne zakon koji
+važi za svaki zadatak. $p_C$ je vjerovatnoća ukrštanja, $p_M$ vjerovatnoća
+mutacije, a $N$ veličina populacije.</p>
+<p>$$
+p_C &gt; 0.5 \quad \text{(često } 0.6\text{)}
+$$</p>
+<p>$$
+p_M \leq \frac{1}{N}
+$$</p>
+<p>$$
+N = 50\text{–}100
+$$</p>
+<table>
+<thead>
+<tr>
+<th>Oznaka</th>
+<th>Značenje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$p_C$</td>
+<td>vjerovatnoća ukrštanja</td>
+</tr>
+<tr>
+<td>$p_M$</td>
+<td>vjerovatnoća mutacije</td>
+</tr>
+<tr>
+<td>$N$</td>
+<td>broj jedinki u populaciji</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Profesorov izvor:</strong> <code>Prezentacije/IS_11_Optimizacija_GA_algoritam.pdf</code>, str. 18–52.<br />
+<strong>Uočeni papir:</strong> <code>Test/FB_IMG_1581368846662.jpg</code>, slika, Q5 (GA operatori, fitness i preporučeni parametri); jedan papir nije dokaz ponavljanja.</p>
+<p>Više: <a href="../SAZETAK_KLJUCNIH_KONCEPATA/#8-genetski-algoritam">Sažetak — Genetski algoritam</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/jquery-3.6.0.min.js"></script>
+        <script src="../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../javascripts/mermaid-runtime.js" type="module"></script>
+        <script src="../javascripts/math-runtime.js" type="module"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

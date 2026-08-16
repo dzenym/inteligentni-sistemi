@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Pitanja i odgovori za ispit - Inteligentni sistemi — vodič i sažetak</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        <link href="../../sidebar-overflow.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Inteligentni sistemi — vodič i sažetak</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href="../.." class="nav-link">Početna</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../VODIC_ZA_UCENJE/" class="nav-link">Vodič za učenje</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">Sažetak ključnih koncepata</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../GLOSAR/" class="nav-link">Glosar</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../FORMULE/" class="nav-link">Formule</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_SVE/" class="nav-link">Potpuna transkripcija prezentacija</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_ZA_ISPIT/" class="nav-link">Vodič za učenje za ispit</a>
+                            </li>
+                            <li class="navitem active">
+                                <a href="./" class="nav-link">Pitanja i odgovori za ispit</a>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Lekcije po konceptima <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../LEKCIJE/" class="dropdown-item">Pregled lekcija</a>
+</li>
+                                    
+<li>
+    <a href="../../LEKCIJE/01_MASINSKO_UCENJE/" class="dropdown-item">01. Mašinsko učenje</a>
+</li>
+                                    
+<li>
+    <a href="../../LEKCIJE/02_GRUPISANJE_KMEANS_FCM/" class="dropdown-item">02. Grupisanje: K-means i FCM</a>
+</li>
+                                    
+<li>
+    <a href="../../LEKCIJE/03_KLASIFIKACIJA_SVM/" class="dropdown-item">03. Klasifikacija: KNN, Bayes i SVM</a>
+</li>
+                                    
+<li>
+    <a href="../../LEKCIJE/04_NEURONSKE_MREZE/" class="dropdown-item">04. Neuronske mreže</a>
+</li>
+                                    
+<li>
+    <a href="../../LEKCIJE/05_UCENJE_NM_BP/" class="dropdown-item">05. Učenje NM i BP</a>
+</li>
+                                    
+<li>
+    <a href="../../LEKCIJE/06_RL_QLEARNING/" class="dropdown-item">06. RL i Q-learning</a>
+</li>
+                                    
+<li>
+    <a href="../../LEKCIJE/07_FUZZY_LOGIKA/" class="dropdown-item">07. Fuzzy logika</a>
+</li>
+                                    
+<li>
+    <a href="../../LEKCIJE/08_ANFIS/" class="dropdown-item">08. ANFIS</a>
+</li>
+                                    
+<li>
+    <a href="../../LEKCIJE/09_GENETSKI_ALGORITAM/" class="dropdown-item">09. Genetski algoritam</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../../PREZENTACIJE_ZA_ISPIT/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../LEKCIJE/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#ispitna-pitanja-i-odgovori" class="nav-link">Ispitna pitanja i odgovori</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#kako-citati-oznake" class="nav-link">Kako čitati oznake</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#pitanja-sa-opazenog-zavrsnog-ispita" class="nav-link">Pitanja sa opaženog završnog ispita</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#dodatna-vjerovatna-pitanja-iz-aktuelnih-prezentacija" class="nav-link">Dodatna vjerovatna pitanja iz aktuelnih prezentacija</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#izvori" class="nav-link">Izvori</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="ispitna-pitanja-i-odgovori">Ispitna pitanja i odgovori</h1>
+<p>Pet opaženih pitanja u ovom vodiču preuzeto je sa slike
+<code>Test/FB_IMG_1581368846662.jpg</code>. Ona predstavljaju samo jedan opaženi završni
+ispitni papir. Ovaj uzorak ne dokazuje ponavljanje pitanja niti uspostavlja
+pravilo o tome šta će se pojaviti na drugom ispitu.</p>
+<p>Odgovori su napisani u ispitnom stilu: prvo se daje definicija ili zaključak,
+zatim strukturisane tačke i jednačine. U opaženim pitanjima ASCII skice su
+kratke i koriste se samo ondje gdje pitanje traži skiciranje ili crtanje; u
+dodatnim pitanjima sheme se koriste samo za tekstualno potvrđene procese i
+arhitekture.</p>
+<h2 id="kako-citati-oznake">Kako čitati oznake</h2>
+<ul>
+<li><strong>✅ Direktno potvrđeno</strong> — tvrdnja je neposredno podržana tekstualnom
+  transkripcijom navedenih slajdova i linija.</li>
+<li><strong>◐ Djelimično potvrđeno</strong> — glavna ideja je podržana, ali neki traženi
+  detalj nije potpuno tekstualno potvrđen.</li>
+<li><strong>⛔ Samo projektni/primjenski materijal</strong> — materijal pripada projektu,
+  aplikaciji ili rezultatima i nije dokaz za ispitno pitanje niti se koristi za
+  nove prognoze.</li>
+<li><strong>❌ Nije potvrđeno</strong> — tvrdnja nema potvrdu u dozvoljenom tekstualnom
+  dokazu.</li>
+</ul>
+<p>Dokaz za sadržaj koristi samo <code>docs/PREZENTACIJE_SVE.md</code>. Kada je na slajdu
+prikazan samo dijagram ili druga slika, tekstualna transkripcija ne može u
+potpunosti potvrditi traženi crtež; zato je takvo ograničenje izričito
+navedeno. Projektni, aplikacioni i rezultatski materijal isključen je iz novih
+predviđanja.</p>
+<h2 id="pitanja-sa-opazenog-zavrsnog-ispita">Pitanja sa opaženog završnog ispita</h2>
+<h3 id="1-objasniti-nelinearni-svm-iskazati-problem-ucenja-i-koristene-kernele-10-bodova">1. Objasniti nelinearni SVM, iskazati problem učenja i korištene kernele. (10 bodova)</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_4, sl. 47, 49–55, L4827–4847, L4863–4902, L4904–4920, L4966–4989.<br>
+<strong>Ograničenje:</strong> Slajdovi sa vizuelnim figurama, posebno L4849–4861 i L4922–4964, ne mogu se potpuno rekonstruisati iz tekstualne transkripcije.</p>
+<p><strong>Odgovor:</strong> Nelinearni SVM rješava klasifikaciju tako što ulazne tačke preslikava u prošireni prostor u kojem postaju linearno separabilne, a zatim u tom prostoru primjenjuje linearni SVM.</p>
+<ol>
+<li><strong>Preslikavanje u novi prostor.</strong> Funkcija <code>Phi</code> preslikava uzorak iz originalnog prostora u prostor veće dimenzije:</li>
+</ol>
+<p><code>text
+   Phi: x -&gt; Phi(x)</code></p>
+<ol>
+<li><strong>Kernel-trik.</strong> Kernel je funkcija koja odgovara skalarnom proizvodu u proširenom prostoru. Nije potrebno eksplicitno računati <code>Phi(x)</code>; dovoljno je računati:</li>
+</ol>
+<p><code>text
+   K(xi,xj)=Phi(xi)·Phi(xj)</code></p>
+<ol>
+<li><strong>Problem učenja za hard-margin SVM.</strong> U transformisanom prostoru minimizira se norma vektora težina, uz uslov pravilnog razdvajanja svih označenih uzoraka:</li>
+</ol>
+<p>```text
+   min_w  1/2||w||²</p>
+<p>uz  y_i(w·Phi(x_i)+b)&gt;=1,   i = 1,...,N
+   ```</p>
+<ol>
+<li><strong>Korišteni/često navođeni kerneli.</strong> Transkript eksplicitno navodi polinomske kernele:</li>
+</ol>
+<p><code>text
+   K(x,y) = (x*y)^d
+   K(x,y) = (x*y + 1)^d</code></p>
+<p>Takođe imenuje Gaussov, odnosno RBF kernel. Za RBF je u tekstualnom
+   dokazu naveden naziv i upotreba, ali nije data tekstualna formula, pa se
+   formula ne dopisuje.</p>
+<p><strong>Zaključak:</strong> Nelinearnost se uvodi preslikavanjem <code>Phi</code>, dok kernel direktno
+daje skalarni proizvod u novom prostoru i omogućava da se problem riješi bez
+eksplicitnog računanja svih novih koordinata.</p>
+<h3 id="2-a-objasniti-fuzzy-kompoziciju-b-definisati-implikacioni-operator-i-dati-matematicku-interpretaciju-tri-najcesce-koristena-u-fuzzy-logici-10-bodova">2. a) Objasniti fuzzy kompoziciju. b) Definisati implikacioni operator i dati matematičku interpretaciju tri najčešće korištena u fuzzy logici. (10 bodova)</h3>
+<p><strong>Status:</strong> ◐ Djelimično potvrđeno<br>
+<strong>Dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_12, sl. 41–42,45–48, L15483–15532,L15581–15660.<br>
+<strong>Ograničenje:</strong> Transkript daje četiri implikaciona operatora, uključujući Lukasiewiczev, ali ne rangira jedinstvena „tri najčešće korištena“. Zato se ne tvrdi da je izvor odredio baš takav poredak; navode se tri jasno zapisane formule i dodatno četvrta formula koja je takođe u transkriptu.</p>
+<p><strong>Odgovor:</strong> Fuzzy kompozicija je postupak kombinovanja fuzzy relacija u okviru fuzzy zaključivanja. U transkriptu su navedene forme <strong>Max-Min</strong>, <strong>Max-Prod</strong>, <strong>Max-Srednje</strong> i <strong>Max-Star</strong> kompozicije.</p>
+<p><strong>a) Implikaciona relacija i kompozicija</strong></p>
+<p>Za pravilo oblika AKO–ONDA, pripadnost implikacione relacije dobija se primjenom operatora <code>Phi</code> na pripadnosti premise i posljedice:</p>
+<pre><code class="language-text">mu_R(x,y)=Phi[mu_A(x),mu_B(y)]
+</code></pre>
+<p>Operator <code>Phi</code> prima funkcije pripadnosti uzročnog i posljedičnog dijela
+pravila. Kompozicija tada određuje kako se doprinos pravila prenosi na izlaznu
+fuzzy relaciju; konkretna forma zavisi od izabranog operatora kompozicije.</p>
+<p><strong>b) Tri matematičke interpretacije implikacije</strong></p>
+<ol>
+<li><strong>Mamdani implikacija:</strong></li>
+</ol>
+<p><code>text
+   Phi_M[mu_A(x), mu_B(y)] = min(mu_A(x), mu_B(y))</code></p>
+<ol>
+<li><strong>Product implikacija:</strong></li>
+</ol>
+<p><code>text
+   Phi_P[mu_A(x), mu_B(y)] = mu_A(x) * mu_B(y)</code></p>
+<ol>
+<li><strong>Zadeh implikacija:</strong></li>
+</ol>
+<p><code>text
+   Phi_Z[mu_A(x), mu_B(y)] = max(min(mu_A(x), mu_B(y)), 1 - mu_A(x))</code></p>
+<p>Transkript dodatno navodi i <strong>Lukasiewiczevu implikaciju</strong>:</p>
+<pre><code class="language-text">Phi_L[mu_A(x), mu_B(y)] = min(1, 1 - mu_A(x) + mu_B(y))
+</code></pre>
+<p><strong>Zaključak:</strong> Fuzzy kompozicija bira jednu od navedenih formi za spajanje
+relacija, a implikacioni operator <code>Phi</code> matematički povezuje stepen istinitosti
+premise sa stepenom istinitosti posljedice.</p>
+<h3 id="3-a-nabrojati-osnovne-klase-ucenja-b-objasniti-problematiku-ucenja-kao-optimizacioni-problem-i-skicirati-c-objasniti-razlicitost-plohe-greske-shodno-da-li-neuronska-mreza-ima-linearne-ili-nelinearne-neurone-i-skicirati-d-navesti-kriterije-zaustavljanja-procesa-ucenja-neuronskih-mreza-12-bodova">3. a) Nabrojati osnovne klase učenja; b) objasniti problematiku učenja kao optimizacioni problem i skicirati; c) objasniti različitost plohe greške shodno da li neuronska mreža ima linearne ili nelinearne neurone i skicirati; d) navesti kriterije zaustavljanja procesa učenja neuronskih mreža. (12 bodova)</h3>
+<p><strong>Status:</strong> ◐ Djelimično potvrđeno<br>
+<strong>Dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_2 sl.7 L1296–1315; IS_6 sl.7,16–17 L6996–7018,L7204–7249; IS_7 sl.10 L8370–8387.<br>
+<strong>Ograničenje:</strong> Tekstualna transkripcija potvrđuje koncepte, ali ne može vjerno prenijeti originalne crteže plohe greške i putanje učenja. Skice ispod su zato samo konceptualne ASCII skice, a ne reprodukcija izvornog crteža.</p>
+<p><strong>Odgovor:</strong> Učenje neuronske mreže može se posmatrati kao iterativna optimizacija funkcije greške: parametri se pomjeraju po plohi greške prema minimumu.</p>
+<p><strong>a) Osnovne klase/paradigme učenja</strong></p>
+<ol>
+<li>Nadzirano učenje (<em>supervised learning</em>).</li>
+<li>Nenadzirano učenje (<em>unsupervised learning</em>).</li>
+<li>Učenje sa podrškom (<em>reinforcement learning</em>).</li>
+</ol>
+<p><strong>b) Učenje kao optimizacioni problem</strong></p>
+<p>Funkcija greške <code>J(theta)</code> predstavlja razliku između željenih vrijednosti i
+izlaza mreže. Učenje mijenja parametre <code>theta</code> tako da se <code>J(theta)</code> smanjuje.
+To se može opisati kao kretanje tačke niz višedimenzionalnu plohu greške, u
+smjeru smanjenja funkcije, odnosno gradijentnog spusta prema minimumu.</p>
+<pre><code class="language-text">                 J(theta)
+                    ^
+                    |  početak
+                    |     o
+                    |       o
+                    |         o  -&gt;  minimum
+                    +------------------------&gt; parametri theta
+                         smjer smanjenja greške
+</code></pre>
+<p><strong>c) Ploha greške za linearne i nelinearne neurone</strong></p>
+<ul>
+<li>Kod mreže sa <strong>linearnim neuronima</strong>, ploha greške je kvadratna funkcija i
+  ima globalni minimum.</li>
+<li>Kod mreže sa <strong>nelinearnim neuronima</strong>, ploha greške može imati jedan ili
+  više lokalnih minimuma; zato putanja učenja može zavisiti od početne tačke.</li>
+</ul>
+<pre><code class="language-text">linearni neuroni:       \________/        globalni minimum
+
+nelinearni neuroni:   \__/  \____/  \__/  više lokalnih minimuma
+</code></pre>
+<p><strong>d) Kriteriji zaustavljanja</strong></p>
+<p>Proces učenja može prestati kada je ispunjen neki od sljedećih uslova:</p>
+<ol>
+<li>Gradijent na plohi greške dovoljno je mali, odnosno manji od zadatog praga.</li>
+<li>Promjena srednje greške između dvije epohe dovoljno je mala.</li>
+<li>Dostignut je unaprijed određen broj epoha.</li>
+</ol>
+<h3 id="4-nacrtati-i-objasniti-strukturu-hopfieldove-neuronske-mreze-sa-matematickom-interpretacijom-8-bodova">4. Nacrtati i objasniti strukturu Hopfieldove neuronske mreže sa matematičkom interpretacijom. (8 bodova)</h3>
+<p><strong>Status:</strong> ◐ Djelimično potvrđeno<br>
+<strong>Dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_5 sl.62–63, L6783–6801,L6803–6836.<br>
+<strong>Ograničenje:</strong> Izvorni raspored čvorova i veza je vizuelni sadržaj. Tekstualni dokaz potvrđuje potpuno povezanu rekurentnu strukturu i jednačine, ali ne potvrđuje svaki detalj originalnog crteža; ASCII prikaz je konceptualan.</p>
+<p><strong>Odgovor:</strong> Hopfieldova mreža je jednoslojna, rekurentna i potpuno povezana neuronska mreža sa povratnom spregom. Izlaz jednog neurona vodi se na ulaze svih drugih neurona.</p>
+<pre><code class="language-text">x1 ──► [N1] ──► y1 ──┬──► [N2]
+x2 ──► [N2] ──► y2 ──┼──► [N1], [N3]
+x3 ──► [N3] ──► y3 ──┴──► [N1], [N2]
+
+svaki yj se vraća na ulaze svih Ni za i != j
+</code></pre>
+<p>Za neuron <code>i</code> aktivnost i izlaz dati su izrazima:</p>
+<pre><code class="language-text">v_i = sum_{j != i} w_ij y_j + x_i - w_0i
+y_i = Psi_i(v_i),    i = 1,2,...,n
+</code></pre>
+<p>U vektorskom obliku:</p>
+<pre><code class="language-text">v = W y + x - w_0
+y = Psi(v)
+</code></pre>
+<p>Matrica težina ima nule na glavnoj dijagonali, tj. nema samoveza
+<code>w_i,i = 0</code>. Za stabilnost Hopfieldove mreže u transkriptu je naveden uslov
+simetričnih težina:</p>
+<pre><code class="language-text">w_i,j = w_j,i
+</code></pre>
+<p><strong>Zaključak:</strong> Strukturu određuju povratna sprega i potpuno povezivanje bez
+samoveza, a matematički opis čine vektorska jednačina mreže i aktivacija svakog
+neurona.</p>
+<h3 id="5-objasniti-ga-operatore-razlicite-podforme-fitness-funkciju-i-opseg-preporucenih-parametara-pri-optimizaciji-10-bodova">5. Objasniti GA operatore (različite podforme), fitness funkciju i opseg preporučenih parametara pri optimizaciji. (10 bodova)</h3>
+<p><strong>Status:</strong> ◐ Djelimično potvrđeno<br>
+<strong>Dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_11 sl.18–23,25–42,46–50 L13292–13428,L13452–13802,L13855–13955.<br>
+<strong>Ograničenje:</strong> Transkript tekstualno objašnjava mutaciju kao operator i navodi vjerovatnoću, ali ne daje imenovane podforme ili konkretne primjere mutacije. Oni se zato ne izmišljaju.</p>
+<p><strong>Odgovor:</strong> Genetski algoritam je heuristički postupak traženja i optimizacije koji kroz generacije mijenja populaciju jedinki. Fitness funkcija svakoj jedinki dodjeljuje mjeru kvaliteta, odnosno procjenu sposobnosti rješenja.</p>
+<p><strong>Fitness funkcija</strong></p>
+<ul>
+<li>Populacija <code>P</code> sastoji se od jedinki <code>x_i</code>, <code>i = 1,...,N</code>.</li>
+<li>Za svaku jedinku određuje se <code>f(x_i)</code>, a fitness vrednuje kvalitet i sposobnost
+  preživljavanja u datim uslovima.</li>
+<li>GA rješava optimizacioni zadatak traženja rješenja sa najvećom vrijednošću
+  funkcije dobrote, u standardnom obliku <code>x' = argsup F(x)</code>.</li>
+</ul>
+<p><strong>Osnovni operatori i podforme</strong></p>
+<ol>
+<li><strong>Selekcija</strong> bira sposobne jedinke za reprodukciju i čuva dobar genetski
+   materijal. Navedene podforme su selekcija zasnovana na slučajnim brojevima i
+   selekcija igrom ruleta. Elitizam osigurava da najbolje jedinke prežive u
+   narednu generaciju.</li>
+<li><strong>Ukrštanje</strong> miješa genetski materijal dvije jedinke i stvara jednog ili
+   dva potomka. Navedene podforme/kategorije su uniformno ukrštanje,
+   reproduktivno ukrštanje i višestruka rekombinacija; prema broju tačaka
+   navode se jednotačkasto i višetačkasto ukrštanje.</li>
+<li><strong>Mutacija</strong> slučajno mijenja jedan ili više gena i uvodi nove bitove u
+   populaciju. U transkriptu su navedeni vrsta mutacije i vjerovatnoća <code>pM</code>,
+   ali nisu tekstualno imenovane konkretne podforme mutacije.</li>
+</ol>
+<p><strong>Preporučeni opseg parametara</strong></p>
+<pre><code class="language-text">pC &gt; 0.5, tipično pC oko 0.6
+pM &lt;= 1/N, vrlo mala vjerovatnoća mutacije
+N = 50–100
+</code></pre>
+<p>Veća populacija povećava raznovrsnost, ali povećava računarske zahtjeve i
+vrijeme traženja. Povećanje <code>pM</code> pojačava slučajno traženje, dok mala
+vjerovatnoća mutacije pomaže obnavljanju izgubljenog genetskog materijala.</p>
+<p><strong>GA-petlja</strong></p>
+<pre><code class="language-text">početna populacija P
+          │
+          ▼
+   izračunaj fitness
+          │
+          ▼
+      selekcija
+          │
+          ▼
+     ukrštanje
+          │
+          ▼
+      mutacija
+          │
+          ▼
+   nova populacija P'
+          │
+          └── ponavljaj do uslova prekida
+</code></pre>
+<p><strong>Zaključak:</strong> Selekcija bira roditelje, ukrštanje rekombinuje njihove gene,
+mutacija uvodi promjene, a fitness određuje koje se jedinke prenose kroz
+generacije. Tipične vrijednosti iz transkripta su <code>pC</code> oko <code>0.6</code>, <code>pM &lt;= 1/N</code>
+i populacija <code>N = 50–100</code>.</p>
+<h2 id="dodatna-vjerovatna-pitanja-iz-aktuelnih-prezentacija">Dodatna vjerovatna pitanja iz aktuelnih prezentacija</h2>
+<p>Ova pitanja su izvorno utemeljene prognoze za učenje, a ne tvrdnje o
+istorijskom ponavljanju ili o tome da su se ranije pojavila na ispitu. Svaki
+odgovor koristi samo neposredno navedeni tekstualni dokaz.</p>
+<h3 id="1-koje-su-tri-paradigme-masinskog-ucenja-nadzirano-nenadzirano-i-ucenje-sa-podrskom">1. Koje su tri paradigme mašinskog učenja: nadzirano, nenadzirano i učenje sa podrškom?</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_2 sl. 7, 19, 22; L1299–1306, L1562–1569, L1617–1626.</p>
+<p><strong>Odgovor:</strong> Tri paradigme su <strong>nadzirano učenje</strong> (<em>supervised learning</em>),
+<strong>nenadzirano učenje</strong> (<em>unsupervised learning</em>) i <strong>učenje sa podrškom</strong>
+(<em>reinforcement learning</em>).</p>
+<ul>
+<li>Kod nadziranog učenja prezentacija navodi paradigmu pod nazivom
+  <em>supervised learning</em>.</li>
+<li>Kod nenadziranog učenja sistem dobija samo ulazne vrijednosti, bez izlazne
+  notacije tokom učenja; učitelj je uklonjen, a cilj je otkriti prirodnu
+  strukturu ulaznih podataka. Kao forme su navedeni klastering i neke
+  neuronske mreže, uključujući Kohonenovu i Hopfieldovu mrežu.</li>
+<li>Kod učenja sa podrškom učenik ne zna eksplicitni ulazno-izlazni uzorak, nego
+  dobija oblik povratne informacije iz okoline.</li>
+</ul>
+<h3 id="2-objasniti-deskriptivne-i-predikcijske-metode-masinskog-ucenja-te-razlikovati-klasifikaciju-i-regresiju">2. Objasniti deskriptivne i predikcijske metode mašinskog učenja te razlikovati klasifikaciju i regresiju.</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_2 sl. 11–12; L1385–1420.</p>
+<p><strong>Odgovor:</strong> Deskriptivne metode opisuju i otkrivaju obrasce u podacima, a
+predikcijske metode koriste poznate varijable za predviđanje nepoznatih ili
+budućih vrijednosti.</p>
+<ul>
+<li><strong>Deskriptivne metode</strong> identificiraju paterne ili relacije razumljive
+  ljudima. U prezentaciji su navedeni klastering, otkrivanje asocijativnih i
+  sekvencijalnih pravila te sumiranje.</li>
+<li><strong>Predikcijske metode</strong> predviđaju vrijednosti drugih varijabli. Njihove
+  navedene tehnike su klasifikacija i regresija.</li>
+<li>U nadziranom zadatku postoji ulaz <code>X</code> i izlaz <code>Y</code>, a uči se preslikavanje
+  oblika <code>Y = g(x|theta)</code>.</li>
+<li>Kod <strong>klasifikacije</strong> je <code>Y</code> klasa, a <code>g</code> diskriminanta. Kod <strong>regresije</strong> je
+  <code>Y</code> broj, a <code>g</code> regresijska funkcija. Parametri <code>theta</code> optimizuju se tako da
+  se minimizira greška procjene.</li>
+</ul>
+<h3 id="3-objasniti-korake-k-means-algoritma-i-njegovo-osnovno-ogranicenje">3. Objasniti korake K-means algoritma i njegovo osnovno ograničenje.</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_3 sl. 28, 31; L3000–3010, L3073–3086.</p>
+<p><strong>Odgovor:</strong> K-means dijeli populaciju u unaprijed izabrani broj <code>k</code> grupa i
+svaki uzorak pripisuje jednoj, najbližoj grupi.</p>
+<ol>
+<li>Izabrati <code>k &lt; N</code> grupa.</li>
+<li>Odrediti početno središte svake grupe.</li>
+<li>Funkcijom udaljenosti pridružiti svaki element najbližoj grupi.</li>
+<li>Za svaku grupu izračunati novo središte kao prosječnu vrijednost njenih
+   objekata.</li>
+<li>Ponovo pridružiti tačke prema minimalnoj udaljenosti i ponavljati postupak
+   dok se središta više ne mijenjaju, odnosno dok nema prebacivanja uzoraka.</li>
+</ol>
+<p>Osnovno ograničenje vidljivo u tekstualnom dokazu jeste <strong>tvrdo (hard)
+grupisanje</strong>: pripadnost je binarna, <code>mu_ij</code> može biti samo <code>0</code> ili <code>1</code>.
+Takođe se broj grupa <code>k</code> bira unaprijed.</p>
+<h3 id="4-uporediti-fcm-fuzzy-k-means-i-k-means-grupisanje">4. Uporediti FCM (fuzzy k-means) i K-means grupisanje.</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_3 sl. 41–43; L3291–3348.</p>
+<p><strong>Odgovor:</strong> K-means koristi tvrdu pripadnost, dok FCM svakom objektu daje
+stepen pripadnosti svakoj grupi.</p>
+<ul>
+<li>Kod K-means-a funkcija pripadnosti ima vrijednost <code>0</code> ili <code>1</code>; uzorak je u
+  jednoj grupi.</li>
+<li>Kod fuzzy k-means-a funkcije pripadnosti imaju vrijednosti između <code>0</code> i <code>1</code>
+  i za svaki podatak njihova suma iznosi <code>1</code>:</li>
+</ul>
+<p><code>text
+  mu_i : X -&gt; (0,1),       sum_i mu_i(x) = 1</code></p>
+<ul>
+<li>FCM pretpostavlja broj grupa, a centri grupa su vektori <code>v_i</code>.</li>
+<li><code>mu_ik</code> označava pripadnost k-te tačke i-tom centru. Eksponencijalna težina
+  <code>m</code> koristi se za prigušivanje šuma u podacima.</li>
+</ul>
+<h3 id="5-opisati-postupak-k-najblizeg-susjeda-knn-za-novi-uzorak">5. Opisati postupak K-najbližeg susjeda (KNN) za novi uzorak.</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_4 sl. 10; L4030–4041.</p>
+<p><strong>Odgovor:</strong> KNN klasifikuje novi uzorak na osnovu udaljenosti ili sličnosti
+prema prethodno klasifikovanim uzorcima.</p>
+<ol>
+<li>Izračunati distance/sličnosti između novog i svih prethodnih uzoraka.</li>
+<li>Sortirati distance/sličnosti odozgo prema dole.</li>
+<li>Primijeniti princip izbora i novi uzorak dodijeliti klasteru <code>K</code> sa najvećim
+   sličnostima.</li>
+</ol>
+<h3 id="6-definisati-naivni-bayesov-klasifikator-i-navesti-njegovu-pretpostavku-nezavisnosti">6. Definisati naivni Bayesov klasifikator i navesti njegovu pretpostavku nezavisnosti.</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_4 sl. 18–19; L4191–4229.</p>
+<p><strong>Odgovor:</strong> Naivni Bayesov klasifikator koristi apriorne vjerovatnoće klasa i
+uslovne vjerovatnoće atributa, uz pretpostavku međusobne nezavisnosti
+vrijednosti atributa.</p>
+<p>Za nezavisne atribute vrijedi:</p>
+<pre><code class="language-text">P(x1,...,xn | k_j) = prod_i P(x_i | k_j)
+</code></pre>
+<p>Zato se klasa bira pravilom maksimuma aposteriorne vjerovatnoće:</p>
+<pre><code class="language-text">k_MAP = argmax_(k_j u K)  P(k_j) * prod_i P(x_i | k_j)
+</code></pre>
+<p>Apriorna vjerovatnoća svake klase određuje se iz skupa uzoraka, a zatim se za
+atribute novog podatka određuju odgovarajuće uslovne vjerovatnoće.</p>
+<h3 id="7-objasniti-model-vjestackog-neurona-i-ulogu-aktivacijske-funkcije">7. Objasniti model vještačkog neurona i ulogu aktivacijske funkcije.</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_5 sl. 12–13; L5706–5740.</p>
+<p><strong>Odgovor:</strong> Vještački neuron se sastoji od sinapsi, sumatora i aktivacijske
+funkcije. Sumator računa ponderisanu sumu ulaza, a aktivacijska funkcija tu
+vrijednost pretvara u izlaz.</p>
+<pre><code class="language-text">v(t) = sum_i w_i(t) * x_i(t)
+y    = phi(sum_i w_i(t) * x_i(t) - w_(n+1)) = phi(v)
+</code></pre>
+<p>Tri ključna dijela su:</p>
+<ol>
+<li><strong>Sinapse</strong> — dovode ulaze i nose težine <code>w_i</code>.</li>
+<li><strong>Sumator</strong> — formira <code>v(t)</code> kao zbir ponderisanih ulaza.</li>
+<li><strong>Aktivacijska funkcija</strong> — transformiše sumu u izlaz <code>y</code>.</li>
+</ol>
+<p>Jedan neuron klasifikuje ulazne vektore u jednu od dvije klase. Za funkciju
+<strong>Hardlim</strong> izlaz može biti <code>0</code> ili <code>1</code>, a za <strong>Hardlims</strong> može biti <code>-1</code> ili
+<code>1</code>.</p>
+<h3 id="8-razlikovati-jednoslojnu-viseslojnu-perceptronsku-i-rekurentnunarx-arhitekturu-neuronskih-mreza">8. Razlikovati jednoslojnu, višeslojnu perceptronsku i rekurentnu/NARX arhitekturu neuronskih mreža.</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_5 sl. 46, 51, 54, 64; L6446–6455, L6543–6553, L6603–6609, L6841–6853.</p>
+<p><strong>Odgovor:</strong> Arhitektura neuronske mreže određuje povezanost neurona, a mreže
+se razlikuju po broju slojeva, smjeru prostiranja informacija i vrsti veza.</p>
+<ul>
+<li><strong>Jednoslojna mreža</strong> ima jedan sloj neurona, izlazni sloj; ulazi su spojeni
+  na neurone, a nema povratnih veza sa izlaza na ulaz.</li>
+<li><strong>Višeslojna unapredna mreža (MLP)</strong> ima ulazni sloj, jedan ili više
+  skrivenih slojeva i izlazni sloj.</li>
+<li>Prema smjeru veza razlikuju se <strong>unapredne/aciklične</strong> i
+  <strong>rekurentne/ciklične mreže sa povratnom vezom</strong>.</li>
+<li><strong>NARX</strong> je MLP kojem je spolja dodato povratno djelovanje: na ulaz se
+  dovode izlazni signali mreže iz prethodnog koraka uzorkovanja.</li>
+</ul>
+<pre><code class="language-text">jednoslojna:  ulaz ──► izlazni neuroni
+MLP:          ulaz ──► skriveni sloj ──► izlaz
+NARX:         ulaz(t) + izlaz(t-1) ──► MLP ──► izlaz(t)
+</code></pre>
+<h3 id="9-objasniti-osnovnu-strukturu-cnn-a-konvoluciju-pooling-i-klasifikacijski-sloj">9. Objasniti osnovnu strukturu CNN-a: konvoluciju, pooling i klasifikacijski sloj.</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_8 sl. 22, 24, 28, 30; L9371–9554.</p>
+<p><strong>Odgovor:</strong> CNN se sastoji od slojeva za izdvajanje osobina i klasifikacionog
+sloja. Konvolucija filterima pretvara ulaz u mape značajki, pooling smanjuje
+dimenziju, a klasifikacioni sloj mapu osobina pretvara u izlaz po klasama.</p>
+<pre><code class="language-text">slika -&gt; konvolucijski filteri -&gt; mape značajki -&gt; pooling
+      -&gt; klasifikacijski sloj -&gt; vektor K klasa
+</code></pre>
+<ul>
+<li><strong>Konvolucijski sloj</strong> koristi digitalne filtere/kernele koji prolaze kroz
+  ulaznu sliku i formiraju mape značajki sa bitnim osobinama.</li>
+<li><strong>Pooling sloj</strong> kombinuje piksele susjedstva u jedan reprezentativni piksel
+  i time smanjuje veličinu slike. Navedeni su max pooling i average pooling;
+  prvi bira najveću vrijednost susjedstva, a drugi računa srednju vrijednost.</li>
+<li><strong>Klasifikacioni sloj</strong> pretvara dvodimenzionalnu mapu značajki u
+  jednodimenzionalni vektor dimenzije <code>K</code>, gdje <code>K</code> predstavlja klase koje
+  mreža može prepoznati.</li>
+</ul>
+<h3 id="10-objasniti-kako-rnn-i-lstm-obrauju-vremenski-zavisne-podatke">10. Objasniti kako RNN i LSTM obrađuju vremenski zavisne podatke.</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_9 sl. 16, 25–27; L10585–10603, L10790–10848.</p>
+<p><strong>Odgovor:</strong> RNN koristi prethodno stanje kroz povratnu petlju, a LSTM dodaje
+ćelijsko stanje i kapije kako bi informacija mogla trajati duže kroz vremenske
+korake.</p>
+<pre><code class="language-text">RNN:  x(t) -&gt; [stanje mreže] -&gt; izlaz(t)
+                 ^       |
+                 └───────┘  informacija ide u sljedeći korak
+
+LSTM: x(t) -&gt; [ćelijsko stanje + kapije] -&gt; izlaz(t)
+</code></pre>
+<ul>
+<li>Klasične mreže nemaju uvid u prethodna stanja, dok RNN ima petlju koja
+  omogućava protok informacija iz jednog koraka u sljedeći.</li>
+<li>U LSTM-u ćelijsko stanje omogućava skoro linearan tok informacija; kapije
+  kontrolišu ulazak, izlazak i zaboravljanje informacije.</li>
+<li>Vrata za zaborav određuju koliko vrijednost ostaje u ćeliji, ulazna vrata
+  kontrolišu dolazak nove vrijednosti, a izlazna vrata stepen korištenja
+  vrijednosti za izlaznu aktivaciju.</li>
+</ul>
+<h3 id="11-opisati-rl-ciklus-politiku-i-markovljev-proces-odlucivanja-mdp">11. Opisati RL ciklus, politiku i Markovljev proces odlučivanja (MDP).</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_10 sl. 10, 12, 15, 18; L11763–11777, L11808–11819, L11871–11883, L11933–11945.</p>
+<p><strong>Odgovor:</strong> Učenje sa podrškom je ciklus u kojem agent opaža stanje, bira
+akciju, prima nagradu i prelazi u novo stanje. Politika je pravilo izbora
+akcije iz stanja, a cilj je naučiti optimalnu politiku.</p>
+<pre><code class="language-text">stanje s_t -&gt; agent/politika -&gt; akcija a_t -&gt; okruženje
+                                      │
+                                      └─ nagrada r_t i novo stanje s_(t+1)
+</code></pre>
+<ul>
+<li>Za razliku od nadziranog učenja, nema kvalifikovanog učitelja koji određuje
+  ispravnost svake akcije; uspješnost se ocjenjuje kroz niz akcija i povratnu
+  informaciju iz okoline.</li>
+<li>Markovljevo svojstvo kaže da buduće stanje zavisi od trenutnog stanja, a ne
+  direktno od prethodnih stanja.</li>
+<li>U MDP-u agent opaža <code>s_t</code> iz skupa stanja <code>S</code>, bira <code>a_t</code> iz skupa akcija
+  <code>A</code>, a okruženje vraća nagradu <code>r(s_t,a_t)</code> i prelazi u
+  <code>s_(t+1) = delta(s_t,a_t)</code>.</li>
+</ul>
+<h3 id="12-objasniti-q-learning-i-uticaj-parametara-epsilon-gamma-i-alfa">12. Objasniti Q-learning i uticaj parametara epsilon, gamma i alfa.</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_10 sl. 31–33; L12219–12274.</p>
+<p><strong>Odgovor:</strong> Q-learning je model-free, off-policy algoritam učenja sa
+pojačanjem koji iterativno procjenjuje optimalnu funkciju vrijednosti akcije
+koristeći Bellmanovu jednačinu i Q-tabelu.</p>
+<ul>
+<li><strong>Epsilon (<code>ε</code>) — istraživanje:</strong> veće <code>ε</code> podstiče istraživanje, manje
+  <code>ε</code> iskorištavanje poznatog. Postepeno smanjivanje <code>ε</code> uspostavlja ravnotežu
+  između ta dva ponašanja.</li>
+<li><strong>Gamma (<code>γ</code>) — diskontovanje:</strong> za <code>γ = 0</code> uzima se u obzir samo trenutna
+  nagrada; za <code>γ &gt; 0</code> pažnja se usmjerava i na buduće nagrade.</li>
+<li><strong>Alfa (<code>α</code>) — brzina učenja:</strong> za <code>α = 0</code> Q-vrijednosti se ne ažuriraju,
+  dok <code>α = 0,9</code> predstavlja brzo učenje. Alfa određuje u kojoj mjeri nove
+  informacije nadjačavaju stare.</li>
+</ul>
+<h3 id="13-objasniti-anfis-kao-neuro-fuzzy-hibrid-i-navesti-njegovih-pet-slojeva">13. Objasniti ANFIS kao neuro-fuzzy hibrid i navesti njegovih pet slojeva.</h3>
+<p><strong>Status:</strong> ✅ Direktno potvrđeno<br>
+<strong>Izvorni dokaz:</strong> <code>docs/PREZENTACIJE_SVE.md</code> — IS_13 sl. 3, 19–26; L17475–17488, L17782–17977.</p>
+<p><strong>Odgovor:</strong> ANFIS je hibridni model koji kombinuje neuronske mreže i fuzzy
+logiku za modeliranje nelinearnih odnosa između ulaza i izlaza. Funkcionalno
+je ekvivalentan fuzzy sistemu zaključivanja u obliku neuronske mreže i ima
+vlastitu strategiju učenja.</p>
+<p>Za Sugeno model sa dva ulaza koristi se pet slojeva:</p>
+<pre><code class="language-text">x,y -&gt; [1 pripadnosti] -&gt; [2 jačine pravila] -&gt; [3 normalizacija]
+    -&gt; [4 linearni zaključci] -&gt; [5 suma] -&gt; izlaz
+</code></pre>
+<ol>
+<li><strong>Prvi sloj:</strong> adaptivni čvorovi ulazima <code>x</code> i <code>y</code> dodjeljuju stepene
+   pripadnosti skupovima; to su parametri premise.</li>
+<li><strong>Drugi sloj:</strong> računa jačinu aktiviranja pravila, npr.
+   <code>w_i = mu_Ai(x) * mu_Bi(y)</code>.</li>
+<li><strong>Treći sloj:</strong> normalizuje jačine pravila, npr.
+   <code>w_i / (w_1 + w_2)</code>.</li>
+<li><strong>Četvrti sloj:</strong> računa ponderisani linearni zaključak
+   <code>w_i * f_i = w_i * (p_i*x + q_i*y + r_i)</code>.</li>
+<li><strong>Peti sloj:</strong> sumira ponderisane rezultate i daje konačni izlaz kao
+   težinsku sredinu rezultata pravila.</li>
+</ol>
+<p>ANFIS koristi hibridno učenje koje spaja gradijentnu metodu najbržeg spusta i
+metodu najmanjih kvadrata: prolaz unaprijed identifikuje linearne parametre,
+a prolaz unazad gradijentom podešava parametre funkcija pripadnosti.</p>
+<h2 id="izvori">Izvori</h2>
+<ul>
+<li><code>docs/PREZENTACIJE_SVE.md</code> — jedini izvor sadržaja, definicija, postupaka i
+  jednačina navedenih u odgovorima.</li>
+<li><code>Test/FB_IMG_1581368846662.jpg</code> — izvor formulacije pet opaženih pitanja.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/jquery-3.6.0.min.js"></script>
+        <script src="../../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../javascripts/mermaid-runtime.js" type="module"></script>
+        <script src="../../javascripts/math-runtime.js" type="module"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Vodič za učenje za ispit - Inteligentni sistemi — vodič i sažetak</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        <link href="../sidebar-overflow.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Inteligentni sistemi — vodič i sažetak</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href=".." class="nav-link">Početna</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../VODIC_ZA_UCENJE/" class="nav-link">Vodič za učenje</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">Sažetak ključnih koncepata</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../GLOSAR/" class="nav-link">Glosar</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../FORMULE/" class="nav-link">Formule</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../PREZENTACIJE_SVE/" class="nav-link">Potpuna transkripcija prezentacija</a>
+                            </li>
+                            <li class="navitem active">
+                                <a href="./" class="nav-link">Vodič za učenje za ispit</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../pitanja-odgovori/ispitna-pitanja-i-odgovori/" class="nav-link">Pitanja i odgovori za ispit</a>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Lekcije po konceptima <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../LEKCIJE/" class="dropdown-item">Pregled lekcija</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/01_MASINSKO_UCENJE/" class="dropdown-item">01. Mašinsko učenje</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/02_GRUPISANJE_KMEANS_FCM/" class="dropdown-item">02. Grupisanje: K-means i FCM</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/03_KLASIFIKACIJA_SVM/" class="dropdown-item">03. Klasifikacija: KNN, Bayes i SVM</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/04_NEURONSKE_MREZE/" class="dropdown-item">04. Neuronske mreže</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/05_UCENJE_NM_BP/" class="dropdown-item">05. Učenje NM i BP</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/06_RL_QLEARNING/" class="dropdown-item">06. RL i Q-learning</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/07_FUZZY_LOGIKA/" class="dropdown-item">07. Fuzzy logika</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/08_ANFIS/" class="dropdown-item">08. ANFIS</a>
+</li>
+                                    
+<li>
+    <a href="../LEKCIJE/09_GENETSKI_ALGORITAM/" class="dropdown-item">09. Genetski algoritam</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../PREZENTACIJE_SVE/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../pitanja-odgovori/ispitna-pitanja-i-odgovori/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#prezentacije_za_ispit-sazeti-vodic" class="nav-link">PREZENTACIJE_ZA_ISPIT — sažeti vodič</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#1-is_1_uvod_inteligentni_sistemi" class="nav-link">1. IS_1_Uvod_Inteligentni_sistemi</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#2-is_2_masinsko_ucenje" class="nav-link">2. IS_2_Masinsko_ucenje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#3-is_3_metode_grupisanja_k-means_fuzzy_k_means" class="nav-link">3. IS_3_Metode_grupisanja_K-means_Fuzzy_k_means</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#4-is_4_metode_klasifikacije_knn_bk_svm" class="nav-link">4. IS_4_Metode_klasifikacije_KNN_BK_SVM</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#5-is_5_arhitekture_neuronske_mreze" class="nav-link">5. IS_5_Arhitekture_neuronske_mreze</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#6-is_6_algoritmi_ucenja_nm" class="nav-link">6. IS_6_Algoritmi_ucenja_NM</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#7-is_7_primjeri_klasifikacija_nm_mlp_rbf" class="nav-link">7. IS_7_Primjeri_klasifikacija_NM_MLP_RBF</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#8-is_8_cnn_neuronske_mreze" class="nav-link">8. IS_8_CNN_neuronske_mreze</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#9-is_9_regresijski_modeli_nm_i_hibridni_modeli" class="nav-link">9. IS_9_Regresijski_modeli_NM_i_hibridni_modeli</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#10-is_10_reinforcement_learning" class="nav-link">10. IS_10_Reinforcement_learning</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#11-is_11_optimizacija_ga_algoritam" class="nav-link">11. IS_11_Optimizacija_GA_algoritam</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#12-is_12_fuzzy_logika_zakljucivanje_upravljanje" class="nav-link">12. IS_12_Fuzzy_logika_zakljucivanje_upravljanje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#13-is_13_hibridni_inteligentni_sistemi_anfis" class="nav-link">13. IS_13_Hibridni_inteligentni_sistemi_ANFIS</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="prezentacije_za_ispit-sazeti-vodic">PREZENTACIJE_ZA_ISPIT — sažeti vodič</h1>
+<blockquote>
+<p><strong>Obuhvat i ograničenja:</strong> Ovaj dokument je kondenzovan vodič izveden iz potpune tekstualne transkripcije svih 13 prezentacija iz foldera <code>Prezentacije/</code>. Zadržani su pojmovi, razlike, formule, postupci i reprezentativni primjeri koji su korisni za ispit; ponavljanja, naslovni i dekorativni slajdovi, institucionalni podaci i administrativni detalji su filtrirani. Tekst je zasnovan na lokalnoj ekstrakciji PDF-a bez OCR-a, pa se pojedine formule ili vizuelni detalji mogu razlikovati od izvornog prikaza.</p>
+<p><strong>Važno:</strong> Ovo je kondenzovani vodič za ponavljanje, a ne zamjena za izvorni materijal ni za <code>PREZENTACIJE_SVE.md</code>.</p>
+</blockquote>
+<h2 id="1-is_1_uvod_inteligentni_sistemi">1. IS_1_Uvod_Inteligentni_sistemi</h2>
+<h3 id="osnovni-pojmovi">Osnovni pojmovi</h3>
+<ul>
+<li><strong>Inteligencija</strong> je prirodna sposobnost pravilnog rasuđivanja, učenja iz iskustva, prilagođavanja novim situacijama/promjenama u okruženju i apstraktnog razmišljanja.</li>
+<li><strong>Vještačka inteligencija (AI)</strong> je sposobnost računara ili programa da imitira ljudske spoznajne procese, kao što su razmišljanje i učenje. Mašinski zadatak ne mora dostići nivo ljudskog bića.</li>
+<li><strong>Inteligentni sistem</strong> prima senzorske informacije, efikasno ih obrađuje kombinovanjem jednog ili više inteligentnih algoritama i izvršava kontrolu, upravljanje resursima ili donošenje odluka radi postizanja cilja.</li>
+<li><strong>Inteligentna/autonomna agentna komponenta</strong> mora djelovati robusno u brzim, nepredvidivim ili otvorenim okruženjima sa mogućnošću greške. Odgovarajuća odluka je ona koja maksimizira vjerovatnoću uspješnog dostizanja cilja sistema.</li>
+</ul>
+<h3 id="razvoj-i-koncepti">Razvoj i koncepti</h3>
+<ul>
+<li>Korijeni AI su u filozofiji, matematici, logici, psihologiji, biologiji i kibernetici.</li>
+<li>Bitne tačke: McCulloch–Pitts model neurona (1943), Hebbovo učenje (1949), SNARC (1951), uvođenje AI kao akademske discipline (1956), AI winter (1970-te), sistemi zasnovani na znanju (1980-te), backpropagation (1986), fuzzy logika Zadeha (1965) i industrijsko fuzzy upravljanje od kasnih 1980-ih.</li>
+<li>Konceptualni pravci obuhvataju kibernetiku/simulaciju mozga, simbolički i pod-simbolički pristup, novu odnosno ponašajno-baziranu/otjelovljenu inteligenciju, koncept inteligentnog agenta i kognitivne hibridne arhitekture.</li>
+<li>Soft računarstvo radi sa neizvjesnošću, nepreciznošću i nejasnoćom; u prezentaciji obuhvata fuzzy logiku, neuronske mreže i genetske algoritme.</li>
+</ul>
+<h3 id="poreenje-metoda">Poređenje metoda</h3>
+<table>
+<thead>
+<tr>
+<th>Metoda</th>
+<th>Osnovna snaga u prezentaciji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neuronske mreže</td>
+<td>Učenje i adaptacija</td>
+</tr>
+<tr>
+<td>Fuzzy teorija</td>
+<td>Prezentacija znanja pomoću IF–THEN pravila</td>
+</tr>
+<tr>
+<td>Genetski algoritmi</td>
+<td>Sistemski slučajan pristup i optimizacija</td>
+</tr>
+<tr>
+<td>Konvencionalna AI</td>
+<td>Simbolička manipulacija</td>
+</tr>
+</tbody>
+</table>
+<p>Inteligentni sistemi mogu istovremeno koristiti klasifikaciju, vjerovatnosne metode, neuronske mreže, RL, fuzzy zaključivanje i pretraživanje/optimizaciju. Ne postoji klasifikator koji je najbolji za svaki skup podataka.</p>
+<h3 id="vazne-primjene-i-razlike">Važne primjene i razlike</h3>
+<ul>
+<li>Klasifikacija dodjeljuje novi uzorak unaprijed definisanoj klasi (nadzirano učenje); klastering otkriva grupe bez unaprijed poznatih klasa (nenadzirano učenje).</li>
+<li>Vjerovatnosno odlučivanje koristi Bayesovu teoremu, a koncept vrednovanja/korisnosti podržava izbor i planiranje agenta.</li>
+<li>Neuronske mreže se koriste za učenje, klasifikaciju, regresiju, inteligentno upravljanje i identifikaciju; RL povezuje agenta i okolinu kroz akcije i povratnu informaciju.</li>
+<li>Metode pretraživanja/optimizacije uključuju heuristike (npr. A<em>, D</em>) i metaheuristike: hill climbing, lokalno pretraživanje, simulirano taljenje, GA, ACO, PSO i GWO.</li>
+<li>U prezentaciji su navedena četiri tipa AI: reactive machines, limited memory, theory of mind i self-aware; aktuelni nivo je označen ML/DL, dok su viši nivoi navedeni kao budući/teorijski.</li>
+</ul>
+<h2 id="2-is_2_masinsko_ucenje">2. IS_2_Masinsko_ucenje</h2>
+<h3 id="definicija-i-proces">Definicija i proces</h3>
+<ul>
+<li>Arthur Samuel (1959): mašinsko učenje je polje koje računarima daje sposobnost da uče bez eksplicitnog programiranja.</li>
+<li>Alpaydin (2010): programiranje računara radi optimizacije kriterija performansi i parametara modela pomoću podataka za treniranje ili prethodnog iskustva.</li>
+<li>Tipičan proces: <strong>prikupljanje podataka → istraživanje i priprema</strong> (čišćenje, modifikacija, transformacija) <strong>→ izbor i treniranje modela → evaluacija na neviđenim validacijskim/testnim podacima → poboljšanje → vizuelizacija modela i znanja</strong>.</li>
+</ul>
+<h3 id="vrste-ucenja">Vrste učenja</h3>
+<table>
+<thead>
+<tr>
+<th>Vrsta</th>
+<th>Podatak i cilj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nadzirano</td>
+<td>Poznati parovi ulaz–izlaz; model uči mapiranje i koristi učitelja.</td>
+</tr>
+<tr>
+<td>Nenadzirano</td>
+<td>Dat je samo ulaz; otkriva se prirodna struktura, npr. klasteri.</td>
+</tr>
+<tr>
+<td>Učenje sa podrškom (RL)</td>
+<td>Agent djeluje u okolini i dobija povratnu informaciju/nagradu, bez eksplicitnog ulazno–izlaznog učitelja.</td>
+</tr>
+</tbody>
+</table>
+<p>Za nadzirano učenje dati skup je</p>
+<pre><code class="language-text">D = {(x1, y1), (x2, y2), …, (xN, yN)}
+Y = g(x | θ)
+</code></pre>
+<p>gdje je <code>g</code> model, a <code>θ</code> parametar koji se optimizira tako da se smanji greška procjene. Kod klasifikacije je <code>Y</code> klasa i <code>g</code> diskriminanta; kod regresije je <code>Y</code> broj i <code>g</code> regresijska funkcija.</p>
+<h3 id="deskriptivni-i-predikcijski-problemi">Deskriptivni i predikcijski problemi</h3>
+<ul>
+<li><strong>Deskriptivne metode</strong> pronalaze ljudima razumljive paterne i relacije: klastering, asocijativna i sekvencijalna pravila, sumiranje.</li>
+<li><strong>Predikcijske metode</strong> koriste poznate varijable za procjenu nepoznate/buduće vrijednosti: klasifikacija i regresija.</li>
+<li>Primjer klasifikacije: prihod, ušteđevina, kolaterala, zanimanje i starost mogu odrediti rizik korisnika kredita (visok/nizak).</li>
+<li>Primjer regresije: senzori autonomnog vozila daju ulaz, a izlaz je ugao volana potreban za nastavak vožnje bez prepreke.</li>
+</ul>
+<h3 id="ml-naspram-dl-i-alati">ML naspram DL i alati</h3>
+<ul>
+<li>Klasični ML često prvo ručno izdvaja osobine, pa zatim gradi model; DL uči osobine i model zajedno i može direktno učiti iz slike, teksta ili zvuka.</li>
+<li>Navedeni klasični algoritmi: Naïve Bayes, logistička regresija, SVM, Random Forest i KNN; SNN ima ograničen broj neurona/slojeva.</li>
+<li>Hijerarhija Python alata: <strong>NumPy</strong> (nizovi, matrice i numerika) → <strong>Pandas</strong> (DataFrame, čišćenje, filtriranje, transformacija i učitavanje) → <strong>Scikit-learn</strong> (klasični ML i evaluacija) → <strong>TensorFlow/PyTorch</strong> (DL); <strong>Keras</strong> pojednostavljuje izgradnju mreža.</li>
+<li>Python je istaknut zbog jednostavne sintakse, biblioteka i zajednice; navedeni su i R, C++, Java i Julia. C++ je pogodan za brz, memorijski efikasan i real-time rad u robotici, embedded sistemima i autonomnim vozilima.</li>
+</ul>
+<h3 id="analiza-i-priprema-podataka">Analiza i priprema podataka</h3>
+<ul>
+<li><strong>Big data</strong>: velika količina, brzina, raznovrsnost i neizvjesnost; peti V je vrijednost. Analitika koristi, između ostalog, NoSQL, MapReduce i ML. Data mining otkriva skriveno znanje iz velikih skupova.</li>
+<li>Osnovni tipovi: numerički (kontinuirani ili diskretni), kategorički i binarni (0/1, yes/no, true/false). Nestrukturirane senzorske podatke često treba prevesti u strukturirani oblik.</li>
+<li>Procjena podataka obuhvata lokaciju (srednja vrijednost), varijabilnost (varijansa i standardna devijacija) i Pearsonov koeficijent korelacije numeričkih varijabli.</li>
+<li>Čišćenje: detekcija odstupanja, popunjavanje nedostajućih vrijednosti, korekcija nekonzistentnosti; moguće je ignorisati zapis ili koristiti konstantu, srednju/najvjerovatniju vrijednost ili robustne estimatore.</li>
+<li>Vrijednosti izvan opsega mogu nastati zbog instrumenta, unosa, transmisije ili nekonzistentnosti; koriste se regresija, klastering, predikcijski modeli, vremenske serije i statističke metode.</li>
+<li>Transformacije: normalizacija, filtriranje šuma (bin tehnike, klastering, regresija) i konverzija. Navedene su min–max i z-score normalizacija.</li>
+</ul>
+<h2 id="3-is_3_metode_grupisanja_k-means_fuzzy_k_means">3. IS_3_Metode_grupisanja_K-means_Fuzzy_k_means</h2>
+<h3 id="grupisanje">Grupisanje</h3>
+<ul>
+<li>Nenadzirano grupisanje ne polazi od unaprijed poznatih klasa; objekti u istoj grupi treba da budu što sličniji, a u različitim grupama što različitiji.</li>
+<li>Za skup <code>X = {x1, x2, ..., xN}</code>, particija u <code>G1, ..., Gk</code> traži neprazne grupe, uniju jednaku <code>X</code> i disjunktnost grupa.</li>
+<li>Prije algoritma treba: izabrati atribute, odrediti mjeru sličnosti/razlike, kriterij grupisanja, algoritam, validirati i interpretirati rezultat.</li>
+<li>Primjene u prezentaciji: dimenziona redukcija, procjena zasnovana na grupama, industrija, segmentacija kupaca, robotika i lokalizacija.</li>
+</ul>
+<h3 id="mjere">Mjere</h3>
+<pre><code class="language-text">Minkowski:  dp(xi, xj) = (Σk |xi,k − xj,k|^p)^(1/p)
+Euklidska: d2(xi, xj) = (Σk (xi,k − xj,k)^2)^(1/2)
+L1:        dL1(xi, xj) = Σk |xi,k − xj,k|
+Unutrašnji proizvod: su(x,y) = xᵀy = Σi xi yi
+Tanimoto: sT(x,y) = (xᵀy)/(||x||² + ||y||² − xᵀy)
+</code></pre>
+<h3 id="k-means">K-means</h3>
+<ul>
+<li>K-means dijeli populaciju u <code>K</code> klastera; hard pripadnost je <code>μij ∈ {0,1}</code>, a svaki uzorak pripada tačno jednoj grupi.</li>
+<li>Centroid klastera <code>Ck</code> je prosječna lokacija:</li>
+</ul>
+<pre><code class="language-text">Mk = (1/nk) Σ(i=1..nk) xik
+ek² = Σ(i=1..nk) (xik − Mk)²
+</code></pre>
+<ul>
+<li>Postupak: izabrati <code>k &lt; N</code> i početna središta; dodijeliti tačke najbližem centru; izračunati nove sredine; ponavljati dodjelu i ažuriranje dok se centri/pripadnosti ne mijenjaju ili se ispuni stop-kriterij.</li>
+<li>Kompleksnost je navedena kao <code>O(nkl)</code> vremenski i <code>O(k+n)</code> prostorno. Prednosti su jednostavna implementacija, brzina i nezavisnost od reda uzoraka.</li>
+<li>Ograničenja: rezultat zavisi od početne particije i broja klastera, može završiti u lokalnom minimumu i osjetljiv je na šum i outliere; atributi moraju biti numerički.</li>
+</ul>
+<h3 id="k-medoids-i-fuzzy-k-means">K-medoids i fuzzy K-means</h3>
+<table>
+<thead>
+<tr>
+<th>Karakteristika</th>
+<th>K-means</th>
+<th>K-medoids</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centar</td>
+<td>Srednja vrijednost</td>
+<td>Stvarna tačka iz skupa</td>
+</tr>
+<tr>
+<td>Outlieri</td>
+<td>Velika osjetljivost</td>
+<td>Manja osjetljivost</td>
+</tr>
+<tr>
+<td>Robustnost</td>
+<td>Niža</td>
+<td>Veća</td>
+</tr>
+<tr>
+<td>Brzina</td>
+<td>Brži</td>
+<td>Sporiji</td>
+</tr>
+<tr>
+<td>Podaci</td>
+<td>Numerički</td>
+<td>Numerički i nenumerički</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>K-medoids bira <code>k</code> stvarnih reprezentativnih objekata (medoide), dodjeljuje svaki objekat najbližem medoиду, zatim pokušava zamjenu koja smanjuje ukupnu udaljenost. Pogodan je kada postoje outlieri ili različite metrike udaljenosti.</li>
+<li>Fuzzy K-means svakom objektu računa stepen pripadnosti svakom klasteru, <code>μi(x) ∈ (0,1)</code>, uz <code>Σi μi(x)=1</code>. Centri i pripadnosti dobijaju se minimizacijom funkcije cilja sa eksponentom <code>m</code>, koji prigušuje šum.</li>
+<li>Fuzzy postupak: nasumično izabrati centre, izračunati distance, postaviti <code>m</code> (u primjeru 2), izračunati pripadnosti, dodijeliti najvećoj pripadnosti, ponavljati ažuriranje centara do stop-kriterija.</li>
+<li>Fuzzy K-means bolje opisuje nejasne granice, ali je sporiji; K-means je brz i dobar za jasno odvojene klastere. Nema univerzalno najboljeg algoritma—probati više metoda na datom skupu.</li>
+</ul>
+<h3 id="evaluacija-klastera">Evaluacija klastera</h3>
+<ul>
+<li>Precision, recall i F1 naglašavaju lokalnu ispravnost klastera; ARI i NMI globalnu strukturu u odnosu na klase.</li>
+<li>Kod parcijalnog klasterovanja dio tačaka može ostati nedodijeljen zbog šuma/outliera.</li>
+<li><strong>ARI</strong> poredi klastere i stvarne klase u odnosu na slučajnu raspodjelu: <code>1</code> savršeno, <code>0</code> slučajno, vrijednost <code>&lt;0</code> lošija od slučajne. Za parcijalni slučaj računaju se dodijeljene tačke.</li>
+<li><strong>NMI</strong> je informacijska mjera koja uključuje entropiju, daje vrijednost <code>0–1</code>, a <code>1</code> znači savršeno podudaranje; nedodijeljene tačke se mogu ignorisati ili tretirati kao poseban klaster.</li>
+<li>Precision/recall imaju trade-off: izbor samo najsličnijih tačaka povećava precision, ali može smanjiti recall.</li>
+</ul>
+<h2 id="4-is_4_metode_klasifikacije_knn_bk_svm">4. IS_4_Metode_klasifikacije_KNN_BK_SVM</h2>
+<h3 id="klasifikacija-i-granica-odluke">Klasifikacija i granica odluke</h3>
+<ul>
+<li>Nadzirana klasifikacija preslikava podatke u unaprijed poznat skup klasa: model se konstruiše na trening-podacima i primjenjuje na nove podatke.</li>
+<li>U 2D granica može biti <code>w1 x1 + w2 x2 − θ = 0</code>; u <code>p</code> dimenzija hiperravan je <code>Σj wj xj − θ = 0</code>.</li>
+<li>Linearno separabilni podaci imaju linearnu granicu; za neseparabilne podatke potrebna je nelinearna granica ili transformacija u prostor značajki.</li>
+</ul>
+<h3 id="k-najblizih-susjeda-knn">K-najbližih susjeda (KNN)</h3>
+<ol>
+<li>Izračunati udaljenost/sličnost novog uzorka prema svim već klasifikovanim uzorcima.</li>
+<li>Sortirati rezultate.</li>
+<li>
+<p>Izabrati klasu sa najviše među <code>K</code> najbližih/sličnih susjeda.</p>
+</li>
+<li>
+<p>Uobičajene distance su Euklidska i Mahalanobisova; <code>K=1</code> je nearest-neighbor.</p>
+</li>
+<li>Za kategoričke atribute može se koristiti sličnost umjesto distance. U primjeru je za <code>Y={A,C,A,B,C,A}</code> dobijeno: <code>SMC(Y,X1)=4/6=0.66</code>, <code>SMC(Y,X2)=0.50</code>, <code>SMC(Y,X3)=0.33</code>, <code>SMC(Y,X4)=0.66</code>, <code>SMC(Y,X5)=0.33</code>, <code>SMC(Y,X6)=0.33</code>; uzorak se pridružuje <code>C1={X1,X2,X3,Y}</code>.</li>
+<li>Veće ili manje <code>K</code> mijenja klasifikacionu granicu; izbor treba uskladiti s podacima.</li>
+</ol>
+<h3 id="naivni-bayes">Naivni Bayes</h3>
+<ul>
+<li>To je statistički parametarski klasifikator: atributi se tumače kao stohastičke varijable čija raspodjela zavisi od klase.</li>
+<li>Klasa se bira kao MAP maksimum:</li>
+</ul>
+<pre><code class="language-text">kMAP = argmax_kj P(kj | x1, x2, ..., xn)
+P(x1,...,xn | kj) = Πi P(xi | kj)
+kMAP = argmax_kj P(kj) Πi P(xi | kj)
+</code></pre>
+<ul>
+<li>„Naivna“ pretpostavka je uslovna nezavisnost atributa u n-torci.</li>
+<li>U primjeru za <code>X={1,2,2}</code>: <code>P(K1)=4/7=0.57</code>, <code>P(K2)=3/7=0.43</code>; <code>P(X|K1)=0.03125</code>, <code>P(X|K2)=0.14375</code>; nakon priora <code>P(K1|X)=0.0179</code>, <code>P(K2|X)=0.0616</code>, pa je izabrana <code>K2</code>.</li>
+</ul>
+<h3 id="svm">SVM</h3>
+<ul>
+<li>SVM traži hiperravan koja razdvaja klase uz <strong>najveću marginu</strong>; najbliže tačke su support vectors i zadovoljavaju <code>yi(w·xi+b)=1</code> u kanonskom separabilnom slučaju.</li>
+<li>Granica odluke je <code>w·x+b=0</code>, a predikcija:</li>
+</ul>
+<pre><code class="language-text">f(z) = sign(w·z + b)
+</code></pre>
+<ul>
+<li>Kod neseparabilnih podataka uvode se slack varijable <code>εi</code> i parametar <code>C</code> koji kažnjava velika kršenja margine. U prezentaciji je funkcija oblika <code>||w||²/2 + C(Σ εi)^k</code>; <code>C</code> se određuje validacijom/testom.</li>
+<li>Za nelinearnu granicu tačke se preslikavaju u prostor značajki. Kernel koristi samo skalarni proizvod:</li>
+</ul>
+<pre><code class="language-text">K(xi,xj) = Φ(xi)·Φ(xj)
+</code></pre>
+<ul>
+<li>Navedeni su polinomski kerneli <code>K(x,y)=(x·y)^d</code> i <code>K(x,y)=(x·y+1)^d</code>, kao i RBF/Gaussov kernel.</li>
+<li>Prednosti SVM-a: jednostavna primjena, tačnost, generalizacija i velika brzina treniranja; osnovno je binaran, ali postoje pristupi za više klasa.</li>
+</ul>
+<h3 id="evaluacija-klasifikatora">Evaluacija klasifikatora</h3>
+<ul>
+<li>Konfuzijska matrica: <code>TP</code> i <code>TN</code> su ispravne pozitivne/negativne odluke, <code>FP</code> i <code>FN</code> greške.</li>
+</ul>
+<pre><code class="language-text">Tačnost      = (TP + TN)/(TP + TN + FP + FN)
+Specifičnost = TN/(TN + FP)
+Preciznost   = TP/(TP + FP)
+Odziv        = TP/(TP + FN)
+F-mjera      = 2·odziv·preciznost/(odziv + preciznost)
+             = 2TP/(2TP + FP + FN)
+</code></pre>
+<ul>
+<li>Dijagonala konfuzijske matrice sadrži korektne predikcije, a van dijagonale nekorektne.</li>
+<li>ROC prikazuje odnos TPR-a i FPR-a.</li>
+<li>K-unakrsna validacija dijeli skup na <code>k</code> dijelova; svaki dio jednom je testni, a ostalih <code>k−1</code> trening. Greška je prosjek <code>k</code> iteracija; u praksi se često uzima <code>k=5</code> ili <code>k=10</code>.</li>
+<li>Rand indeks za parove mjeri procenat tačnih odluka: TP spaja slične tačke, TN razdvaja različite; FP i FN su pogrešne odluke.</li>
+</ul>
+<h2 id="5-is_5_arhitekture_neuronske_mreze">5. IS_5_Arhitekture_neuronske_mreze</h2>
+<h3 id="neuron-i-osnovne-funkcije">Neuron i osnovne funkcije</h3>
+<ul>
+<li>Biološki neuron ima dendrite, tijelo ćelije/somu i akson; sinaptička operacija daje težine ulazima, a somatska sabira otežane signale i poredi ih s pragom.</li>
+<li>Analogija: tijelo ćelije → čvor, dendrit → ulaz, akson → izlaz, sinapsa → težina.</li>
+<li>Vještački neuron ima sinapse/težine, sumator i aktivacionu funkciju:</li>
+</ul>
+<pre><code class="language-text">v(t) = Σi wi(t)·xi(t)
+y    = φ(Σi wi(t)·xi(t) − wn+1) = φ(v)
+</code></pre>
+<ul>
+<li><code>Hardlim</code> daje <code>0/1</code>, <code>Hardlims</code> <code>−1/1</code>, <code>Purelin</code> propušta ulaz i daje vrijednosti od <code>−∞</code> do <code>+∞</code>. <code>Logsig</code> daje <code>0–1</code>, a <code>Tansig</code> <code>−1–1</code>; koriste se za nelinearne mreže.</li>
+<li>RBF neuron koristi udaljenost od centra/weigta kao ulaz aktivacije; tipična Gaussova funkcija je <code>φ(v)=exp(−v²/(2σ²))</code>. Skriveni sloj RBF-a je radijalan, a izlazni često linearan.</li>
+</ul>
+<h3 id="perceptron-i-klasifikacija">Perceptron i klasifikacija</h3>
+<ul>
+<li>Perceptron je najjednostavnija neuronska mreža s jednom procesnom jedinicom; može klasificirati samo linearno separabilne skupove.</li>
+<li>Za binarnu klasifikaciju izlaz <code>y=1</code> pripada jednoj klasi, a <code>y=0</code> ili <code>−1</code> drugoj. Granica u 2D je prava, a u više dimenzija hiperravan.</li>
+<li>AND i OR su primjeri linearno separabilnih funkcija. XOR nije linearno separabilan; jednoslojni perceptron ga ne može naučiti, dok dva nivoa mogu mapirati problem u prostor u kojem se može linearno razdvojiti.</li>
+<li>Perceptron se trenira korekcijom težina u smjeru vektora uzorka/željenog izlaza dok se svi trenirajući uzorci ne klasifikuju ispravno. Konvergira ako su klase linearno separabilne; početne težine/pomaci mogu biti nule ili slučajni.</li>
+<li>U optimizacijskoj formulaciji, <code>Y</code> je skup pogrešno klasifikovanih vektora, a gradijentni update ima oblik:</li>
+</ul>
+<pre><code class="language-text">w(t+1) = w(t) − ρ Σ(x∈Y) δx x
+</code></pre>
+<h3 id="svojstva-i-arhitekture-ann">Svojstva i arhitekture ANN</h3>
+<ul>
+<li>ANN je masovno paralelni distribuirani procesor: znanje se stiče učenjem, a veze između neurona ga čuvaju. Posljedica paralelizma je robusnost i manja osjetljivost na smetnje.</li>
+<li>Svojstva: paralelna obrada, učenje/adaptacija iz nepreciznih podataka, univerzalna aproksimacija nelinearnih funkcija, MIMO rad i moguća sklopovska implementacija.</li>
+<li>Topologija se razlikuje po broju slojeva, smjeru signala i vrsti veza.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Arhitektura</th>
+<th>Ključna osobina/primjena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jednoslojna</td>
+<td>Jedan izlazni sloj, bez povratne veze; samo linearno separabilne klase.</td>
+</tr>
+<tr>
+<td>MLP</td>
+<td>Ulazni, skriveni i izlazni slojevi; nelinearne klasifikacije i aproksimacija; tipično BP.</td>
+</tr>
+<tr>
+<td>RBF</td>
+<td>Radijalne funkcije u skrivenom sloju, linearni izlaz; dvije slojne mreže.</td>
+</tr>
+<tr>
+<td>Rekurentna</td>
+<td>Najmanje jedna povratna veza; memorija i nelinearni dinamički sistemi.</td>
+</tr>
+<tr>
+<td>Hopfield</td>
+<td>Jednoslojna potpuno povezana rekurentna mreža; Bolzmanovo učenje, prepoznavanje/klasifikacija.</td>
+</tr>
+<tr>
+<td>NARX</td>
+<td>MLP sa spoljašnjim povratnim djelovanjem; na ulaz dolaze prethodni izlazi.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Unaprijedne/aciklične mreže nemaju zatvorenu petlju; rekurentne/ciklične imaju povratne veze. Potpuno povezane mreže povezuju neuron sa svim neuronima, a celularne samo sa susjedima.</li>
+<li>MLP koristi logsig/tansig u skrivenim slojevima i često purelin na izlazu. Za sloj <code>l</code> prezentacija navodi matrični prolaz <code>v^l=W_l x^l</code>, <code>y^l=φ_l(v^l)</code>.</li>
+</ul>
+<h2 id="6-is_6_algoritmi_ucenja_nm">6. IS_6_Algoritmi_ucenja_NM</h2>
+<h3 id="korekcija-greske-i-lmsdelta-pravilo">Korekcija greške i LMS/delta pravilo</h3>
+<ul>
+<li>Cilj nadziranog treniranja je izabrati težine i pomake koji minimiziraju mjeru performanse. Greška neurona je <code>ek(t)=dk(t)−yk(t)</code>.</li>
+<li>LMS (Widrow–Hoff) za linearni perceptron koristi srednju kvadratnu grešku <code>E(w)=1/2 e²(n)</code>, a učenje posmatra kao spuštanje po površini greške.</li>
+</ul>
+<pre><code class="language-text">e(n) = d(n) − xᵀ(n)w(n)
+w(n+1) = w(n) − η x(n)e(n)
+Δwkj(t) = η ek(t)xj(t)
+</code></pre>
+<ul>
+<li><code>η</code> je pozitivna brzina učenja: mala vrijednost daje stabilnost ali sporo učenje; velika ubrzava učenje ali može izazvati nestabilnost.</li>
+<li>Delta pravilo pomjera težinski vektor duž negativnog gradijenta. Efikasno je kada nema lokalnih minimuma; kod nelinearnih mreža površina greške može imati više lokalnih minimuma.</li>
+</ul>
+<h3 id="backpropagation-bp">Backpropagation (BP)</h3>
+<ul>
+<li>BP je generalizacija najmanjih kvadrata za višeslojne statičke mreže. Parcijalne izvode kriterija računa rekurzivno, od izlaznog prema ulaznom sloju.</li>
+<li>Izlazna greška i trenutna kvadratna greška:</li>
+</ul>
+<pre><code class="language-text">ej(t) = dj(t) − yj(t)
+E(t)  = 1/2 Σ(j∈C) ej²(t)
+Esr   = (1/N) Σ(n=1..N) E(n)
+</code></pre>
+<ul>
+<li>Prolaz unaprijed računa <code>vj(t)=Σi wji(t)xi(t)</code> i <code>yj(t)=φj(vj(t))</code> bez mijenjanja težina.</li>
+<li>Povratni prolaz propagira grešku od izlaza ka ulazu i računa lokalni gradijent:</li>
+</ul>
+<pre><code class="language-text">δj(t) = ej(t) φ'j(vj(t))                         (izlazni neuron)
+δj(t) = φ'j(vj(t)) Σk δk(t) wkj(t)              (skriveni neuron)
+Δwji(t) = η δj(t) xi(t)
+wji(novo) = wji(staro) + Δwji(t)
+</code></pre>
+<ul>
+<li>Kod sigmoidne funkcije <code>φ(v)=1/(1+exp(−v))</code>, derivacija je <code>φ'(v)=y(1−y)</code>.</li>
+<li>Jedna iteracija: (1) izračunati izlaze od prvog do zadnjeg sloja, (2) izračunati greške od zadnjeg do drugog sloja, (3) korigovati težine. Epoha sadrži iteracije za uzorke skupa za učenje.</li>
+<li>Osnovni BP je jednostavan, zahtijeva manje memorije i dobro se uklapa u paralelnu strukturu, ali može sporo konvergirati i zaglaviti u lokalnom minimumu. U prezentaciji se za koeficijent učenja navodi približno <code>0.001–0.01</code>.</li>
+</ul>
+<h3 id="modifikacije-i-metode-drugog-reda">Modifikacije i metode drugog reda</h3>
+<table>
+<thead>
+<tr>
+<th>Metoda</th>
+<th>Ideja</th>
+<th>Bitna napomena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delta-Bar-Delta</td>
+<td>Lokalno podešava brzinu svake veze; isti predznak gradijenta povećava, promjena predznaka smanjuje brzinu.</td>
+<td>Ne uključuje momentum; linearno povećanje može preskočiti područja greške.</td>
+</tr>
+<tr>
+<td>Prošireni Delta-Bar-Delta</td>
+<td>Dodaje momentum <code>μΔw(t−1)</code> (tipično <code>μ≈0.8–0.9</code>).</td>
+<td>Kombinuje gradijent i prethodni update, smanjuje ekstremno kretanje.</td>
+</tr>
+<tr>
+<td>RPROP</td>
+<td>Koristi samo predznak izvoda; veličina izvoda ne utiče na korak.</td>
+<td>Korak se povećava za isti predznak, smanjuje pri promjeni predznaka.</td>
+</tr>
+<tr>
+<td>Newton</td>
+<td>Koristi Hessian, odnosno druge izvode.</td>
+<td>Brži, ali računanje i čuvanje Hessiana je skupo.</td>
+</tr>
+<tr>
+<td>Gauss–Newton</td>
+<td>Aproksimira Hessian matricom <code>H(k)=ψᵀ(k)ψ(k)</code>.</td>
+<td>Može imati problem ako je matrica singularna.</td>
+</tr>
+<tr>
+<td>Levenberg–Marquardt</td>
+<td>Dodaje član/aproksimaciju koja ublažava Gauss–Newton problem.</td>
+<td>Proces počinje sa velikim <code>β</code>, pa ga smanjuje.</td>
+</tr>
+<tr>
+<td>Konjugovani gradijent</td>
+<td>Novi smjer je konjugovan ranijim smjerovima.</td>
+<td>Može smanjiti broj iteracija u odnosu na najbrži spust.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-is_7_primjeri_klasifikacija_nm_mlp_rbf">7. IS_7_Primjeri_klasifikacija_NM_MLP_RBF</h2>
+<h3 id="planiranje-i-treniranje-mreze">Planiranje i treniranje mreže</h3>
+<ul>
+<li>Definisati ulazne/izlazne varijable i pripremiti podatke; izabrati broj skrivenih slojeva i neurona; odrediti veze i aktivacione funkcije; izabrati algoritam i parametre (brzina učenja, momentum); izabrati mjerila (RMS greška, stopa klasifikacije); sprovesti učenje.</li>
+<li>Podatke podijeliti na trening i manji validacijski/testni skup. Testni podaci su neophodni za provjeru generalizacije.</li>
+<li><strong>Epoha</strong> je obrada svih trening-parova jednom. Težine se prije učenja inicijalizuju iz a priori znanja ili slučajno; loša inicijalizacija može izazvati prerano zasićenje.</li>
+<li>Premala brzina učenja daje monotonu i sporu konvergenciju; velika, ali dozvoljena, može izazvati nestabilnost; iznad maksimalne vrijednosti rješenje divergira.</li>
+<li>Zaustaviti učenje kada je gradijent dovoljno mali, promjena srednje greške između epoha mala ili je dostignut broj epoha.</li>
+</ul>
+<h3 id="generalizacija-i-hiperparametri">Generalizacija i hiperparametri</h3>
+<ul>
+<li><strong>Overfitting/prenaučenost</strong> nastaje kada se mreža previše prilagodi trening-skupu, uključujući šum, pa gubi opštost na neviđenim ulazima.</li>
+<li>Regularizacija kažnjava velike težine; prevelika regulacija može izazvati podučenost.</li>
+<li>Hiperparametri se postavljaju prije treninga i ne uče se iz podataka: brzina učenja, broj skrivenih slojeva/neurona, batch i broj epoha. Podešavaju se prema skupu za validaciju.</li>
+<li>Za klasifikaciju se koriste stopa tačnosti, precision, recall, TPR, RMSE i konfuzijska matrica; formule metrika su iste kao u odjeljku 4.</li>
+</ul>
+<h3 id="primjeri">Primjeri</h3>
+<ul>
+<li><strong>Kvalitet uglja (MLP):</strong> atributi uključuju rudnik, tip eksploatacije, sinklinu, asortiman, dekadu, mjesec, dan, broj vagona, vlažnost i pepeo. Izlaz <code>Z</code> je binaran (N/D), a <code>K</code> može imati klase A–G prema vrijednosti.</li>
+<li><strong>Detekcija anomalija u visokom skladištu:</strong> izabrano je 6 od 20 atributa (napon, snaga i udaljenost traka/tračnica); klasa <code>0/1</code> označava da li postoji anomalija.</li>
+<li>U MLP tabeli za anomalije, npr. konfiguracija sa <code>η=0.1</code>, 50 skrivenih neurona i 1500 epoha ima <code>RMSE=0.3086</code>, <code>ACC=0.872</code>, precision <code>0.90</code>, recall <code>0.94</code>; konfiguracija sa 70 neurona ima <code>RMSE=0.1222</code>, precision <code>0.99</code>, recall <code>0.98</code>, uz navedenu <code>ACC=0.765</code>.</li>
+<li>U RBF tabeli, povećanje spread-a/broja neurona mijenja grešku; jedan od najboljih navedenih rezultata je <code>spread=10</code>, 100 neurona, <code>MSE goal=0.001</code>, <code>RMSE=0.0813</code>, <code>ACC=0.992</code>, precision <code>0.99</code>, recall <code>0.996</code>.</li>
+<li>Zaključak iz primjera nije da jedan tip uvijek pobjeđuje, nego da treba uporediti hiperparametre i odabrati mjeru koja odgovara cilju.</li>
+</ul>
+<h2 id="8-is_8_cnn_neuronske_mreze">8. IS_8_CNN_neuronske_mreze</h2>
+<h3 id="duboko-ucenje-i-terminologija">Duboko učenje i terminologija</h3>
+<ul>
+<li>DL se širi zbog GPU/CPU i distribuiranog računanja, većih skupova podataka i potrebe za odlukama u realnom vremenu. Može sam pronaći skrivene osobine i bolje raditi s velikom količinom podataka.</li>
+<li>Aktivacije: sigmoid daje vrijednosti između 0 i 1; ReLU daje ulaz ako je pozitivan, inače 0; softmax pretvara izlaze sloja u vjerovatnoće, pri čemu najveća određuje najveći uticaj.</li>
+</ul>
+<pre><code class="language-text">ReLU       f(x) = max(0, x)
+Leaky ReLU f(x) = max(αx, x), 0 &lt; α &lt; 1
+</code></pre>
+<ul>
+<li>Tenzor je višedimenzionalni niz podataka. Funkcija gubitka mjeri uspjeh mreže i niža vrijednost je bolja: za regresiju se koristi MSE/RMSE, za binarnu klasifikaciju binary cross entropy, a za više klasa categorical cross entropy.</li>
+<li>Dropout nasumično isključuje neurone tokom epohe da smanji overfitting; navedene vrijednosti su 0.2 ili 0.5. Batch normalization normalizuje aktivacije preko mini-serije i stabilizuje trening.</li>
+</ul>
+<h3 id="cnn-arhitektura">CNN arhitektura</h3>
+<ul>
+<li>CNN je posebno pogodna za slike i video. Ulazna slika je mrežno strukturiran podatak; RGB slika ima visinu, širinu i kanale.</li>
+<li>Tipična mreža ima slojeve za izdvajanje osobina (konvolucija i pooling) i klasifikacijski dio.</li>
+<li><strong>Konvolucija:</strong> kernel/filter klizi kroz sliku i proizvodi mape značajki; različiti filteri detektuju različite osobine.</li>
+<li><strong>Pooling:</strong> max pooling uzima najveću vrijednost susjedstva, average pooling srednju; smanjuje dimenziju i količinu informacije, posebno tačnu poziciju osobine.</li>
+<li><strong>Klasifikacija:</strong> mapa osobina se pretvara u 1D vektor (Flatten), a Dense slojevi daju <code>K</code> klasa. Softmax se koristi za više klasa, sigmoid za binarnu klasifikaciju.</li>
+<li>Primjer iz prezentacije: ulaz <code>(28,28,1)</code>, Conv2D sa 32 filtera <code>3×3</code>, MaxPooling2D, Conv2D sa 64 filtera i dalje pooling/konvolucija; Flatten → Dense(64, relu) → Dense(10, softmax) za 10 cifara.</li>
+</ul>
+<h3 id="optimizacija-i-keras-postupak">Optimizacija i Keras postupak</h3>
+<ul>
+<li>Batch gradient descent koristi cijeli skup za jedno ažuriranje; SGD jedan slučajni uzorak i može fluktuacijom preskočiti lokalni minimum; mini-batch koristi grupu uzoraka (naveden tipičan raspon 50–256).</li>
+<li>Momentum ubrzava konvergenciju i smanjuje oscilacije. AdaGrad, RMSProp i Adam koriste adaptivnu stopu; Adam kombinuje adaptivni korak i eksponencijalno zaglađen gradijent/momentum.</li>
+<li>Kod dubokih mreža veliki gradijent može izazvati eksplodirajući gradijent i prevelik update.</li>
+<li>Tok rada iz prezentacije: učitati MNIST, reshape slike i podijeliti vrijednosti piksela sa 255; napraviti Conv2D/MaxPooling2D lanac; Flatten/Dense; kompajlirati sa lossom, optimizerom i metrikom; trenirati <code>fit</code>; provjeriti <code>evaluate</code>; predvidjeti sa <code>predict</code>.</li>
+</ul>
+<pre><code class="language-python">(x_train, y_train), (x_test, y_test) = mnist.load_data()
+train_images = x_train.reshape((x_train.shape[0], 28 * 28))
+train_images = train_images.astype('float32') / 255
+network.compile(optimizer='rmsprop',
+                loss='categorical_crossentropy', metrics=['accuracy'])
+</code></pre>
+<ul>
+<li>Hiperparametri: stopa učenja, veličina batch-a i broj epoha. Izbor optimizatora, lossa i metrike zavisi od zadatka.</li>
+</ul>
+<h3 id="primjene">Primjene</h3>
+<ul>
+<li>CNN se koristi za 2D slike i prepoznavanje/dohvat objekata u asistivnoj i mobilnoj robotici, kao i za govor nakon pretvaranja audio-signala u 2D slike.</li>
+<li>Termalne slike u primjeru imaju tri klase (mačka, auto, čovjek); FER2013 ima grayscale lica <code>48×48</code> i sedam emocija, sa 28.709 trening i 3.589 test primjera.</li>
+<li>U navedenoj tabeli EfficientNet-B3 ima gubitak <code>0.5121</code> i preciznost <code>0.8626</code>; rezultati ostalih CNN modela zavise od konfiguracije.</li>
+</ul>
+<h2 id="9-is_9_regresijski_modeli_nm_i_hibridni_modeli">9. IS_9_Regresijski_modeli_NM_i_hibridni_modeli</h2>
+<h3 id="rnn-i-vremenske-serije">RNN i vremenske serije</h3>
+<ul>
+<li>Klasična feedforward mreža ne vidi prethodna stanja; RNN petlja prenosi informaciju iz jednog koraka u sljedeći i pogodna je za govor, prevođenje i vremenske serije.</li>
+<li>RNN koristi matrice <code>U</code> (ulaz–skriveni sloj), <code>W</code> (skriveno stanje–skriveno stanje) i <code>V</code> (skriveno–izlaz). <code>h(t)</code> je memorija/skriveno stanje, a iste matrice se dijele po svim vremenskim koracima. Konceptualno:</li>
+</ul>
+<pre><code class="language-text">h(t) = tanh(W h(t−1) + U x(t))
+y(t) = output(V h(t))
+</code></pre>
+<ul>
+<li>Predikcija vremenske serije prognozira buduće stanje iz prošlih vrijednosti; klasični statistički pristupi u prezentaciji su opisani kao osjetljivi na potpunost, linearnost, jednu varijablu i predikciju jednog koraka.</li>
+<li>RNN/LSTM eksplicitno koriste redoslijed i prirodna su opcija za vremenske serije. Cilj je naći <code>U,V,W</code> koji daju najbolje predviđanje stvarnih vrijednosti uz funkciju gubitka.</li>
+</ul>
+<h3 id="lstm">LSTM</h3>
+<ul>
+<li>Kod klasičnog RNN-a ponovljena množenja mogu izazvati nestajanje ili eksplodiranje gradijenta.</li>
+<li>LSTM uvodi ćelijsko stanje i kapije, čime omogućava duži tok informacije bez stalnog množenja istom težinom:</li>
+<li><strong>vrata za zaborav</strong> kontrolišu koliko vrijednosti ostaje;</li>
+<li><strong>ulazna vrata</strong> kontrolišu ulazak nove vrijednosti;</li>
+<li><strong>izlazna vrata</strong> kontrolišu koliko se ćelija koristi za izlaz.</li>
+</ul>
+<h3 id="evaluacija-i-primjer-treninga">Evaluacija i primjer treninga</h3>
+<ul>
+<li>Za regresiju su navedeni RMSE, <code>R²</code> i Pearsonov <code>R</code> koeficijent; <code>R²</code> blizu 1 označava dobro prilagođavanje modela.</li>
+<li>U LSTM primjeru vremenske serije koristi se 90% podataka za trening, standardizacija na nultu sredinu i jediničnu varijansu, ulazni niz <code>XTrain=data(1:end−1)</code> i pomjereni izlaz <code>YTrain=data(2:end)</code>.</li>
+<li>Primjer arhitekture: jedan ulaz i izlaz, <code>numHiddenUnits=300</code>, LSTM sloj, fully-connected i regression sloj; Adam, 250 epoha, <code>GradientThreshold=2</code>, početna stopa <code>0.005</code> i piecewise smanjenje stope.</li>
+<li>U primjeru predikcije životnog vijeka baterije ulazi su izmjerena voltaža, struja i temperatura, a izlazi trenutno opterećenje i napunjenost/pražnjenje.</li>
+</ul>
+<h3 id="cnnrnn-i-3d-cnn">CNN+RNN i 3D CNN</h3>
+<ul>
+<li>Video sadrži prostorne i vremenske informacije: CNN iz svakog frejma izdvaja lokalne osobine, a RNN uči zavisnosti između frejmova.</li>
+</ul>
+<pre><code class="language-text">Video → frejmovi → CNN → feature vektori → RNN → klasifikacija
+</code></pre>
+<ul>
+<li>CNN+RNN se primjenjuje za prepoznavanje akcija, video-nadzor i autonomne sisteme. Zahtijeva veliku računsku složenost i velike skupove podataka, ali bolje razumije video sekvence od klasičnog CNN-a.</li>
+<li>3D CNN koristi filtere poput <code>3×3×3</code> kroz prostor i vrijeme/dubinu, pa uči prostorno-vremenske karakteristike. Prednosti su kontekst kroz vrijeme i bolji rad na dinamičkim podacima; nedostaci su memorija/GPU, složenost i potreba za velikim datasetom.</li>
+</ul>
+<h2 id="10-is_10_reinforcement_learning">10. IS_10_Reinforcement_learning</h2>
+<h3 id="rl-agent-i-okolina">RL, agent i okolina</h3>
+<ul>
+<li>RL je učenje iz interakcije s okruženjem i posljedica akcije, a ne iz eksplicitno označenih ulazno–izlaznih primjera. Agent bira akciju, okolina mijenja stanje i vraća nagradu/kaznu; cilj je maksimalna dugoročna nagrada.</li>
+<li>Za razliku od nadziranog učenja, nema učitelja koji ocjenjuje svaku akciju i nema nužno jedinstvenog tačnog odgovora. Kvalitet se često vidi tek kroz cijeli niz odluka (npr. pobjeda/poraz).</li>
+<li>Osnovna petlja je: stanje <code>st</code> → akcija <code>at</code> → nagrada <code>rt=r(st,at)</code> i novo stanje <code>st+1=δ(st,at)</code>.</li>
+</ul>
+<h3 id="mdp-i-pojmovi">MDP i pojmovi</h3>
+<ul>
+<li>Markovljevo svojstvo: buduće stanje zavisi samo od trenutnog stanja, ne direktno od ranijih stanja. MDP ima skup stanja <code>S</code>, skup akcija <code>A</code>, nagradu i funkciju prelaza; prelaz može biti nedeterministički.</li>
+<li><strong>Politika/strategija</strong> mapira stanja u akcije. <strong>Funkcija nagrade</strong> daje broj za akciju, <strong>funkcija vrijednosti/povrat</strong> opisuje dugoročnu dobrotu, a model okoline predviđa naredno stanje i nagradu.</li>
+<li><strong>Diskontni faktor <code>γ</code></strong> je između 0 i 1: blizu 0 naglašava trenutnu nagradu, a blizu 1 buduće nagrade.</li>
+<li>Agent balansira <strong>istraživanje (exploration)</strong> i <strong>iskorištavanje (exploitation)</strong>. Veći <code>ε</code> u epsilon-greedy politici znači više slučajnih akcija; smanjenje <code>ε</code> postepeno pojačava iskorištavanje. Stopa učenja <code>α=0</code> ne mijenja Q-vrijednosti, a velika <code>α</code> ubrzava učenje ali može nestabilizovati procjenu.</li>
+<li>Epizoda ima početno i terminalno stanje ili maksimalan broj koraka; kontinuirani zadatak nema terminalno stanje. Run je cijeli eksperiment sastavljen od više epizoda i može se ponoviti sa različitim seedovima.</li>
+</ul>
+<h3 id="bellmanova-jednacina-i-q-ucenje">Bellmanova jednačina i Q-učenje</h3>
+<ul>
+<li>Bellmanova jednačina rastavlja odlučivanje na pod-probleme: vrijednost stanja uključuje trenutnu nagradu i najbolju očekivanu buduću nagradu. Cilj je politika <code>π* = argmaxπ Vπ(s)</code> za sva stanja.</li>
+<li>Q-learning je model-free i off-policy; Q-tabela procjenjuje optimalnu vrijednost para stanje–akcija i bira najbolju akciju.</li>
+</ul>
+<pre><code class="language-text">Q(s,a) ← Q(s,a) + α [ r + γ max_a' Q(s',a') − Q(s,a) ]
+</code></pre>
+<ul>
+<li>Primjer: <code>α=0.5</code>, <code>γ=0.9</code>, početne Q-vrijednosti 0. Za <code>r=5</code> iz <code>s1</code> u <code>s2</code>, <code>Q(s1,a1)=2.5</code>; nakon učenja <code>Q(s2,a2)=1.5</code>, ponovljeni update daje <code>Q(s1,a1)=4.425</code>, jer se buduća korist vraća u prethodno stanje.</li>
+<li>Praćene krive: ukupna nagrada po epizodi (rast znači napredak), loss (razlika predviđene i ciljne Q-vrijednosti), Q-vrijednosti i dužina epizode. Oscilacije mogu ukazati na nestabilne hiperparametre.</li>
+</ul>
+<h3 id="primjene-i-dqn">Primjene i DQN</h3>
+<ul>
+<li>Primjeri su navigacija mobilnog robota, traženje parkinga, mreža <code>5×5</code> sa ciljem <code>(4,4)</code> i preprekama <code>(1,1),(2,2),(3,3)</code>, te mreža <code>25×25</code> za najkraću putanju.</li>
+<li>DQN koristi duboku neuronsku mrežu kao aproksimator Q-funkcije za velike ili kontinuirane prostore stanja. Deep RL razlikuje se od tabličnog RL-a po tome što politiku/Q-funkciju određuje neuronska mreža.</li>
+<li>Ključni mehanizmi DQN-a:</li>
+<li><strong>Replay buffer</strong> čuva tranzicije <code>(s,a,r,s')</code> i nasumično uzorkuje mini-batcheve, smanjujući korelaciju uzastopnih uzoraka.</li>
+<li><strong>Target mreža</strong> je periodično ažurirana kopija online mreže i daje stabilnije ciljne Q-vrijednosti.</li>
+<li><strong>Epsilon-greedy</strong> kombinuje slučajno istraživanje i izbor najveće Q-vrijednosti.</li>
+<li>Cilj je tipično <code>r + γ max Q(s',a')</code>, a loss je razlika predviđenog <code>Q(s,a)</code> i tog cilja.</li>
+<li>U Carla primjeru CNN obrađuje grayscale slike <code>128×128</code>, potpuno povezani slojevi daju Q-vrijednosti za akcije, a nagrada uzima u obzir orijentaciju, udaljenost od ceste i koliziju.</li>
+</ul>
+<h2 id="11-is_11_optimizacija_ga_algoritam">11. IS_11_Optimizacija_GA_algoritam</h2>
+<h3 id="optimizacija-i-metaheuristike">Optimizacija i metaheuristike</h3>
+<ul>
+<li>Optimizacija traži najbolje ili približno najbolje rješenje matematički definisanog problema; može minimizirati trošak/napor ili maksimizirati dobit, pouzdanost i sigurnost.</li>
+<li>Model čine dizajn/promjenljive optimizacije, funkcija cilja <code>f(X)</code> i ograničenja u obliku jednačina/nejednačina.</li>
+<li>Heuristika nastaje eksperimentisanjem za zadovoljavajuće rješenje; metaheuristika je šira strategija za teške probleme koje egzaktni algoritmi ne rješavaju efikasno u realnom vremenu.</li>
+<li>Algoritmi putanje održavaju jedno trenutno rješenje (lokalno pretraživanje, hill climbing, simulirano taljenje); populacijski algoritmi održavaju skup (EA, PSO, ACO). Optimizacija može biti jednociljna ili višeciljna.</li>
+</ul>
+<h3 id="genetski-algoritam">Genetski algoritam</h3>
+<ul>
+<li>GA (Holland, 1975) imitira evoluciju i kroz iteracije približava populaciju željenom rješenju. Standardno:</li>
+</ul>
+<pre><code class="language-text">x' = argsup { F(x) },  F(x) ≥ 0
+      x∈S
+</code></pre>
+<ul>
+<li><strong>Hromozom</strong> je vektor/jedno rješenje, <strong>gen</strong> diskretna jedinica, <strong>populacija</strong> skup hromozoma, a <strong>generacija</strong> populacija u diskretnom trenutku.</li>
+<li><strong>Fitness/funkcija dobrote</strong> svakom rješenju dodjeljuje mjeru kvaliteta; za početnu populaciju <code>P</code> određuju se <code>f(xi)</code>, ukupna i prosječna dobrota.</li>
+</ul>
+<h3 id="ga-postupak-i-operatori">GA postupak i operatori</h3>
+<ol>
+<li>Nasumično postaviti populaciju <code>P</code> veličine <code>N</code>.</li>
+<li>Izračunati fitness svih jedinki.</li>
+<li>Selekcionisati roditelje.</li>
+<li>Ukrštanjem i mutacijom napraviti potomke.</li>
+<li>Izračunati fitness nove populacije.</li>
+<li>
+<p>Ponavljati dok se ne dostigne uslov prekida (broj generacija, dovoljno dobra jedinka ili homogenost populacije).</p>
+</li>
+<li>
+<p><strong>Selekcija</strong> čuva dobar genetski materijal; elitizam osigurava preživljavanje najboljih. Kod rulet-selekcije:</p>
+</li>
+</ol>
+<pre><code class="language-text">FΣ = Σi F(xi)
+pi = F(xi)/FΣ
+qi = Σj≤i pj
+</code></pre>
+<p>Generiše se <code>z∈[0,1]</code> i bira <code>xi</code> za interval <code>qi−1 &lt; z ≤ qi</code>. Druga opisana metoda nasumično bira dva kandidata i zadržava sposobnijeg.
+- <strong>Ukrštanje</strong> rekombinuje roditelje sa vjerovatnoćom <code>pC</code>; može biti uniformno, reproduktivno sa dva roditelja ili višestruka rekombinacija. Jednotačkasto mijenja dijelove iza jedne tačke, a višetačkasto iza više tačaka.
+- <strong>Mutacija</strong> slučajno mijenja jedan ili više gena sa vjerovatnoćom <code>pM</code>; uvodi nove bitove/genetski materijal i pomaže izlasku iz lokalnog maksimuma. Za binarno kodiranje bit se mijenja kada je slučajni <code>z&lt;pM</code>.</p>
+<h3 id="parametri-prednosti-i-ogranicenja">Parametri, prednosti i ograničenja</h3>
+<ul>
+<li>Parametri su dužina niza <code>m</code>, veličina populacije <code>N</code>, vjerovatnoća selekcije, <code>pC</code> i <code>pM</code>. Prezentacija navodi tipično <code>pC≈0.6</code>, vrlo mali <code>pM</code> (često <code>pM≤1/N</code>) i <code>N≈50–100</code>, ali se vrijednosti prilagođavaju problemu.</li>
+<li>Veći <code>N</code> povećava raznovrsnost i smanjuje lokalno zaglavljivanje, ali troši više računanja; velika mutacija prelazi prema slučajnom traženju, mala čuva rijetki izgubljeni materijal.</li>
+<li>Prednosti: široka primjenjivost, proizvoljna funkcija cilja, višemodalni problemi, skup rješenja, jednostavna ideja i nadogradivost.</li>
+<li>Ograničenja: teško je definisati fitness i uklopiti ograničenja, teško je izabrati parametre, nema 100% pouzdanosti, stohastičnost otežava prirodu rješenja, a populacijski pristup može biti spor.</li>
+</ul>
+<h3 id="primjeri_1">Primjeri</h3>
+<ul>
+<li>Za niz od 10 bitova fitness može biti broj jedinica:</li>
+</ul>
+<pre><code class="language-text">F(x) = Σ(i=0..9) bi
+</code></pre>
+<p>U prikazanom ciklusu prosječna normalizovana dobrota populacije <code>N=4</code> porasla je sa <code>0.6</code> na <code>0.75</code> nakon selekcije, ukrštanja i mutacije.
+- Za planiranje putanje robota minimizira se zbir segmenata i kazni za prepreke:</p>
+<pre><code class="language-text">F = min Σi (di + K pi)
+di = sqrt((xi−1 − xi)^2 + (yi−1 − yi)^2)
+pi = 1 ako je prepreka na segmentu, inače 0
+</code></pre>
+<ul>
+<li>U tabelama eksperimenata mijenjani su populacija, generacije, <code>pC</code> i <code>pM</code>; npr. uz 50 generacija, populaciju 30 i <code>pC=60%</code>, vrijednosti mutacije 0.5–10% su davale rješenja, dok 50% nije dostiglo optimum u prikazanom pokušaju.</li>
+<li>Primjene: dizajn krila i automobila, rafinerija, elektroenergetske i telekomunikacijske mreže, semafori, vodni resursi, struktura proteina, digitalni sklopovi i zalihe.</li>
+</ul>
+<h2 id="12-is_12_fuzzy_logika_zakljucivanje_upravljanje">12. IS_12_Fuzzy_logika_zakljucivanje_upravljanje</h2>
+<h3 id="fuzzy-skupovi-i-logika">Fuzzy skupovi i logika</h3>
+<ul>
+<li>Zadeh je 1965. uveo fuzzy skup, funkcije pripadnosti i fuzzy logiku; Mamdani je početkom 1970-ih uveo teoriju fuzzy skupova u upravljanje. Fuzzy upravljanje je kasnije primijenjeno u industriji, željeznici, automobilima, robotici i procesima.</li>
+<li><strong>Fuzzy skup</strong> dozvoljava da element pripada sa različitim stepenom <code>μA(x)∈[0,1]</code>; klasični skup ima samo 0 ili 1.</li>
+</ul>
+<pre><code class="language-text">A = {(x, μA(x)) | x∈X}
+Klasični skup: μA(x)=0 za x∉A, μA(x)=1 za x∈A
+</code></pre>
+<ul>
+<li>Za lingvističku vrijednost „brzo“ izvor daje klasični prag <code>50 km/h</code>, a fuzzy primjer sa postepenim porastom od <code>45</code> do <code>55 km/h</code> i vrijednošću 1 iznad tog opsega.</li>
+<li>Domen je <code>D(A)={x | μA(x)&gt;0}</code>, visina je <code>V(A)=sup μA(x)</code>, širina je razlika maksimuma i minimuma, a jezgro/centar <code>J(A)={x | μA(x)=1}</code>. Normalan skup ima visinu 1; fuzzy broj je normalan i konveksan.</li>
+<li>Tipični oblici funkcija pripadnosti su trougaona, trapezoidna, sigmoidna, Gaussova i generalizovana bell. Lingvistička varijabla ima semantiku, skup lingvističkih vrijednosti, domen i mapiranje u fuzzy skupove; preklapanje skupova je granulacija.</li>
+</ul>
+<h3 id="operacije-i-relacije">Operacije i relacije</h3>
+<pre><code class="language-text">Unija (max):       μA∪B(x) = max(μA(x), μB(x))
+Unija (algebarska):μA+B(x) = μA(x)+μB(x)−μA(x)μB(x)
+Presjek (min):     μA∩B(x) = min(μA(x), μB(x))
+Presjek (produkt): μA·B(x) = μA(x)μB(x)
+Komplement:        μĀ(x) = 1−μA(x)
+</code></pre>
+<ul>
+<li>T-norma je klasa operatora presjeka (<code>min</code> i produkt su navedeni primjeri); S-norma je klasa operatora unije (<code>max</code> i algebarska suma). Operatori imaju osobine kao što su komutativnost, asocijativnost i monotonost.</li>
+<li>Fuzzy relacija je fuzzy podskup <code>X×Y</code>; uređeni parovi imaju stepen povezanosti od 0 do 1 i mogu se prikazati grafom, listom singletona ili matricom.</li>
+</ul>
+<h3 id="pravila-i-zakljucivanje">Pravila i zaključivanje</h3>
+<ul>
+<li>Fuzzy propozicija je oblika <code>x je A</code>; fuzzy pravilo ima premisu i konsekvencu:</li>
+</ul>
+<pre><code class="language-text">AKO R (uslovi) ONDA P (posljedice)
+IF speed is TOO SLOW AND acceleration is DECELERATING,
+THEN power is GREATLY
+</code></pre>
+<ul>
+<li>Implikacija povezuje <code>μA(x)</code> i <code>μB(y)</code>. Navedeni operatori su:</li>
+</ul>
+<pre><code class="language-text">Mamdani:       ΦM = min(μA(x), μB(y))
+Product:       ΦP = μA(x) · μB(y)
+Zadeh:         ΦZ = max(min(μA(x), μB(y)), 1−μA(x))
+Lukasiewicz:   ΦL = min(1, 1−μA(x)+μB(y))
+</code></pre>
+<ul>
+<li>Opšti postupak: <strong>fazifikacija</strong> oštrih ulaza → fuzzy operatori i aktivacija premisa → implikacija na konsekvence → <strong>agregacija</strong> svih aktiviranih pravila → <strong>defazifikacija</strong> u oštri izlaz.</li>
+<li><strong>Mamdani</strong> koristi max–min kompoziciju; jačina pravila dobija se minimumom, a izlaz agregacijom maksimuma. <strong>Larsen</strong> je sličan, ali koristi max–product. <strong>Sugeno</strong> u konsekvenci koristi funkciju, npr. <code>yk=pk x1+qk x2+rk</code> ili konstantu, a ne fuzzy skup.</li>
+</ul>
+<h3 id="defazifikacija">Defazifikacija</h3>
+<ul>
+<li>Metode su centroid/težište (COA), srednje otežavanje/weighted average (WA), maksimalna visina/MOM i centar suma (COS).</li>
+</ul>
+<pre><code class="language-text">COA: y* = (Σi yi μ(yi))/(Σi μ(yi))
+WA:  y* = (Σi yi μ(yi))/(Σi μ(yi))       (simetrični izlazni skupovi)
+</code></pre>
+<ul>
+<li>COA traži središte površine i stabilno se mijenja sa parametrima. MOM zavisi od dominantnog pravila. COS sabira pojedinačne izlaze tako da se preklapajuće površine računaju više puta.</li>
+<li>U primjeru agregiranog izlaza COA daje <code>67.4</code>, a Sugeno WA sa <code>k1=20</code>, <code>k2=50</code>, <code>k3=80</code> i težinama <code>0.1,0.2,0.5</code> daje <code>65</code>. U drugom primjeru MOM daje <code>4.0</code>, a COA <code>4.7</code>.</li>
+</ul>
+<h3 id="fuzzy-upravljanje">Fuzzy upravljanje</h3>
+<ul>
+<li>Fuzzy kontroler oponaša ljudsko zaključivanje u neizvjesnosti i ne zahtijeva eksplicitno poznat matematički model za sintezu; oslanja se na iskustvo i IF–THEN bazu.</li>
+<li>U SISO sistemu jedna upravljačka i jedna posmatrana varijabla; ulazi mogu biti greška, promjena greške i zakašnjele vrijednosti. Tipične ulazne vrijednosti su <code>Neg, Zero, Pos</code>, a izlazne <code>NB, NM, Zero, PM, PB</code>.</li>
+<li>Primjer pravila za motor: ako se okreće presporo, dodati napon; normalno, bez promjene; prebrzo, smanjiti napon.</li>
+<li>Prostor ulaza se pokriva mrežom (grid), stablom (tree) ili rasuto (scatter). Preporuke: dovoljan broj lingvističkih vrijednosti (tipično 3, 5, 7 ili 9), ne pretjerivati sa više ulaza jer broj pravila raste, obezbijediti oko 50% preklapanja i početi trougaonim funkcijama.</li>
+<li>Prednosti su robusnost, fleksibilnost i rad sa nepreciznim podacima. Kvalitet zavisi od dizajna funkcija pripadnosti i baze pravila i može zahtijevati iskustvo/eksperimentalno podešavanje.</li>
+</ul>
+<h3 id="reprezentativni-modeli">Reprezentativni modeli</h3>
+<ul>
+<li><strong>Rezervoar:</strong> <code>Φul−Φizl=dV/dt=S(h) dh/dt</code>, za sferni rezervoar <code>S(h)=π(2Rh−h²)</code>, a izlazni tok <code>Φizl=cp√(2gh)</code>. Za nivo su korišteni skupovi Nizak/Dobar/Visok, za promjenu Negativna/Pozitivna, a za ventil Zatvori/Otvori različitim brzinama.</li>
+<li><strong>Kran:</strong> ulazi su distanca i ugao, izlaz snaga; tabela pravila preslikava kombinacije lingvističkih vrijednosti u pozitivnu/negativnu/nultu snagu.</li>
+<li><strong>DC motor:</strong> ulaz je napon armature, izlaz ugaona brzina. Parametri iz primjera uključuju <code>J=0.02215 kgm²</code>, <code>B=0.002953 Nms</code>, <code>Ke=1.28 V</code>, <code>Kt=1.28 Nm/A</code>, <code>R=11.2 Ω</code>, <code>L=0.1215 H</code>. Fuzzy regulator koristi ulaze greška/promjena greške i izlaznu kontrolu sa vrijednostima NB–PB.</li>
+</ul>
+<h2 id="13-is_13_hibridni_inteligentni_sistemi_anfis">13. IS_13_Hibridni_inteligentni_sistemi_ANFIS</h2>
+<h3 id="hibridni-sistemi">Hibridni sistemi</h3>
+<ul>
+<li>Hibridni inteligentni sistemi kombinuju klastering, klasifikaciju, fuzzy zaključivanje, neuronske mreže i metaheuristike da prevaziđu ograničenja pojedinačnih tehnika.</li>
+<li>Osnovne forme: <strong>neuro-fuzzy</strong>, <strong>neuro-evolucioni</strong> i <strong>fuzzy-evolucioni</strong> sistemi.</li>
+<li>Neuro-fuzzy može (1) koristiti neuronsku mrežu za podešavanje funkcija pripadnosti fuzzy sistema ili (2) koristiti fuzzy model za izmjenu parametara neuronske mreže, npr. broj epoha ili dimenzije.</li>
+<li>Neuro-evolucioni GA kodira skup težina/topologiju i evolucijom traži bolju mrežu. Fuzzy-evolucioni pristup može koristiti GA za broj i oblik funkcija pripadnosti i konsekvence pravila, ili fuzzy sistem za dinamičko podešavanje populacije, ukrštanja i mutacije GA-a.</li>
+</ul>
+<h3 id="anfis-i-struktura">ANFIS i struktura</h3>
+<ul>
+<li><strong>ANFIS (Adaptive Neuro-Fuzzy Inference System)</strong> kombinuje učenje ANN-a i interpretabilnost fuzzy logike za modeliranje nelinearnog ulaz–izlaz odnosa. Funkcionalno je ekvivalentan fuzzy sistemu, ali predstavljen kao neuronska mreža i koristi Sugeno/Takagi model.</li>
+<li>Za dva ulaza <code>x,y</code> i Sugeno prvog reda, svaki zaključak je linearna funkcija <code>fi=pi x+qi y+ri</code>, a konačni izlaz je težinska sredina pravila.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Sloj</th>
+<th>Operacija</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Adaptivni čvor računa <code>Oi1=μAi(x)</code>; parametri <code>ai,bi,ci</code> oblikuju pripadnost.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Jačina pravila <code>wi=μAi(x)·μBi(y)</code>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Normalizacija <code>w̄i=wi/(w1+w2)</code>.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>Oi4=w̄i fi=w̄i(pi x+qi y+ri)</code>; parametri su zaključni.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Suma <code>O=Σi w̄i fi / Σi w̄i</code> odnosno težinska sredina rezultata pravila.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hibridno-ucenje-i-evaluacija">Hibridno učenje i evaluacija</h3>
+<ul>
+<li>ANFIS u svakoj epohi kombinuje najbrži spust/gradijent i najmanje kvadrate.</li>
+<li><strong>Prolaz unaprijed:</strong> parametri premisa su fiksni, linearni zaključni parametri se procjenjuju sekvencijalnom metodom najmanjih kvadrata.</li>
+<li><strong>Prolaz unazad:</strong> zaključni parametri su fiksni, a parametri premisa/funkcija pripadnosti podešavaju se gradijentom na osnovu greške.</li>
+<li>Za procjenu se koriste greška aproksimacije/regresije, RMSE, <code>R²</code> i slične mjere iz zadatka.</li>
+</ul>
+<h3 id="primjeri_2">Primjeri</h3>
+<ul>
+<li><strong>Aproksimacija funkcije:</strong> cilj je <code>Y=0.6sin(πx)+0.3sin(3πx)+0.1sin(5πx)</code>. U primjeru se koristi 5 <code>gauss2mf</code> funkcija, 100 iteracija i granica greške 0.01; porede se stanje prije i poslije treninga i druge funkcije poput <code>gbellmf</code>.</li>
+<li><strong>pH regresija/predikcija:</strong> koncentracija baze je promjenjivi ulaz u intervalu <code>[0,0.2]</code>, izlaz je pH. Generisano je 2000 uzoraka, po 1000 za trening i provjeru; broj/tip funkcija pripadnosti i broj epoha biraju se prema najmanjoj grešci. U prikazu su najbolje rezultate dala 5 Gauss2 funkcija; poslije približno 350. epohe greška se stabilizuje.</li>
+<li><strong>ANFIS regulator temperature:</strong> referentni profil je 35°C (0–40 min), 50°C (40–80), 65°C (80–120) i 80°C (120–180). Ulazi su referentna i stvarna temperatura, izlaz napon. Indeks apsolutne greške fuzzy regulatora je <code>AES=429.0475</code>, a ANFIS primjera <code>ASE=371.2505</code>, dakle manji u navedenom eksperimentu.</li>
+<li><strong>GA + PID/fuzzy regulator:</strong> GA optimizira parametre prema fitness funkciji koja kažnjava grešku brzine, oscilacije, vrijeme uspona/smirenja i preskok. Za fuzzy kontroler ulazi greška i promjena greške, izlaz napon, svaki sa 5 lingvističkih vrijednosti; tabela pravila koristi NV, NM, N, PM, PV.</li>
+<li>U poređenju GA podešavanja: osnovni fuzzy ima integral greške <code>0.1787</code>; konfiguracija sa 20 generacija, populacijom 10, <code>pC=0.6</code>, <code>pM=0.02</code>, 4 bita daje <code>0.0993</code>; konfiguracija sa 30 generacija i populacijom 20 daje najmanju navedenu grešku <code>0.061460</code>. Rezultat treba provjeriti i po oscilatornosti odziva, ne samo po jednoj vrijednosti greške.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/jquery-3.6.0.min.js"></script>
+        <script src="../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../javascripts/mermaid-runtime.js" type="module"></script>
+        <script src="../javascripts/math-runtime.js" type="module"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

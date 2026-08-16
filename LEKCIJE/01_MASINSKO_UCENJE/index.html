@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>01. Mašinsko učenje - Inteligentni sistemi — vodič i sažetak</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        <link href="../../sidebar-overflow.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Inteligentni sistemi — vodič i sažetak</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href="../.." class="nav-link">Početna</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../VODIC_ZA_UCENJE/" class="nav-link">Vodič za učenje</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">Sažetak ključnih koncepata</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../GLOSAR/" class="nav-link">Glosar</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../FORMULE/" class="nav-link">Formule</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_SVE/" class="nav-link">Potpuna transkripcija prezentacija</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_ZA_ISPIT/" class="nav-link">Vodič za učenje za ispit</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../pitanja-odgovori/ispitna-pitanja-i-odgovori/" class="nav-link">Pitanja i odgovori za ispit</a>
+                            </li>
+                            <li class="dropdown active">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Lekcije po konceptima <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Pregled lekcija</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active">01. Mašinsko učenje</a>
+</li>
+                                    
+<li>
+    <a href="../02_GRUPISANJE_KMEANS_FCM/" class="dropdown-item">02. Grupisanje: K-means i FCM</a>
+</li>
+                                    
+<li>
+    <a href="../03_KLASIFIKACIJA_SVM/" class="dropdown-item">03. Klasifikacija: KNN, Bayes i SVM</a>
+</li>
+                                    
+<li>
+    <a href="../04_NEURONSKE_MREZE/" class="dropdown-item">04. Neuronske mreže</a>
+</li>
+                                    
+<li>
+    <a href="../05_UCENJE_NM_BP/" class="dropdown-item">05. Učenje NM i BP</a>
+</li>
+                                    
+<li>
+    <a href="../06_RL_QLEARNING/" class="dropdown-item">06. RL i Q-learning</a>
+</li>
+                                    
+<li>
+    <a href="../07_FUZZY_LOGIKA/" class="dropdown-item">07. Fuzzy logika</a>
+</li>
+                                    
+<li>
+    <a href="../08_ANFIS/" class="dropdown-item">08. ANFIS</a>
+</li>
+                                    
+<li>
+    <a href="../09_GENETSKI_ALGORITAM/" class="dropdown-item">09. Genetski algoritam</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../02_GRUPISANJE_KMEANS_FCM/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#lekcija-01-masinsko-ucenje-tri-paradigme-klasifikacija-i-regresija" class="nav-link">Lekcija 01 — Mašinsko učenje: tri paradigme, klasifikacija i regresija</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#jednostavno-objasnjenje" class="nav-link">Jednostavno objašnjenje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#koji-problem-masinsko-ucenje-rjesava" class="nav-link">Koji problem mašinsko učenje rješava</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#ulaz-i-izlaz-sta-sistem-prima-i-sta-vraca" class="nav-link">Ulaz i izlaz: šta sistem prima i šta vraća</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#jednostavan-nacin-da-prepoznas-paradigmu" class="nav-link">Jednostavan način da prepoznaš paradigmu</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#tri-paradigme-detaljnije" class="nav-link">Tri paradigme — detaljnije</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#klasifikacija-naspram-regresije" class="nav-link">Klasifikacija naspram regresije</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#kako-izgleda-tipican-tok-rada" class="nav-link">Kako izgleda tipičan tok rada</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#ceste-zabune-i-kako-ih-izbjeci" class="nav-link">Česte zabune i kako ih izbjeći</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#mini-kviz" class="nav-link">Mini-kviz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#okvir-odgovora-na-pismenom-ispitu" class="nav-link">Okvir odgovora na pismenom ispitu</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#za-ponavljanje" class="nav-link">Za ponavljanje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#izvori" class="nav-link">Izvori</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#dalje" class="nav-link">Dalje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="lekcija-01-masinsko-ucenje-tri-paradigme-klasifikacija-i-regresija">Lekcija 01 — Mašinsko učenje: tri paradigme, klasifikacija i regresija</h1>
+<blockquote>
+<p><strong>Svrha:</strong> razumjeti šta znači „učenje“ u inteligentnim sistemima, koje tri
+osnovne paradigme postoje, kako prepoznati paradigmu iz dostupne informacije
+i po čemu se klasifikacija razlikuje od regresije. Ovo je temeljna lekcija:
+gotovo svaka naredna lekcija (grupisanje, klasifikacija, neuronske mreže,
+učenje potkrepljivanjem) predstavlja poseban slučaj jedne od tri paradigme.</p>
+</blockquote>
+<h2 id="jednostavno-objasnjenje">Jednostavno objašnjenje</h2>
+<p>Mašinsko učenje (machine learning) je postupak u kojem sistem <strong>popravlja
+svoje ponašanje na osnovu podataka</strong>, umjesto da svako pravilo dobije unaprijed
+od programera. Razmisli o razlici:</p>
+<ul>
+<li><strong>Klasično programiranje:</strong> čovjek napiše pravila („ako je temperatura ispod
+  18 °C, pojačaj grijanje“), a računar ih samo izvršava. Sve znanje dolazi od
+  čovjeka.</li>
+<li><strong>Mašinsko učenje:</strong> čovjek prikupi primjere (podatke), a računar iz njih
+  <em>sam</em> izvuče pravilnosti i napravi model koji donosi odluke za nove,
+  neviđene slučajeve.</li>
+</ul>
+<p>Sistem prima <strong>ulaze</strong> (na primjer brojke iz mjerenja, karakteristike objekta),
+traži pravilnosti u njima i daje <strong>izlaz</strong>: klasu („spam / nije spam“), broj
+(procjenu cijene) ili akciju („skreni lijevo“). Tri paradigme se razlikuju po
+tome <strong>šta sistem dobija od okoline</strong> tokom učenja.</p>
+<h2 id="koji-problem-masinsko-ucenje-rjesava">Koji problem mašinsko učenje rješava</h2>
+<p>Rješava problem donošenja odluka kada pravila <strong>ne možemo lahko napisati
+rukom</strong>, ali imamo primjere.</p>
+<blockquote>
+<p><strong>Opšti primjer:</strong> Kako bi napisao pravila koja prepoznaju da li je e-mail
+neželjen? Moguće je napisati nekoliko grubih pravila („ako sadrži riječ
+LOTTO, spam“), ali spam se stalno mijenja i pravila bi bila predugačka i
+lomljiva. Mnogo je lakše sakupiti hiljade primjera e-mailova sa oznakom
+„spam“ / „nije spam“ i pustiti algoritam da sam nauči obrazac.</p>
+</blockquote>
+<p>Mašinsko učenje koristimo kada problem ima tri odlike: postoje <strong>podaci</strong>
+(primjeri), željeni <strong>obrazac</strong> se teško opisuje pravilima i podaci sadrže
+<strong>ponavljajuću strukturu</strong> koju algoritam može izvući.</p>
+<h2 id="ulaz-i-izlaz-sta-sistem-prima-i-sta-vraca">Ulaz i izlaz: šta sistem prima i šta vraća</h2>
+<p>Svaki zadatak učenja možeš opisati s dvije riječi: <strong>šta ulazi</strong> i <strong>šta
+izlazi</strong>.</p>
+<ul>
+<li><strong>Ulaz (ulazni podatak, uzorak):</strong> opis jednog slučaja. Najčešće je to
+  skup brojeva, na primjer (broj soba, kvadratura, godina zgrade) za stan.
+  Te pojedinačne veličine zovemo <strong>osobine</strong> (features) ili atributi.</li>
+<li><strong>Oznaka (label):</strong> željeni odgovor za neki primjer, npr. „spam“,
+  „cijena 350 000 KM“. Ako oznake postoje, učenje je nadgledano.</li>
+<li><strong>Izlaz modela:</strong> odgovor koji model daje za novi ulaz. On može biti klasa,
+  broj ili akcija u zavisnosti od tipa zadatka.</li>
+</ul>
+<p>Tabela ispod pokazuje kako se ova tri pojma pojavljuju u svakoj paradigmi:</p>
+<table>
+<thead>
+<tr>
+<th>Paradigma</th>
+<th>Šta je ulaz</th>
+<th>Šta je izlaz</th>
+<th>Koja dodatna informacija postoji?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nadgledano</td>
+<td>uzorak (osobine)</td>
+<td>klasa ili broj</td>
+<td>poznat željeni izlaz <code>d</code> uz svaki primjer</td>
+</tr>
+<tr>
+<td>Nenadgledano</td>
+<td>uzorak (osobine)</td>
+<td>grupa / struktura</td>
+<td>nema oznaka</td>
+</tr>
+<tr>
+<td>Učenje potkrepljivanjem</td>
+<td>stanje okruženja</td>
+<td>akcija</td>
+<td>nagrada nakon akcije</td>
+</tr>
+</tbody>
+</table>
+<h2 id="jednostavan-nacin-da-prepoznas-paradigmu">Jednostavan način da prepoznaš paradigmu</h2>
+<p>Postavi jedno pitanje: <strong>„Koja informacija postoji uz podatke?“</strong></p>
+<pre><code class="language-mermaid">flowchart LR
+    U[&quot;Koja informacija postoji?&quot;]
+    U --&gt;|&quot;poznata oznaka&quot;| N[&quot;Nadgledano: klasifikacija ili regresija&quot;]
+    U --&gt;|&quot;nema oznake&quot;| G[&quot;Nenadgledano: grupisanje&quot;]
+    U --&gt;|&quot;akcija i nagrada&quot;| R[&quot;RL: politika ponašanja&quot;]
+</code></pre>
+<p>Ako uz svaki primjer postoji tačan željeni izlaz — <strong>nadgledano učenje</strong>
+(supervised learning). Ako postoje samo ulazi bez odgovora — <strong>nenadgledano
+učenje</strong> (unsupervised learning). Ako sistem prima stanje i nagradu, a treba
+da odluči akciju — <strong>učenje potkrepljivanjem</strong> (reinforcement learning, RL).</p>
+<h2 id="tri-paradigme-detaljnije">Tri paradigme — detaljnije</h2>
+<table>
+<thead>
+<tr>
+<th>Paradigma</th>
+<th>Šta sistem dobija</th>
+<th>Tipičan cilj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nadgledano</strong></td>
+<td>Ulaz i poznat željeni izlaz <code>d</code></td>
+<td>Klasifikacija ili regresija.</td>
+</tr>
+<tr>
+<td><strong>Nenadgledano</strong></td>
+<td>Samo ulaze, bez oznaka</td>
+<td>Grupisanje i otkrivanje strukture.</td>
+</tr>
+<tr>
+<td><strong>Učenje potkrepljivanjem (RL)</strong></td>
+<td>Stanje, akciju i nagradu</td>
+<td>Naučiti ponašanje kroz posljedice akcija.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nadgledano učenje.</strong> Sistem uči iz parova (ulaz, željeni izlaz). Učitelj
+„pokazuje“ tačan odgovor za svaki primjer iz skupa za učenje; cilj je da model
+tačno odgovori i na nove, neviđene primjere. To je kao učenje matematike s
+rješenjima iz zbirke: vidiš zadatak i tačno rješenje, pa pokušavaš riješiti
+nove zadatke.</p>
+<p><strong>Nenadgledano učenje.</strong> Sistem dobija samo ulaze, bez ikakvih oznaka. Niko mu
+ne kaže koliko grupa postoji ni kojoj grupi pripada koji primjer; sistem sam
+traži sličnosti i razdvaja podatke na grupe (grupisanje, clustering). Koristi
+se za razumijevanje strukture podataka kada oznake ne postoje ili su preskupe.</p>
+<p><strong>Učenje potkrepljivanjem.</strong> Sistem (agent) uči iz posljedica svojih akcija.
+Ne dobija tačan izlaz za svaki korak, nego <strong>nagradu</strong> (ili kaznu) nakon
+akcije, i mora sam povezati koje akcije vode ka dobrim nagradama. To je kao
+učenje vožnje bicikla: niko ti ne kaže tačan ugao volana za svaku sekundu;
+padaš (kazna) ili voziš stabilno (nagrada) i iz toga učiš.</p>
+<h2 id="klasifikacija-naspram-regresije">Klasifikacija naspram regresije</h2>
+<p>Obje su <strong>nadgledani</strong> zadaci, ali se razlikuju po tipu izlaza:</p>
+<ul>
+<li><strong>Klasifikacija (classification)</strong> bira <strong>klasu</strong> iz konačnog skupa
+  mogućnosti, npr. „spam“ ili „nije spam“, „položio“ ili „pao“.</li>
+<li><strong>Regresija (regression)</strong> vraća <strong>brojčanu vrijednost</strong>, npr. procjenu
+  cijene stana ili temperaturu za sutra.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Zadatak</th>
+<th>Paradigma</th>
+<th>Zašto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prepoznati da li je e-mail neželjen</td>
+<td>Nadgledano — klasifikacija</td>
+<td>Primjeri imaju oznaku spam/ne.</td>
+</tr>
+<tr>
+<td>Procijeniti cijenu stana iz kvadrature</td>
+<td>Nadgledano — regresija</td>
+<td>Izlaz je broj.</td>
+</tr>
+<tr>
+<td>Podijeliti kupce na slične skupine</td>
+<td>Nenadgledano — grupisanje</td>
+<td>Oznake skupina nisu unaprijed date.</td>
+</tr>
+<tr>
+<td>Robot uči da izbjegne zid</td>
+<td>RL</td>
+<td>Uči iz posljedica akcija i nagrada.</td>
+</tr>
+</tbody>
+</table>
+<p>Ključno pravilo za pamćenje: <strong>ako je izlaz jedna od nekoliko imenovanih
+opcija, radi se o klasifikaciji; ako je izlaz broj koji može biti bilo koja
+vrijednost, radi se o regresiji.</strong></p>
+<blockquote>
+<p><strong>Opšti primjer:</strong> Ako model kaže „cijena stana je 350 000 KM“, to je
+regresija. Ako model kaže „stan pripada grupi 'luksuz'“, to je
+klasifikacija. Isti podaci (kvadratura, lokacija, godina) mogu služiti i za
+jedno i za drugo — razlikuje se samo oblik izlaza.</p>
+</blockquote>
+<h2 id="kako-izgleda-tipican-tok-rada">Kako izgleda tipičan tok rada</h2>
+<p>Za nadgledano učenje (a slično i za ostale paradigme) postupak je:</p>
+<ol>
+<li><strong>Prikupljanje podataka:</strong> skupimo primjere (uzorke) sa osobinama.</li>
+<li><strong>Označavanje:</strong> za nadgledano učenje dodamo željeni izlaz svakom primjeru.</li>
+<li><strong>Trening:</strong> algoritam uči model iz primjera — traži vezu između ulaza i
+   izlaza.</li>
+<li><strong>Provjera:</strong> model testiramo na primjerima koje <strong>nije vidio</strong> tokom
+   treninga, da vidimo koliko dobro generalizuje (generalization), odnosno
+   prenosi znanje na nove slučajeve.</li>
+<li><strong>Upotreba:</strong> naučeni model koristimo za nove, neviđene primjere.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart LR
+    P[&quot;Podaci (uzorci)&quot;] --&gt; O[&quot;Označavanje&quot;]
+    O --&gt; T[&quot;Trening modela&quot;]
+    T --&gt; V[&quot;Provjera na neviđenim primjerima&quot;]
+    V --&gt; U[&quot;Upotreba na novim ulazima&quot;]
+</code></pre>
+<p>Ovu petlju prepoznaćeš kasnije i u neuronskim mrežama (lekcija 05) i u
+genetskim algoritmima (lekcija 09), iako se detalji razlikuju.</p>
+<h2 id="ceste-zabune-i-kako-ih-izbjeci">Česte zabune i kako ih izbjeći</h2>
+<ol>
+<li><strong>„Nadgledano = klasifikacija.“</strong> Nije tačno. Nadgledano učenje obuhvata i
+   klasifikaciju i regresiju. Klasifikacija i regresija su <strong>tipovi izlaza</strong>,
+   a paradigma opisuje <strong>koja informacija postoji pri učenju</strong>.</li>
+<li><strong>„Nenadgledano znači bez ikakvog cilja.“</strong> Cilj postoji — otkriti
+   strukturu (grupe), samo nema unaprijed poznatih tačnih odgovora.</li>
+<li><strong>„RL je isto što i nadgledano sa nagradama.“</strong> Nije. Kod RL-a agent ne
+   dobija tačan izlaz za svaki korak, nego kašnjenje nagrade; mora sam
+   povezati akcije s kasnijim posljedicama.</li>
+<li><strong>„Učenje = pamćenje napamet.“</strong> Ako model samo zapamti primjere, ne zna
+   odgovoriti na nove. Zato se model uvijek provjerava na primjerima koje nije
+   vidio; dobro učenje znači dobru generalizaciju, a ne reprodukciju.</li>
+<li><strong>„Regresija je isto što i klasifikacija kad ima brojčane oznake.“</strong>
+   Obratno: regresija <em>jeste</em> brojčani izlaz, ali klasifikacija bira klasu.
+   Imati brojčanu oznaku ne znači automatski regresiju — broj može biti i
+   šifra klase (npr. 1 = spam, 2 = nije spam), što je tada klasifikacija.</li>
+</ol>
+<h2 id="mini-kviz">Mini-kviz</h2>
+<ul>
+<li><strong>Pitanje 1:</strong> Koja paradigma radi s poznatim željenim izlazom?
+  <strong>Odgovor:</strong> Nadgledano učenje.</li>
+<li><strong>Pitanje 2:</strong> Koja je razlika klasifikacije i regresije?
+  <strong>Odgovor:</strong> Klasifikacija bira klasu, a regresija vraća brojčanu vrijednost.</li>
+<li><strong>Pitanje 3:</strong> Koju informaciju dobija nenadgledano učenje?
+  <strong>Odgovor:</strong> Samo ulaze, bez oznaka željenog izlaza.</li>
+<li><strong>Pitanje 4:</strong> „Procjena temperature za sutra“ je klasifikacija ili
+  regresija? <strong>Odgovor:</strong> Regresija, jer je izlaz broj.</li>
+<li><strong>Pitanje 5:</strong> Navedi četiri pojma osnovna za RL. <strong>Odgovor:</strong> Agent,
+  stanje, akcija i nagrada.</li>
+<li><strong>Pitanje 6:</strong> Zašto se model provjerava na primjerima koje nije vidio
+  tokom treninga? <strong>Odgovor:</strong> Da provjerimo generalizaciju, odnosno da li
+  model zna odgovoriti na nove slučajeve, a ne samo reproducirati naučeno.</li>
+<li><strong>Pitanje 7:</strong> Navedi jedan zadatak koji je nadgledana klasifikacija.
+  <strong>Odgovor:</strong> Npr. prepoznavanje neželjenog e-maila (spam / nije spam).</li>
+<li><strong>Pitanje 8:</strong> Koje pitanje najbrže razlikuje paradigme? <strong>Odgovor:</strong>
+  „Koja informacija postoji uz podatke — poznata oznaka, nema oznake, ili
+  akcija i nagrada?“</li>
+</ul>
+<h2 id="okvir-odgovora-na-pismenom-ispitu">Okvir odgovora na pismenom ispitu</h2>
+<p>Kada na pismenom ispitu dobiješ pitanje o paradigmama ili o razlici
+klasifikacije i regresije, koristi ovaj redoslijed:</p>
+<ol>
+<li><strong>Definicija:</strong> „Mašinsko učenje je postupak u kojem sistem popravlja
+   ponašanje na osnovu podataka, umjesto da svako pravilo dobije unaprijed.“</li>
+<li><strong>Tri paradigme:</strong> navedi nadgledano, nenadgledano i RL; za svaku reci
+   koja informacija postoji (oznaka <code>d</code> / samo ulazi / stanje, akcija,
+   nagrada).</li>
+<li><strong>Prvi korak prepoznavanja:</strong> postavi pitanje „koja informacija
+   postoji?“ i objasni zašto je ono odlučujuće.</li>
+<li><strong>Klasifikacija vs regresija:</strong> klasifikacija bira klasu iz skupa
+   mogućnosti; regresija vraća broj. Daj po jedan primjer (spam; cijena
+   stana).</li>
+<li><strong>Zatvaranje:</strong> napomeni da se ista pitanja postavljaju u kasnijim
+   lekcijama (grupisanje za nenadgledano, NM za nadgledano, RL za potkrep-
+   ljivanje) i navedi izvor ako ga pitanje traži.</li>
+</ol>
+<p>Ovaj okvir je opšta struktura odgovora, a ne doslovni profesorov zadatak;
+formule i detalje provjeri u profesorskoj prezentaciji i u [Formulama]
+(../FORMULE.md).</p>
+<h2 id="za-ponavljanje">Za ponavljanje</h2>
+<ul>
+<li>[ ] Znam objasniti razliku između programiranja pravilima i učenja iz
+      podataka.</li>
+<li>[ ] Mogu nabrojati tri paradigme i za svaku reći šta sistem dobija.</li>
+<li>[ ] Znam postaviti pitanje „koja informacija postoji?“ i njime prepoznati
+      paradigmu.</li>
+<li>[ ] Razlikujem klasifikaciju (klasa) od regresije (broj) i znam po jedan
+      primjer za svaku.</li>
+<li>[ ] Mogu objasniti šta su ulaz, oznaka i izlaz modela.</li>
+<li>[ ] Znam ukratko opisati tok rada: podaci → oznake → trening → provjera →
+      upotreba.</li>
+<li>[ ] Mogu napisati odgovor na ispitu koristeći okvir iz ove lekcije.</li>
+</ul>
+<h2 id="izvori">Izvori</h2>
+<ul>
+<li><strong>Profesor (P-A):</strong> <code>Prezentacije/IS_2_Masinsko_ucenje.pdf</code>, str. 7–24
+  (osnovni pojmovi, vrste učenja i tok rada); uvodna granica predmeta:
+  <code>Prezentacije/IS_1_Uvod_Inteligentni_sistemi.pdf</code>, str. 2.</li>
+<li><strong>Opaženo pitanje:</strong> jedini verificirani papir <code>Test/FB_IMG_1581368846662.jpg</code>,
+  slika, Q3 uključuje klase/vrste učenja, optimizaciju površine greške,
+  linearne i nelinearne neurone te kriterije zaustavljanja. To je <strong>jedan</strong>
+  papir i ne dokazuje da se pitanje ponavlja.</li>
+</ul>
+<h2 id="dalje">Dalje</h2>
+<ul>
+<li><a href="../../SAZETAK_KLJUCNIH_KONCEPATA/#1-velika-slika">Sažetak — velika slika</a></li>
+<li><a href="../02_GRUPISANJE_KMEANS_FCM/">Sljedeća lekcija — grupisanje</a></li>
+<li><a href="../../GLOSAR/">Glosar</a></li>
+<li><a href="../">Indeks lekcija</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/jquery-3.6.0.min.js"></script>
+        <script src="../../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../javascripts/mermaid-runtime.js" type="module"></script>
+        <script src="../../javascripts/math-runtime.js" type="module"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

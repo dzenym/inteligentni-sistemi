@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>09. Genetski algoritam - Inteligentni sistemi — vodič i sažetak</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        <link href="../../sidebar-overflow.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Inteligentni sistemi — vodič i sažetak</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href="../.." class="nav-link">Početna</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../VODIC_ZA_UCENJE/" class="nav-link">Vodič za učenje</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../SAZETAK_KLJUCNIH_KONCEPATA/" class="nav-link">Sažetak ključnih koncepata</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../GLOSAR/" class="nav-link">Glosar</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../FORMULE/" class="nav-link">Formule</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_SVE/" class="nav-link">Potpuna transkripcija prezentacija</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../PREZENTACIJE_ZA_ISPIT/" class="nav-link">Vodič za učenje za ispit</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../pitanja-odgovori/ispitna-pitanja-i-odgovori/" class="nav-link">Pitanja i odgovori za ispit</a>
+                            </li>
+                            <li class="dropdown active">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Lekcije po konceptima <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Pregled lekcija</a>
+</li>
+                                    
+<li>
+    <a href="../01_MASINSKO_UCENJE/" class="dropdown-item">01. Mašinsko učenje</a>
+</li>
+                                    
+<li>
+    <a href="../02_GRUPISANJE_KMEANS_FCM/" class="dropdown-item">02. Grupisanje: K-means i FCM</a>
+</li>
+                                    
+<li>
+    <a href="../03_KLASIFIKACIJA_SVM/" class="dropdown-item">03. Klasifikacija: KNN, Bayes i SVM</a>
+</li>
+                                    
+<li>
+    <a href="../04_NEURONSKE_MREZE/" class="dropdown-item">04. Neuronske mreže</a>
+</li>
+                                    
+<li>
+    <a href="../05_UCENJE_NM_BP/" class="dropdown-item">05. Učenje NM i BP</a>
+</li>
+                                    
+<li>
+    <a href="../06_RL_QLEARNING/" class="dropdown-item">06. RL i Q-learning</a>
+</li>
+                                    
+<li>
+    <a href="../07_FUZZY_LOGIKA/" class="dropdown-item">07. Fuzzy logika</a>
+</li>
+                                    
+<li>
+    <a href="../08_ANFIS/" class="dropdown-item">08. ANFIS</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active">09. Genetski algoritam</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../08_ANFIS/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" class="nav-link disabled">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#lekcija-09-genetski-algoritam" class="nav-link">Lekcija 09 — Genetski algoritam</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#jednostavno-objasnjenje" class="nav-link">Jednostavno objašnjenje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#koji-problem-rjesava-i-sta-su-ulazizlaz" class="nav-link">Koji problem rješava i šta su ulaz/izlaz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#kodiranje-i-fitness-prvi-koraci" class="nav-link">Kodiranje i fitness — prvi koraci</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#petlja-korak-po-korak" class="nav-link">Petlja korak po korak</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#preporuceni-parametri-citanje-formula-korak-po-korak" class="nav-link">Preporučeni parametri — čitanje formula korak po korak</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#zelena-ravnoteza-istrazivanje-i-iskoristavanje" class="nav-link">Zelena ravnoteža: istraživanje i iskorištavanje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#radni-primjer-maksimum-funkcije-opsta-ilustracija" class="nav-link">Radni primjer: maksimum funkcije (opšta ilustracija)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#kriteriji-zaustavljanja" class="nav-link">Kriteriji zaustavljanja</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#ceste-zabune-i-kako-ih-izbjeci" class="nav-link">Česte zabune i kako ih izbjeći</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#mini-kviz" class="nav-link">Mini-kviz</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#okvir-odgovora-na-pismenom-ispitu" class="nav-link">Okvir odgovora na pismenom ispitu</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#za-ponavljanje" class="nav-link">Za ponavljanje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#izvori" class="nav-link">Izvori</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#dalje" class="nav-link">Dalje</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="lekcija-09-genetski-algoritam">Lekcija 09 — Genetski algoritam</h1>
+<blockquote>
+<p><strong>Svrha:</strong> razumjeti GA petlju — populaciju, fitness, selekciju, ukrštanje,
+mutaciju i zaustavljanje — i preporučene parametre iz profesorskog
+materijala: $p_C &gt; 0.5$, $p_M \leq \frac{1}{N}$ i $N = 50$–$100$. Cilj je
+znati šta svaki parametar <em>znači</em> i zašto se preporučuje baš tako.</p>
+</blockquote>
+<h2 id="jednostavno-objasnjenje">Jednostavno objašnjenje</h2>
+<p>Genetski algoritam (genetic algorithm, GA) je metoda optimizacije
+inspirirana prirodnom selekcijom. GA <strong>ne traži izvod funkcije</strong>. Radi s
+<strong>populacijom kandidata</strong> (jedinki) i procjenjuje ih funkcijom <strong>fitness</strong>:
+što je fitness veći, to je kandidat bliži rješenju. Bolji kandidati se biraju
+za roditelje, ukrštaju i mutiraju, pa nova populacija zamijeni staru.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;Populacija&quot;] --&gt; B[&quot;Fitness&quot;]
+    B --&gt; C[&quot;Selekcija&quot;]
+    C --&gt; D[&quot;Ukrštanje&quot;]
+    D --&gt; E[&quot;Mutacija&quot;]
+    E --&gt; F{&quot;Kriterij zaustavljanja?&quot;}
+    F --&gt;|&quot;ne&quot;| B
+    F --&gt;|&quot;da&quot;| G[&quot;Rješenje&quot;]
+</code></pre>
+<h2 id="koji-problem-rjesava-i-sta-su-ulazizlaz">Koji problem rješava i šta su ulaz/izlaz</h2>
+<ul>
+<li><strong>Problem:</strong> pronaći rješenje (najčešće maksimum ili minimum funkcije) kada
+  funkcija nije glatka, kada ne možemo lahko izračunati izvod ili kada je
+  prostor rješenja velik.</li>
+<li><strong>Ulaz:</strong> definicija fitness funkcije i <strong>kodiranje</strong> rješenja (kako jedinku
+  predstaviti, npr. binarno).</li>
+<li><strong>Izlaz:</strong> najbolja pronađena jedinka (rješenje) nakon zaustavljanja.</li>
+</ul>
+<p>GA je koristan kada funkcija nije glatka, kada ne možemo lahko izračunati
+izvod ili kada pretražujemo veliki prostor rješenja. Nije čarobna metoda:
+kvalitet zavisi od kodiranja, fitnessa i parametara ($p_C$, $p_M$, $N$).</p>
+<h2 id="kodiranje-i-fitness-prvi-koraci">Kodiranje i fitness — prvi koraci</h2>
+<p>Prije petlje treba odgovoriti na dva pitanja:</p>
+<ol>
+<li><strong>Kako predstaviti rješenje?</strong> Npr. binarno: 5 bita predstavljaju broj od
+   0 do 31. Jedinka <code>10011</code> je broj 19 (1·16 + 0·8 + 0·4 + 1·2 + 1·1).</li>
+<li><strong>Kako mjeriti dobro?</strong> Fitness je zadana funkcija koja kaže koliko je
+   jedinka dobra; što je veći fitness, to je bolja. Oblici kodiranja i tačna
+   fitness funkcija na ispitu se uzimaju iz zadatka.</li>
+</ol>
+<h2 id="petlja-korak-po-korak">Petlja korak po korak</h2>
+<ol>
+<li><strong>Inicijalizacija:</strong> nasumično stvori početnu populaciju od $N$ jedinki.</li>
+<li><strong>Fitness:</strong> za svaku jedinku izračunaj fitness.</li>
+<li><strong>Selekcija:</strong> odaberi roditelje prema fitnessu — bolje jedinke imaju veću
+   šansu da postanu roditelji.</li>
+<li><strong>Ukrštanje (crossover):</strong> kombinuj dijelove roditelja u potomke.</li>
+<li><strong>Mutacija:</strong> nasumično malo promijeni gene kod dijela potomaka.</li>
+<li><strong>Nova populacija:</strong> potomci zamijene staru populaciju.</li>
+<li><strong>Provjera zaustavljanja:</strong> ako je kriterij ispunjen, stani; inače vrati se
+   na korak 2.</li>
+</ol>
+<h2 id="preporuceni-parametri-citanje-formula-korak-po-korak">Preporučeni parametri — čitanje formula korak po korak</h2>
+<p>$$p_C &gt; 0.5 \quad \text{(često } 0.6\text{)}$$</p>
+<p>$$p_M \leq \frac{1}{N}$$</p>
+<p>$$N = 50\text{–}100$$</p>
+<p><strong>Interpretacija $p_C &gt; 0.5$ (često 0.6):</strong></p>
+<ul>
+<li>$p_C$ je <strong>vjerovatnoća ukrštanja</strong> — kolika je šansa da će odabrani par
+  roditelja zaista napraviti potomke ukrštanjem.</li>
+<li>Preporuka $p_C &gt; 0.5$ znači da <strong>većina</strong> parova treba da se ukrsti: bez
+  ukrštanja nema kombinovanja dobrih dijelova rješenja, pa nova populacija
+  liči na kopije roditelja. Vrijednost 0.6 je česta dobra polazna tačka —
+  dovoljno ukrštanja da se dobre gradivne komponente šire, ali ne i
+  obavezno svaki par.</li>
+</ul>
+<p><strong>Interpretacija $p_M \leq \frac{1}{N}$:</strong></p>
+<ul>
+<li>$p_M$ je <strong>vjerovatnoća mutacije</strong> po genu — kolika je šansa da se jedan
+  bit (gen) slučajno promijeni.</li>
+<li>Ograničenje $p_M \leq \frac{1}{N}$ drži mutaciju <strong>rijetkom</strong>: kod
+  populacije od 100 jedinki to je najviše 0.01 po genu. Zašto? Mutacija
+  unosi novitet (exploration), ali prečesta mutacija <strong>uništava</strong> već dobre
+  jedinke (previše nasumičnosti = ponašanje poput slučajne pretrage).
+  Vezanost za $N$ znači: što je populacija veća, to je preporučena mutacija
+  manja, jer je dovoljna raznolikost već prisutna u populaciji.</li>
+</ul>
+<p><strong>Interpretacija $N = 50$–$100$:</strong></p>
+<ul>
+<li>$N$ je <strong>broj jedinki u populaciji</strong> — koliko kandidata istovremeno
+  pretražuje prostor.</li>
+<li>Raspon 50–100 balansira: dovoljno jedinki za raznolikost i paralelnu
+  pretragu, a opet ne prevelik računski trošak jer se fitness računa za
+  svaku jedinku svake generacije.</li>
+</ul>
+<p>Ove vrijednosti su <strong>preporuke iz materijala, a ne zakon</strong> koji vrijedi za
+svaki zadatak; kod svakog problema mogu se prilagoditi.</p>
+<h2 id="zelena-ravnoteza-istrazivanje-i-iskoristavanje">Zelena ravnoteža: istraživanje i iskorištavanje</h2>
+<p>GA balansira dva suprotna cilja (opšta ideja):</p>
+<ul>
+<li><strong>Iskorištavanje (exploitation):</strong> širiti dobra rješenja — radi selekcija i
+  ukrštanje (veliki $p_C$).</li>
+<li><strong>Istraživanje (exploration):</strong> isprobavati nove regije — radi mutacija
+  (mali, ali ne nulti $p_M$).</li>
+</ul>
+<p>Preporučene vrijednosti parametara zapravo čuvaju tu ravnotežu: puno
+ukrštanja, malo mutacije, populacija dovoljno velika da pokrije prostor.</p>
+<h2 id="radni-primjer-maksimum-funkcije-opsta-ilustracija">Radni primjer: maksimum funkcije (opšta ilustracija)</h2>
+<p>Zamisli da tražimo maksimum funkcije u rasponu 0–31 i da svaku jedinku
+predstavimo binarno sa 5 bita (npr. <code>10011</code> = 19). Fitness je vrijednost
+funkcije u tom broju. (U ovom primjeru uzmimo fitness = sam broj, radi
+jednostavnosti.)</p>
+<ol>
+<li><strong>Populacija (N = 4):</strong> <code>01101</code> (13), <code>11000</code> (24), <code>01010</code> (10),
+   <code>10011</code> (19). Fitness: 13, 24, 10, 19.</li>
+<li><strong>Selekcija:</strong> bolje jedinke (24, 19) imaju veću šansu da postanu
+   roditelji.</li>
+<li><strong>Ukrštanje (jedna tačka):</strong> roditelji <code>11000</code> i <code>10011</code>; presjek poslije
+   druge pozicije: <code>11|000</code> i <code>10|011</code> → potomci <code>11011</code> (27) i <code>10000</code>
+   (16). Novi potomak 27 je bolji od oba roditelja!</li>
+<li><strong>Mutacija:</strong> npr. <code>11011</code> → <code>11111</code> (31) ako se treći bit promijeni
+   (0 → 1); mutacija je rijetka.</li>
+<li><strong>Nova populacija</strong> zamijeni staru; petlja se ponavlja dok se kriterij ne
+   ispuni.</li>
+</ol>
+<p>Ovaj primjer služi za vježbu intuitivnog razumijevanja; tražena funkcija i
+kodiranje na ispitu se uzimaju iz zadatka.</p>
+<h2 id="kriteriji-zaustavljanja">Kriteriji zaustavljanja</h2>
+<p>GA se zaustavlja kada je ispunjen jedan od sljedećih kriterija:</p>
+<ul>
+<li><strong>dostignut broj generacija</strong> (zadani broj prolaza petlje),</li>
+<li><strong>dovoljno dobar fitness</strong> (pronađen kandidat iznad praga),</li>
+<li><strong>homogenost populacije</strong> (sve jedinke su praktično iste — dalje
+  ukrštanje nema šta novo da spoji).</li>
+</ul>
+<h2 id="ceste-zabune-i-kako-ih-izbjeci">Česte zabune i kako ih izbjeći</h2>
+<ol>
+<li><strong>„GA uvijek nađe globalni optimum.“</strong> Nije garantovano; GA je
+   pretraživačka heuristika i može završiti u dobrom, ali ne i najboljem
+   rješenju.</li>
+<li><strong>„Veća mutacija = više raznolikosti = bolje.“</strong> Nije: prečesta mutacija
+   uništava dobre jedinke i pretvara pretragu u nasumično lutanje. Zato je
+   $p_M \leq \frac{1}{N}$.</li>
+<li><strong>„$p_C = 0$ je u redu, i dalje imamo selekciju.“</strong> Bez ukrštanja potomci
+   su samo kopije roditelja; nema kombinovanja dobrih dijelova rješenja, pa
+   pretraga stagnira.</li>
+<li><strong>„Što veća populacija, uvijek bolje.“</strong> Veća populacija daje raznolikost,
+   ali fitness se računa za svaku jedinku svake generacije; trošak raste.
+   Preporuka je 50–100.</li>
+<li><strong>„GA ne treba fitness ni kodiranje, samo parametre.“</strong> Suprotno: kvalitet
+   GA zavisi jednako od kodiranja i fitness funkcije koliko i od parametara.</li>
+<li><strong>„Preporučeni parametri su zakon za svaki zadatak.“</strong> To su preporuke iz
+   profesorskog materijala; u praksi se prilagođavaju problemu.</li>
+</ol>
+<h2 id="mini-kviz">Mini-kviz</h2>
+<ul>
+<li><strong>Pitanje 1:</strong> Koji operator mijenja pojedinačne gene? <strong>Odgovor:</strong> Mutacija.</li>
+<li><strong>Pitanje 2:</strong> Navedi jedan kriterij zaustavljanja. <strong>Odgovor:</strong> Broj
+  generacija, dovoljno dobar fitness ili homogenost populacije.</li>
+<li><strong>Pitanje 3:</strong> Šta radi selekcija? <strong>Odgovor:</strong> Bira roditelje prema
+  fitnessu — bolje jedinke imaju veću šansu.</li>
+<li><strong>Pitanje 4:</strong> Kakva je preporuka za vjerovatnoću ukrštanja $p_C$?
+  <strong>Odgovor:</strong> $p_C &gt; 0.5$, često 0.6.</li>
+<li><strong>Pitanje 5:</strong> Kako glasi ograničenje za vjerovatnoću mutacije $p_M$?
+  <strong>Odgovor:</strong> $p_M \leq \frac{1}{N}$.</li>
+<li><strong>Pitanje 6:</strong> Zašto mutacija ne smije biti prečesta? <strong>Odgovor:</strong> Uništila
+  bi dobre jedinke i pretvorila pretragu u nasumično lutanje; dovoljno je
+  malo noviteta za istraživanje.</li>
+<li><strong>Pitanje 7:</strong> Koji je preporučeni raspon veličine populacije $N$?
+  <strong>Odgovor:</strong> $N = 50$–$100$.</li>
+<li><strong>Pitanje 8:</strong> Da li GA garantuje pronalazak globalnog optimuma?
+  <strong>Odgovor:</strong> Ne; radi se o heurističkoj pretrazi čiji kvalitet zavisi od
+  kodiranja, fitnessa i parametara.</li>
+</ul>
+<h2 id="okvir-odgovora-na-pismenom-ispitu">Okvir odgovora na pismenom ispitu</h2>
+<p>Kada pitaš o GA, koristi ovu strukturu:</p>
+<ol>
+<li><strong>Definicija:</strong> „GA je optimizaciona metoda inspirirana prirodnom
+   selekcijom koja ne traži izvod; radi s populacijom kandidata i fitness
+   funkcijom.“</li>
+<li><strong>Petlja:</strong> inicijalizacija → fitness → selekcija → ukrštanje → mutacija →
+   nova populacija → provjera zaustavljanja.</li>
+<li><strong>Operatori:</strong> selekcija (bira roditelje po fitnessu), ukrštanje (kombinuje
+   dijelove roditelja), mutacija (mala nasumična promjena gena).</li>
+<li><strong>Parametri:</strong> napiši $p_C &gt; 0.5$ (često 0.6), $p_M \leq \frac{1}{N}$,
+   $N = 50$–$100$ i <em>objasni svaki</em>: puno ukrštanja za iskorištavanje, rijetka
+   mutacija za očuvanje dobrih rješenja, populacija za raznolikost.</li>
+<li><strong>Zaustavljanje:</strong> broj generacija / dovoljan fitness / homogenost.</li>
+<li><strong>Zatvaranje:</strong> daj primjer (binarno kodiranje 5 bita) i napomeni da su
+   vrijednosti preporuke iz materijala, a opaženi Q5 (operatori, fitness,
+   parametri) jedan papir, ne dokaz ponavljanja.</li>
+</ol>
+<h2 id="za-ponavljanje">Za ponavljanje</h2>
+<ul>
+<li>[ ] Znam objasniti GA kao pretragu bez izvoda, zasnovanu na populaciji.</li>
+<li>[ ] Znam ispričati petlju: fitness → selekcija → ukrštanje → mutacija →
+      nova populacija.</li>
+<li>[ ] Znam definirati selekciju, ukrštanje i mutaciju.</li>
+<li>[ ] Znam napisati i objasniti $p_C &gt; 0.5$ (često 0.6),
+      $p_M \leq \frac{1}{N}$ i $N = 50$–$100$.</li>
+<li>[ ] Znam navesti kriterije zaustavljanja (generacije, fitness, homogenost).</li>
+<li>[ ] Znam da su parametri preporuke, a ne zakon, i da GA ne garantuje
+      globalni optimum.</li>
+<li>[ ] Mogu napisati odgovor na ispitu koristeći okvir iz ove lekcije.</li>
+</ul>
+<h2 id="izvori">Izvori</h2>
+<ul>
+<li><strong>Profesor (P-A):</strong> <code>Prezentacije/IS_11_Optimizacija_GA_algoritam.pdf</code>,
+  str. 18–52.</li>
+<li><strong>Opaženo pitanje:</strong> jedini verificirani papir <code>Test/FB_IMG_1581368846662.jpg</code>,
+  slika, Q5 (GA operatori, fitness i preporučeni parametri). Jedan papir nije
+  dokaz ponavljanja.</li>
+<li><strong>Formule:</strong> <a href="../../FORMULE/#genetski-algoritam-osnovni-parametri">Genetski algoritam: osnovni parametri</a>.</li>
+</ul>
+<h2 id="dalje">Dalje</h2>
+<ul>
+<li><a href="../../SAZETAK_KLJUCNIH_KONCEPATA/#8-genetski-algoritam">Sažetak — genetski algoritam</a></li>
+<li><a href="../../FORMULE/">Formule</a></li>
+<li><a href="../../GLOSAR/">Glosar</a></li>
+<li><a href="../">Indeks lekcija</a></li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/jquery-3.6.0.min.js"></script>
+        <script src="../../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../javascripts/mermaid-runtime.js" type="module"></script>
+        <script src="../../javascripts/math-runtime.js" type="module"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
